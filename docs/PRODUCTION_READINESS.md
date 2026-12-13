@@ -1,8 +1,8 @@
 # Production readiness
 
-Updated: 29 November 2026.
+Status reviewed: 13 December 2026 against `54058fc`. Earlier check dates are retained below.
 
-This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and React 19.3. The engineering checks below pass. A public release still needs content approval, application identity/signing, device testing and review of the remaining moderate tooling advisories.
+This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and React 19.3. Local application validation passed in the 13 December audit, but remote CI currently fails Expo dependency compatibility and skips its later gates. A local-source exclusion gap also needs repair before an EAS upload. Public release still needs content approval/rights, application identity/signing, device testing and refreshed security evidence. The proposed repairs are ENG-001/ENG-002 in [ROADMAP](ROADMAP.md); no dependency, runtime or build configuration changes are approved within the documentation milestone.
 
 ## Implemented
 
@@ -20,7 +20,7 @@ This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and 
 - Native safe-area layouts and CSS safe-area insets on web, scrollable screens, accessible controls, higher-contrast buttons/labels and a consistent light interface.
 - No payment, maps, location, advertising or analytics integrations. Unused native dependencies have been removed.
 - Jest regression suites, strict TypeScript, Expo ESLint, CI checks and production JS exports for web, Android and iOS.
-- Preview and production EAS build profiles, SPA hosting fallback, and exclusion of raw manuals, media, local tooling and signing secrets from EAS upload. The upload rules retain all `.gitignore` protections and use generated native projects.
+- Preview and production EAS build profiles, SPA hosting fallback, generated native projects and upload exclusions for manuals, archive folders, local tooling and signing secrets. The exclusions do not yet mirror every Git protection: `data/sna-practice.json` is missing from `.easignore` (ENG-002). Verify protection for provisional examination packages before intake/build uploads.
 - Supported SDK upgrades through 57 to 58, modern component prop types, async interaction tests and explicit compatible native animation/gesture versions.
 
 ## Release gates
@@ -31,13 +31,13 @@ This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and 
 4. **Identity and signing:** Set the owner's unique Android package and iOS bundle identifier in `app.json`, link the intended EAS project, and configure signing credentials. These require the project owner's intended identifiers and account.
 5. **Store assets and privacy:** Confirm final icons/screenshots, age/content rating, publisher/contact details, material licences and store privacy declarations. Publish an externally accessible privacy policy matching the final build. The in-app information page describes this version's device-only learning data.
 6. **Operations:** Assign support and content review ownership. If remote services, analytics, crash reporting, accounts or payments are added, document their privacy and failure behavior and update store declarations. Reassess backups/export if progress needs to survive device loss.
-7. **Security and configuration:** Track the remaining moderate build/tooling findings in [Dependency security review](DEPENDENCY_SECURITY.md). Repeat Expo Doctor's online config-schema check in an environment that can reach the Expo API; the local attempt failed during TLS connection setup. CI includes Doctor and an audit that fails on high/critical findings.
+7. **Security and configuration:** Resolve the current compatibility and upload-exclusion issues in [ROADMAP](ROADMAP.md), then refresh [Dependency security review](DEPENDENCY_SECURITY.md). The 19 November Doctor attempt failed its online config-schema check during TLS setup. CI is configured for Doctor and a high/critical audit gate, but the 13 December run stopped before them; their current results remain unverified.
 
 ## Runtime compatibility
 
-Dependencies match the published Expo 58.0.26 compatibility manifest, including React Native 0.88.1, React 19.3, Reanimated 4.7.1, Worklets 0.13.0 and Gesture Handler 3.3.x. Native dependency versions were checked throughout the lockfile, including transitive packages. Explicit pins prevent optional peers from selecting unsupported native versions.
+The installed baseline is Expo 58.0.26, React Native 0.88.1, React 19.3, Reanimated 4.7.1, Worklets 0.13.0 and Gesture Handler 3.3.x. The 19 November lockfile/compatibility snapshot passed, but this is no longer evidence of a passing current compatibility gate: [main CI on 13 December](https://github.com/Illumyn-Logic/K53-RSA-App/actions/runs/49081521283) requested updates for seven packages and exited 1. Exact observed expectations and the bounded remediation proposal are maintained under ENG-001 in [ROADMAP](ROADMAP.md). No packages or pins were changed for context alignment.
 
-The SDK 56 documentation required by `AGENTS.md` was reviewed before code changes, followed by the SDK 57/58 release and migration guides. The SDK 56 Hermes memory regression is addressed by the supported runtime upgrade; Doctor no longer reports it. No experimental engine workaround, legacy TypeScript API opt-out or Doctor exclusion is configured.
+Historically, SDK 56 documentation was reviewed before the supported SDK 57/58 upgrades. The 19 November Doctor snapshot no longer reported the earlier Hermes regression. [AGENTS.md](../AGENTS.md) now points implementation work to the installed SDK 58 documentation. No experimental engine workaround, legacy TypeScript API opt-out or Doctor exclusion is configured.
 
 Restart Metro with `npm start -- --clear` after upgrading. Rebuild existing development clients for the new SDK; JavaScript export does not update an installed native binary.
 
@@ -45,20 +45,21 @@ Restart Metro with `npm start -- --clear` after upgrading. Rebuild existing deve
 
 ### Latest recorded checks
 
-TypeScript, lint, regression tests, production JS exports and browser flows were checked on 29 November 2026. Dependency compatibility, Expo Doctor and security results below retain the 19 November 2026 snapshot; the onboarding and study changes add no app dependencies.
+The 13 December audit ran `npm.cmd run validate` successfully on `f90e605`; `54058fc` has the identical application tree. That run checked assets, TypeScript, lint and all regression suites. This is audit evidence, not an application-test rerun during the documentation-only milestone. Export/browser results retain the 29 November snapshot; online Doctor/security results retain the 19 November snapshot. Current remote compatibility fails as recorded below.
 
 | Check | Result |
 | --- | --- |
-| TypeScript and ESLint | Passed; zero lint warnings |
+| TypeScript and ESLint | Passed in the 13 December audit; zero lint warnings |
 | Regression suites | 92 tests passed across eleven suites, including complete sign-ledger coverage, content/asset references, family/subgroup search, special-character sign IDs, directional signal corrections, legacy phase-question save/restore/result review, road-rules content, self-check state, onboarding and study/practice handoff; 94.05% line coverage for the store and core utilities |
 | Sign asset provenance | All 956 published PNGs match the archive byte-for-byte; 5,011,582 bytes (4.78 MiB) of bundled artwork. The ledger accounts for all 963 source records. Source/asset checks run in `npm run validate` |
-| Web production export | Passed; output in `dist/` |
-| Android and iOS production JS exports | Passed; Hermes bundles in `dist-native/` |
-| Packaged sign artwork | All 956 published PNGs are present byte-for-byte in each of the web, Android and iOS exports |
+| Web production export | Passed on 29 November; output in `dist/`; not rerun during the audit/documentation milestone |
+| Android and iOS production JS exports | Passed on 29 November; Hermes bundles in `dist-native/`; not signed builds |
+| Packaged sign artwork | Verified on 29 November: all 956 published PNGs present byte-for-byte in each web, Android and iOS export |
 | Headless Edge, 320 × 568, 390 × 844 and 1280 × 900 | Passed introduction layouts, small-screen scrolling, keyboard activation, back/skip, journey completion and returning-user routing. Study checks cover light-vehicle default, checked radio states, saved vehicle choice after reload, rider modules, key answers, returns to the existing tabs and repeated topic-to-practice category changes. Road-rules checks cover course/lesson layouts, search and no-result recovery, source links, self-check expansion/reset, next lesson, retained course search, final/invalid lesson deep links and practice handoff. Sign-library checks cover responsive grids, actual PNG loading, search, family and subgroup filters, parentheses/plus-sign IDs, empty-state recovery, sign/rule navigation, unpublished-ID recovery and practice handoff. Illustrated practice checks cover checked/locked answers, save/reload/resume and saved result images. Also passed dashboard, submission and saved answer review, invalid-result recovery, resources/guide/privacy/progress routes, reset followed by reload, tab-font readiness and desktop layout; no uncaught browser exceptions |
-| Lockfile alignment | Manifest dependency ranges match; all installed versions covered by Expo's compatibility manifest match their SDK ranges |
-| Expo Doctor | 19/20 passed; only the online config-schema check failed because the TLS connection to the Expo API could not be established |
-| Dependency advisories | Zero critical/high and four moderate direct package/version advisory matches; `npm audit --audit-level=high` passed and reported 27 moderate findings including inherited chains |
+| Remote CI / compatibility | 13 December main and PR runs passed `npm run validate`, then failed `expo install --check`; Doctor, audit and exports were skipped. ENG-001 remains open |
+| Expo Doctor | 19 November snapshot: 19/20 passed; online config-schema check failed during TLS setup. No fresh online result |
+| Dependency advisories | 19 November snapshot: zero critical/high and four moderate direct package/version matches; audit threshold passed with 27 moderate findings including inherited chains. No fresh audit |
+| EAS upload exclusions | 13 December inspection: local SNA JSON lacks an EAS exclusion despite Git protection; no cloud upload/archive build performed. ENG-002 remains open |
 
 These checks verify application logic and JavaScript artifacts. They do not replace content approval or compiled, signed-device validation.
 
@@ -76,7 +77,7 @@ npm run export:web
 npm run export:native
 ```
 
-The CI workflow runs TypeScript, lint with zero warnings, all regression suites with coverage thresholds, Expo dependency compatibility, Expo Doctor, dependency auditing and production JS exports. Security auditing is separate from dependency installation and fails on high/critical findings. Native JS export is not a compiled, signed Android or iOS build.
+The CI workflow is configured to run TypeScript, lint with zero warnings, all regression suites with coverage thresholds, Expo compatibility, Doctor, dependency auditing and production JS exports. A failed earlier step skips later ones, as happened on 13 December. Preserve all gates during remediation. Security auditing is separate from installation and fails on high/critical findings. Native JS export is not a compiled, signed Android or iOS build. Network-dependent checks/installations and later build/publish operations require the owner's applicable approval.
 
 ```sh
 npx eas-cli build --profile preview --platform android
@@ -84,7 +85,7 @@ npx eas-cli build --profile preview --platform ios
 npx eas-cli build --profile production --platform all
 ```
 
-EAS commands require the project owner's account, final application identifiers and signing credentials. No cloud build, store upload or deployment is performed by the hardening changes.
+EAS commands require the project owner's account, final application identifiers, signing credentials and explicit approval. Resolve ENG-002 and inspect upload contents locally before a cloud build. No cloud build, upload or deployment is performed by the documentation milestone.
 
 ## Web hosting
 
@@ -96,7 +97,7 @@ Results retain question and answer snapshots for review, while history is capped
 
 ## Sources
 
-- [Expo SDK 56](https://docs.expo.dev/versions/v56.0.0/)
+- [Expo SDK 56: historical upgrade reference](https://docs.expo.dev/versions/v56.0.0/)
 - [Expo SDK 58](https://docs.expo.dev/versions/v58.0.0/)
 - [SDK 58 release and migration notes](https://expo.dev/changelog/sdk-58)
 - [Router migration to SDK 58](https://docs.expo.dev/router/migrate/sdk-57-to-58/)

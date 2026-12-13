@@ -3,6 +3,10 @@
 > **Last updated:** 2026-07-29  
 > **Sources:** Rules of the Road.pdf, FAQ 3.Code 1.pdf, existing K53 app flow
 
+> **Status reviewed 13 December 2026: historical proposals.** The original July content is retained as planning history. Its sections labelled “Current” describe the earlier application, not the present implementation. For the verified baseline use [PROJECT_CONTEXT](PROJECT_CONTEXT.md) and [USER_JOURNEY_AND_APP_FLOW](USER_JOURNEY_AND_APP_FLOW.md); use [ROADMAP](ROADMAP.md) for approval/task status and [EXAM_ENGINE](EXAM_ENGINE.md) for proposed assessment behavior.
+>
+> Answer review, saved/resumed practice, structured rules/sign study and motorcycle reading completion now work. Proposed application checklists, topic-level drills, readiness analytics and `/license` or separate review/result routes are not evidence of implemented features. The 30-minute/80% mock-exam proposal below is superseded: 30 minutes and 80% currently describe practice only; mock composition/timing/section thresholds still need authoritative verification and approval. Legacy driving-code-style identifiers must not be confused with learner licence Codes 1/2/3. Inclusion in this document does not authorise implementation or establish current legal requirements.
+
 ---
 
 ## Executive Summary
@@ -859,7 +863,7 @@ The Practice module should support multiple testing modes that cater for differe
 |------|---------|
 | **Quick Drill** | 10 questions with immediate explanations for low-pressure practice. |
 | **Topic Drill** | Questions focused on a single topic or weak area (e.g. Speed Limits or Motorcycle Rules). |
-| **Mock Exam** | Full timed examination with a 30-minute limit and an 80% pass requirement. |
+| **Mock Exam** | Historical 30-minute/80% proposal, superseded by the verification and mode-design requirements in [EXAM_ENGINE](EXAM_ENGINE.md). No official configuration is established here. |
 
 ---
 

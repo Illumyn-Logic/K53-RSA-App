@@ -2,7 +2,9 @@
 
 A mobile learning app for preparing for the South African K53 learner licence process. The app combines study material, practice tests, performance tracking, and gamified learning in a single Expo + React Native experience.
 
-The published bank has 92 practice questions shared across vehicle categories, including 84 illustrated sign questions. The sign library contains 956 illustrations from the supplied 963-record archive; three withdrawn signal faces and four uncaptioned regional emblems are excluded with recorded reasons. The 80% practice goal is a learning aid. Content expansion, instructor review and signed-device testing remain release requirements; see [Production readiness](docs/PRODUCTION_READINESS.md).
+The published bank has 92 practice questions shared across vehicle categories, including 84 illustrated sign questions. Its 87 signs / 3 rules / 2 controls distribution is a significant coverage gap. The sign library contains 956 illustrations from the supplied 963-record archive; three withdrawn signal faces and four uncaptioned regional emblems are excluded with recorded reasons. The 80% practice goal is a learning aid. Content expansion, instructor review and signed-device testing remain release requirements; see [Production readiness](docs/PRODUCTION_READINESS.md).
+
+For shared development context, start with [Project context](docs/PROJECT_CONTEXT.md), [Roadmap](docs/ROADMAP.md) and the latest [Handover](docs/HANDOVER.md). The owner approved the documentation milestone; dependency repairs and demo/mock implementation remain separate work. Remote CI currently stops at Expo compatibility checks, and an EAS exclusion gap needs repair before uploading local source inputs.
 
 This project is designed to help users learn:
 - road rules
@@ -92,9 +94,9 @@ The current implementation aims to provide a complete learning loop for K53 prep
 The flow is designed around a simple learner path:
 
 1. App opens
-2. Check whether onboarding has been completed
-3. If new, show onboarding slides
-4. After onboarding, land on the home screen
+2. Hydrate and validate saved setup and progress before routing
+3. If new, show the introduction, then journey selection; skipping the introduction still requires setup
+4. Complete setup with Continue to learning, then open Home
 5. User chooses Study, Practice, or Progress
 6. Practice results are saved and displayed in the progress dashboard
 7. Returning users skip onboarding and continue with saved app state
@@ -129,7 +131,7 @@ This flow is implemented in:
 
 ### Data layer
 - static JSON data files under [data](data)
-- all major content and question sets are stored in JSON for easy editing
+- questions and sign metadata are maintained in JSON; road-rule lessons are authored in TypeScript
 
 ---
 
@@ -215,8 +217,9 @@ The question data format is defined by the `Question` type in [types/models.ts](
 - answer options
 - correct answer index
 - explanation
+- optional sign illustration ID
 
-This is loaded from [data/questions.json](data/questions.json) and filtered/shuffled in [utils/testEngine.ts](utils/testEngine.ts).
+The published pool combines [data/questions.json](data/questions.json) and [data/signQuestions.json](data/signQuestions.json), then filters/shuffles in [utils/testEngine.ts](utils/testEngine.ts). New editorial eligibility and generic examination-media contracts are accepted direction, not implemented fields; see [Assessment engine](docs/EXAM_ENGINE.md).
 
 The category structure is defined in [data/categories.json](data/categories.json), and the app uses category-based filtering for practice screens.
 
@@ -271,11 +274,17 @@ The category structure is defined in [data/categories.json](data/categories.json
 
 ## Documentation included in the project
 
-This repository already contains useful project documentation:
+Use the shared documents for the current baseline and approved task:
 
-- [docs/prd.md](docs/prd.md) — product requirements and product direction
-- [docs/USER_JOURNEY_AND_APP_FLOW.md](docs/USER_JOURNEY_AND_APP_FLOW.md) — end-to-end flow and screen map
-- [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) — implementation planning notes
+- [Project context](docs/PROJECT_CONTEXT.md) — verified functionality, inventory and collaboration
+- [Architecture](docs/ARCHITECTURE.md) — implemented routes, state, persistence and asset flow
+- [Roadmap](docs/ROADMAP.md) — task status and proposed Milestone 2 remediation
+- [Handover](docs/HANDOVER.md) — latest branch/checkpoint, changes, evidence and approval boundary
+- [Decisions](docs/DECISIONS.md) — accepted product direction and open implementation choices
+- [Assessment engine](docs/EXAM_ENGINE.md) — current practice and proposed demo/mock contracts
+- [User journeys](docs/USER_JOURNEY_AND_APP_FLOW.md) — current navigation and manual checks
+- [Historical PRD](docs/prd.md) — retained earlier proposals, with superseded assumptions identified
+- [Implementation-plan pointer](docs/IMPLEMENTATION_PLAN.md) — links to the canonical roadmap
 - [docs/ROAD_RULES_CONTENT.md](docs/ROAD_RULES_CONTENT.md) — lesson sources, corrections, coverage and content review notes
 - [docs/SIGN_LIBRARY_CONTENT.md](docs/SIGN_LIBRARY_CONTENT.md) — source-archive selection, image provenance, illustrated practice and remaining review
 - [docs/Downloads](docs/Downloads) — manual and K53-related learning resources
@@ -363,7 +372,7 @@ This is a good fit for a mobile app, especially for short study sessions and rep
 
 ## Future roadmap ideas
 
-Based on the current project structure and docs, a logical next step would be:
+The following are longer-term proposals. Current authorisation and the next engineering tasks are tracked in [Roadmap](docs/ROADMAP.md):
 
 1. Add more detailed topic-level mastery and weak-area reporting.
 2. Expand the official learner-licence journey pages.

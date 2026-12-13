@@ -55,3 +55,18 @@ The detailed local sources are the user-supplied official learner manual, chart 
 - [Official signal-face withdrawal notice](https://www.gov.za/sites/default/files/gcis_document/201409/254840.pdf).
 
 Original artwork is credited to the National Department of Transport, Road Traffic Signs chart, 2000, sheets 1–4; sheet 5 supplies the legend. Before public/commercial release, confirm reuse rights and have a qualified South African K53 instructor review the crops, interpretations, question answers and distractors against current requirements. Signed Android/iOS device testing remains a separate release gate. No source artwork was generated or edited by an image model.
+
+## Coverage-gap register
+
+Register established 13 December 2026 for shared context. The editorial review date above remains 29 November; this register does not recertify interpretations or change catalogue entries, original artwork, source flags or exclusions. The owner accepted comprehensive current South African sign coverage as a product objective, while preserving `data/roadSigns.json` as the maintained application catalogue.
+
+| Gap | Current evidence / status | Resolution required |
+| --- | --- | --- |
+| Current standards/amendments versus the 2000 chart | Open; the 956 illustrations cover the supplied archive, not a verified inventory of every current sign or variant | Compare current authoritative manuals/regulations, recording source edition/date, affected IDs, missing variants and reviewer decisions before additions |
+| Regional emblem identities GFSD2-1 through GFSD2-4 | Withheld; authoritative identities remain unresolved | Obtain exact primary-source captions and review approval; retain withholding until resolved |
+| Withdrawn S13/S14/S15 | Excluded by recorded withdrawal evidence; not missing content to republish | Preserve exclusions and their provenance; reconsider only on authoritative evidence and approved review |
+| Question/category coverage | Open; the current 87 sign questions do not assess every catalogue entry or establish Code 1/2/3 eligibility | Expand verified, original questions and reviewed mappings without equating illustration count with examination coverage |
+| Instructor/rights evidence | Open release gate; editorial integration is not instructor certification or artwork reuse clearance | Record qualified review, current-source checks and reuse evidence before release/publication decisions |
+| Candidate references in recovered HMV package | Supplied JSON contains candidate references; examination media and visual comparison are awaited | Inspect original question illustrations and compare exact matches; keep related signs distinct from required exam diagrams |
+
+For each subsequently identified gap, record the source/date, affected existing or proposed IDs, discrepancy, review/rights status, decision and next action here. Do not create a second sign catalogue or fill gaps with guessed meanings/generated regulatory artwork. Broader task status is CONTENT-004 in [ROADMAP](ROADMAP.md); proposed examination integration is in [EXAM_ENGINE](EXAM_ENGINE.md).
