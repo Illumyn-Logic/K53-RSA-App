@@ -1,137 +1,95 @@
-import { useEffect, useState } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { AppState, StyleSheet, Text, View } from 'react-native';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useAppStore } from '@/store/useAppStore';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { QuestionCard } from '@/components/ui/QuestionCard';
-import { getQuestions } from '@/utils/testEngine';
-import type { Question } from '@/store/useAppStore';
+import { Screen } from '@/components/ui/Screen';
+import { Button } from '@/components/ui/Button';
+import { remainingSeconds } from '@/utils/testEngine';
 
 export default function TestScreen() {
   const router = useRouter();
-  const params = useLocalSearchParams<{ id: string; category?: string; questionCount?: string }>();
-  const { startTest, answerQuestion, submitTest, currentTest } = useAppStore();
+  const { id } = useLocalSearchParams<{ id: string }>();
+  const test = useAppStore((state) => state.currentTest);
+  const answerQuestion = useAppStore((state) => state.answerQuestion);
+  const setQuestionIndex = useAppStore((state) => state.setQuestionIndex);
+  const submitTest = useAppStore((state) => state.submitTest);
+  const savedResult = useAppStore((state) => state.testHistory.find((result) => result.id === id));
+  const active = test?.id === id ? test : null;
+  const expiresAt = active?.expiresAt;
+  const [timeLeft, setTimeLeft] = useState(() => expiresAt ? remainingSeconds(expiresAt) : 0);
+  const [confirmSubmit, setConfirmSubmit] = useState(false);
 
-  const [questions, setQuestions] = useState<Question[]>([]);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
-  const [showExplanation, setShowExplanation] = useState(false);
-  const [timeLeft, setTimeLeft] = useState(30 * 60);
+  const finish = useCallback(() => {
+    const result = submitTest(id);
+    if (result) router.replace({ pathname: '/test/results', params: { id: result.id } });
+  }, [id, router, submitTest]);
 
-  useEffect(() => {
-    const category = params.category ?? 'road_rules';
-    const count = Number.parseInt(params.questionCount ?? '20', 10);
-    const selectedQuestions = getQuestions(category, count);
-    setQuestions(selectedQuestions);
-    startTest(category, selectedQuestions);
-  }, [params.category, params.questionCount, startTest]);
+  useFocusEffect(useCallback(() => {
+    if (!expiresAt) return;
+    const tick = () => {
+      const remaining = remainingSeconds(expiresAt);
+      setTimeLeft(remaining);
+      if (remaining === 0) finish();
+    };
+    tick();
+    const timer = setInterval(tick, 1000);
+    const subscription = AppState.addEventListener('change', (state) => { if (state === 'active') tick(); });
+    return () => { clearInterval(timer); subscription.remove(); };
+  }, [expiresAt, finish]));
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          clearInterval(timer);
-          handleSubmit();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
-
-  const currentQ = questions[currentIndex];
-  const total = questions.length;
-
-  const handleAnswer = (index: number) => {
-    setSelectedAnswer(index);
-    answerQuestion(currentIndex, index);
-    setShowExplanation(true);
-  };
-
-  const handleNext = () => {
-    if (currentIndex >= total - 1) return;
-    const nextIndex = currentIndex + 1;
-    setCurrentIndex(nextIndex);
-    const existing = currentTest?.answers[nextIndex] ?? null;
-    setSelectedAnswer(existing);
-    setShowExplanation(existing !== null);
-  };
-
-  const handlePrev = () => {
-    if (currentIndex <= 0) return;
-    const prevIndex = currentIndex - 1;
-    setCurrentIndex(prevIndex);
-    const existing = currentTest?.answers[prevIndex] ?? null;
-    setSelectedAnswer(existing);
-    setShowExplanation(existing !== null);
-  };
-
-  const handleSubmit = () => {
-    const result = submitTest();
-    router.push({
-      pathname: '/test/results',
-      params: { result: JSON.stringify(result) },
-    });
-  };
-
-  if (!currentQ) {
+  if (!active) {
     return (
-      <View style={styles.centered}>
-        <Text>Loading...</Text>
-      </View>
+      <Screen scroll>
+        <Text style={styles.title}>{savedResult ? 'Practice already submitted' : 'Practice session unavailable'}</Text>
+        <Text style={styles.body}>Open a saved result or start a new practice set.</Text>
+        {savedResult && <Button title="View result" onPress={() => router.replace({ pathname: '/test/results', params: { id: savedResult.id } })} />}
+        <Button title="Go to practice" onPress={() => router.replace('/(tabs)/practice')} />
+      </Screen>
     );
   }
-
+  const index = active.currentIndex;
+  const question = active.questions[index];
+  const answer = active.answers[index];
+  const answered = active.answers.filter((a) => a !== null).length;
+  const unanswered = active.questions.length - answered;
   return (
-    <View style={styles.container}>
+    <Screen scroll>
       <View style={styles.header}>
-        <Text style={styles.questionCounter}>
-          Question {currentIndex + 1}/{total}
-        </Text>
-        <Text style={styles.timer}>
-          ⏱️ {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
+        <Text style={styles.counter}>Question {index + 1} / {active.questions.length}</Text>
+        <Text style={[styles.timer, timeLeft < 60 && styles.urgent]} accessibilityLabel={timeLeft + ' seconds remaining'}>
+          {Math.floor(timeLeft / 60)}:{String(timeLeft % 60).padStart(2, '0')}
         </Text>
       </View>
-
-      <ProgressBar progress={(currentIndex + 1) / total} height={6} />
-
-      <QuestionCard
-        question={currentQ}
-        selectedAnswer={selectedAnswer}
-        onSelect={handleAnswer}
-        showExplanation={showExplanation}
-      />
-
-      <View style={styles.navButtons}>
-        <TouchableOpacity onPress={handlePrev} disabled={currentIndex === 0} style={[styles.navButton, currentIndex === 0 && styles.disabled]}>
-          <Text style={styles.navText}>Prev</Text>
-        </TouchableOpacity>
-
-        {currentIndex === total - 1 ? (
-          <TouchableOpacity onPress={handleSubmit} style={[styles.navButton, styles.submitButton]}>
-            <Text style={[styles.navText, { color: '#fff' }]}>Submit</Text>
-          </TouchableOpacity>
-        ) : (
-          <TouchableOpacity onPress={handleNext} style={styles.navButton}>
-            <Text style={styles.navText}>Next</Text>
-          </TouchableOpacity>
-        )}
+      <ProgressBar progress={answered / active.questions.length} height={6} />
+      <Text style={styles.body}>{answered} answered. Answers lock after feedback is shown.</Text>
+      <QuestionCard question={question} selectedAnswer={answer} onSelect={(value) => answerQuestion(index, value)} showExplanation={answer !== null} />
+      <View style={styles.navigation}>
+        <Button title="Previous" variant="outline" disabled={index === 0} onPress={() => { setQuestionIndex(index - 1); setConfirmSubmit(false); }} style={styles.flex} />
+        {index < active.questions.length - 1 && <Button title="Next" onPress={() => { setQuestionIndex(index + 1); setConfirmSubmit(false); }} style={styles.flex} />}
       </View>
-    </View>
+      {confirmSubmit ? (
+        <View style={styles.confirm}>
+          <Text style={styles.body}>{unanswered} unanswered questions will count as incorrect.</Text>
+          <Button title="Submit with unanswered questions" onPress={finish} />
+          <Button title="Keep practicing" variant="outline" onPress={() => setConfirmSubmit(false)} />
+        </View>
+      ) : (
+        <Button title="Submit practice" onPress={() => unanswered ? setConfirmSubmit(true) : finish()} />
+      )}
+      <Button title="Save and exit" variant="outline" onPress={() => router.replace('/(tabs)/practice')} />
+    </Screen>
   );
 }
-
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5', padding: 20 },
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 },
-  questionCounter: { fontSize: 16, fontWeight: '500' },
-  timer: { fontSize: 16, color: '#007AFF' },
-  navButtons: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 20 },
-  navButton: { paddingVertical: 12, paddingHorizontal: 24, borderRadius: 8, backgroundColor: '#e0e0e0' },
-  disabled: { opacity: 0.5 },
-  submitButton: { backgroundColor: '#007AFF' },
-  navText: { fontSize: 16, fontWeight: '600' },
+  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  title: { fontSize: 24, fontWeight: '700' },
+  counter: { fontSize: 16, fontWeight: '600', flex: 1 },
+  timer: { fontSize: 18, fontWeight: '700', color: '#1d4ed8' },
+  urgent: { color: '#b91c1c' },
+  body: { fontSize: 14, lineHeight: 21, color: '#475569' },
+  navigation: { flexDirection: 'row', gap: 12 },
+  flex: { flex: 1 },
+  confirm: { gap: 12, padding: 16, borderRadius: 12, backgroundColor: '#fef3c7' },
 });

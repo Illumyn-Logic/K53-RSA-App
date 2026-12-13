@@ -1,32 +1,22 @@
-import { Image, StyleSheet, Text } from 'react-native';
-import { Card } from '@/components/ui/Card';
+import { Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { getSignFamily, getSignImage, type RoadSign } from '@/data/roadSigns';
 
-type Sign = {
-  name: string;
-  description: string;
-  category: string;
-  imageUrl: string;
-};
-
-type SignCardProps = {
-  sign: Sign;
-};
-
-export function SignCard({ sign }: SignCardProps) {
+export function SignCard({ sign, onPress }: { sign: RoadSign; onPress: () => void }) {
   return (
-    <Card style={styles.card}>
-      <Image source={{ uri: sign.imageUrl }} style={styles.image} />
+    <TouchableOpacity accessibilityRole="button" accessibilityLabel={`Learn ${sign.name}, ${sign.id}`} onPress={onPress} style={styles.card}>
+      <View style={styles.imageBox}><Image source={getSignImage(sign.id)} style={styles.image} resizeMode="contain" accessible={false} aria-hidden /></View>
+      <Text style={styles.code}>{sign.code}</Text>
       <Text style={styles.name}>{sign.name}</Text>
-      <Text style={styles.description}>{sign.description}</Text>
-      <Text style={styles.category}>{sign.category}</Text>
-    </Card>
+      <Text style={styles.category}>{getSignFamily(sign.family)?.name}</Text>
+    </TouchableOpacity>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { marginBottom: 12, alignItems: 'center' },
-  image: { width: 80, height: 80, resizeMode: 'contain', marginBottom: 8 },
-  name: { fontSize: 16, fontWeight: '600' },
-  description: { fontSize: 14, color: '#555' },
-  category: { fontSize: 12, color: '#999', marginTop: 4 },
+  card: { flex: 1, minWidth: 0, backgroundColor: '#fff', borderWidth: 1, borderColor: '#e2e8f0', borderRadius: 18, padding: 14, gap: 5 },
+  imageBox: { alignItems: 'center', justifyContent: 'center', paddingVertical: 6 },
+  image: { width: '100%', height: 110 },
+  code: { fontSize: 10, letterSpacing: 1, fontWeight: '700', color: '#1d4ed8', marginTop: 5 },
+  name: { fontSize: 15, lineHeight: 21, fontWeight: '700', color: '#172554' },
+  category: { fontSize: 12, lineHeight: 18, color: '#64748b' },
 });

@@ -1,0 +1,964 @@
+﻿id,code,name,category,image,source_page,width,height,review_required
+R1,R1,Stop sign,regulatory/control,images/regulatory/control/R1.png,1,142,142,True
+R1.1,R1.1,Stop sign,regulatory/control,images/regulatory/control/R1.1.png,1,140,178,True
+R1.2,R1.2,Stop/Yield,regulatory/control,images/regulatory/control/R1.2.png,1,101,195,True
+R1.3,R1.3,3-Way stop sign,regulatory/control,images/regulatory/control/R1.3.png,1,143,195,True
+R1.4,R1.4,4-Way stop sign,regulatory/control,images/regulatory/control/R1.4.png,1,142,195,True
+R1.5,R1.5,Stop/Go sign,regulatory/control,images/regulatory/control/R1.5.png,1,92,191,True
+R2,R2,Yield sign,regulatory/control,images/regulatory/control/R2.png,1,161,142,True
+R2.1,R2.1,Yield to pedestrians sign,regulatory/control,images/regulatory/control/R2.1.png,1,160,217,True
+R2.2,R2.2,Yield at mini-circle sign,regulatory/control,images/regulatory/control/R2.2.png,1,160,143,True
+R3,R3,No entry sign,regulatory/control,images/regulatory/control/R3.png,1,142,143,True
+R4.1,R4.1,One-way roadway signs,regulatory/control,images/regulatory/control/R4.1.png,1,112,88,True
+R4.2,R4.2,One-way roadway signs,regulatory/control,images/regulatory/control/R4.2.png,1,111,88,True
+R4.3,R4.3,One-way roadway signs,regulatory/control,images/regulatory/control/R4.3.png,1,88,112,True
+R5,R5,Pedestrian priority sign,regulatory/control,images/regulatory/control/R5.png,1,143,143,True
+R6,R6,Yield to oncoming traffic sign,regulatory/control,images/regulatory/control/R6.png,1,142,142,True
+R101,R101,Minimum Speed sign,regulatory/command,images/regulatory/command/R101.png,1,142,140,True
+R102,R102,Vehicles exceeding mass only sign,regulatory/command,images/regulatory/command/R102.png,1,143,140,True
+R103,R103,Keep left sign,regulatory/command,images/regulatory/command/R103.png,1,142,140,True
+R104,R104,Keep right sign,regulatory/command,images/regulatory/command/R104.png,1,143,140,True
+R105,R105,Proceed left only sign,regulatory/command,images/regulatory/command/R105.png,1,142,140,True
+R106,R106,Proceed right only sign,regulatory/command,images/regulatory/command/R106.png,1,142,140,True
+R107,R107,Proceed straight only sign,regulatory/command,images/regulatory/command/R107.png,1,143,140,True
+R108,R108,Turn left sign,regulatory/command,images/regulatory/command/R108.png,1,142,140,True
+R109,R109,Turn right sign,regulatory/command,images/regulatory/command/R109.png,1,143,140,True
+R110,R110,Pedestrians only sign,regulatory/command,images/regulatory/command/R110.png,1,142,140,True
+R111,R111,Pedal cycles only sign,regulatory/command,images/regulatory/command/R111.png,1,142,140,True
+R112,R112,Pedal cycles & pedestrians only sign,regulatory/command,images/regulatory/command/R112.png,1,143,140,True
+R113,R113,Pedal cycles & pedestrians only sign,regulatory/command,images/regulatory/command/R113.png,1,142,140,True
+R114,R114,Pedal cycles & pedestrians only sign,regulatory/command,images/regulatory/command/R114.png,1,142,140,True
+R115,R115,Pedal cycles & pedestrians only sign,regulatory/command,images/regulatory/command/R115.png,1,143,140,True
+R116,R116,Motor cycles only sign,regulatory/command,images/regulatory/command/R116.png,1,142,140,True
+R117,R117,Motor cars only sign,regulatory/command,images/regulatory/command/R117.png,1,143,142,True
+R118,R118,Taxis only sign,regulatory/command,images/regulatory/command/R118.png,1,142,142,True
+R119,R119,Minibuses only sign,regulatory/command,images/regulatory/command/R119.png,1,143,142,True
+R120,R120,Midibus only sign,regulatory/command,images/regulatory/command/R120.png,1,142,142,True
+R121,R121,Buses only sign,regulatory/command,images/regulatory/command/R121.png,1,142,142,True
+R122,R122,Delivery vehicles only sign,regulatory/command,images/regulatory/command/R122.png,1,142,142,True
+R123,R123,Goods vehicles only sign,regulatory/command,images/regulatory/command/R123.png,1,142,142,True
+R124,R124,Goods vehicles over indicated GVM only sign,regulatory/command,images/regulatory/command/R124.png,1,143,142,True
+R125,R125,Construction vehicles only sign,regulatory/command,images/regulatory/command/R125.png,1,143,142,True
+R126,R126,Vehicles conveying dangerous goods only sign,regulatory/command,images/regulatory/command/R126.png,1,143,142,True
+R127,R127,Abnormal vehicles only sign,regulatory/command,images/regulatory/command/R127.png,1,142,142,True
+R128,R128,Rickshaws only sign,regulatory/command,images/regulatory/command/R128.png,1,143,142,True
+R129,R129,Tour buses only sign,regulatory/command,images/regulatory/command/R129.png,1,142,142,True
+R130,R130,Agricultural vehicles only sign,regulatory/command,images/regulatory/command/R130.png,1,143,142,True
+R131,R131,Animal-drawn vehicles only sign,regulatory/command,images/regulatory/command/R131.png,1,142,142,True
+R132,R132,+IN11.3,regulatory/command,images/regulatory/command/R132.png,1,143,142,True
+R133,R133,Switch head lamps on sign,regulatory/command,images/regulatory/command/R133.png,1,142,142,True
+R134,R134,Buses & minibuses only sign,regulatory/command,images/regulatory/command/R134.png,1,142,142,True
+R135,R135,Buses & midibuses only sign,regulatory/command,images/regulatory/command/R135.png,1,143,142,True
+R136,R136,"Buses, midibuses & minibuses only sign",regulatory/command,images/regulatory/command/R136.png,1,182,182,True
+R137,R137,Roundabout sign,regulatory/command,images/regulatory/command/R137.png,1,143,142,True
+R138,R138,Trams only sign,regulatory/command,images/regulatory/command/R138.png,1,142,142,True
+R139,R139,Buses & trams only sign,regulatory/command,images/regulatory/command/R139.png,1,143,142,True
+R140,R140,"Buses, trams & minibuses only sign",regulatory/command,images/regulatory/command/R140.png,1,184,184,True
+R201,R201,Speed limit sign,regulatory/prohibition,images/regulatory/prohibition/R201.png,1,142,142,True
+R202,R202,Mass limit sign,regulatory/prohibition,images/regulatory/prohibition/R202.png,1,142,142,True
+R203,R203,Axle massload limit sign,regulatory/prohibition,images/regulatory/prohibition/R203.png,1,143,142,True
+R204,R204,-RF+IN11.3-SS3,regulatory/prohibition,images/regulatory/prohibition/R204.png,1,142,142,True
+R205,R205,Length limit sign,regulatory/prohibition,images/regulatory/prohibition/R205.png,1,143,142,True
+R206,R206,Excessive noise prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R206.png,1,142,142,True
+R207,R207,Hitch-hiking prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R207.png,1,143,142,True
+R208,R208,Unauthorized vehicles prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R208.png,1,142,143,True
+R209,R209,Left turn ahead prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R209.png,1,142,143,True
+R210,R210,Right turn ahead prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R210.png,1,142,143,True
+R211,R211,Left turn prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R211.png,1,143,143,True
+R212,R212,Right turn prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R212.png,1,142,143,True
+R213,R213,U-turn prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R213.png,1,142,143,True
+R214,R214,+IN11.2,regulatory/prohibition,images/regulatory/prohibition/R214.png,1,143,143,True
+R215,R215,Overtaking by goods vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R215.png,1,142,143,True
+R216,R216,Parking prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R216.png,1,143,143,True
+R217,R217,Stopping prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R217.png,1,143,143,True
+R218,R218,Pedestrian prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R218.png,1,142,143,True
+R219,R219,Pedal cycle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R219.png,1,143,143,True
+R220,R220,Pedal cycle & pedestrian prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R220.png,1,142,143,True
+R222,R222,Motor cycle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R222.png,1,142,143,True
+R223,R223,Motor car prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R223.png,1,143,143,True
+R224,R224,Taxi prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R224.png,1,143,143,True
+R225,R225,Minibus prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R225.png,1,142,142,True
+R226,R226,Midibus prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R226.png,1,142,142,True
+R227,R227,Bus prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R227.png,1,142,142,True
+R228,R228,Delivery vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R228.png,1,143,142,True
+R229,R229,Goods vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R229.png,1,142,142,True
+R230,R230,Goods vehicle over indicated GVM prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R230.png,1,142,142,True
+R231,R231,Construction vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R231.png,1,143,142,True
+R232,R232,Vehicle conveying dangerous goods prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R232.png,1,142,142,True
+R233,R233,Abnormal vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R233.png,1,143,142,True
+R234,R234,Rickshaw prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R234.png,1,143,142,True
+R235,R235,Tour bus prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R235.png,1,142,142,True
+R236,R236,Agricultural vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R236.png,1,143,142,True
+R237,R237,Animal-drawn vehicle prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R237.png,1,142,142,True
+R238,R238,Horses & riders prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R238.png,1,143,142,True
+R239,R239,Width limit sign,regulatory/prohibition,images/regulatory/prohibition/R239.png,1,142,142,True
+R240,R240,Towed vehicles prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R240.png,1,143,142,True
+R241,R241,Hawkers prohibited sign,regulatory/prohibition,images/regulatory/prohibition/R241.png,1,142,143,True
+R301,R301,Bus reservation sign,regulatory/reservation,images/regulatory/reservation/R301.png,1,112,142,True
+R301-P,R301-P,Bus parking reservation sign,regulatory/reservation,images/regulatory/reservation/R301-P.png,1,111,147,True
+R302,R302,Bus lane reservation sign,regulatory/reservation,images/regulatory/reservation/R302.png,1,112,142,True
+R303,R303,Bus lane reservation begins sign,regulatory/reservation,images/regulatory/reservation/R303.png,1,111,142,True
+R304,R304,Pedal cycle lane reservation sign,regulatory/reservation,images/regulatory/reservation/R304.png,1,111,142,True
+R304-P,R304-P,Pedal cycle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R304-P.png,1,112,142,True
+R305-P,R305-P,Parking reservation sign,regulatory/reservation,images/regulatory/reservation/R305-P.png,1,111,142,True
+R306-P,R306-P,Limited parking reservation sign,regulatory/reservation,images/regulatory/reservation/R306-P.png,1,112,142,True
+R307,R307,Motor cycle reservation sign,regulatory/reservation,images/regulatory/reservation/R307.png,1,111,142,True
+R307-P,R307-P,Motor cycle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R307-P.png,1,111,142,True
+R308,R308,Motor car reservation sign,regulatory/reservation,images/regulatory/reservation/R308.png,1,111,142,True
+R308-P,R308-P,Motor car parking reservation sign,regulatory/reservation,images/regulatory/reservation/R308-P.png,1,111,142,True
+R309,R309,Taxi reservation sign,regulatory/reservation,images/regulatory/reservation/R309.png,1,112,142,True
+R309-P,R309-P,Taxi parking reservation sign,regulatory/reservation,images/regulatory/reservation/R309-P.png,1,111,142,True
+R310,R310,Minibus reservation sign,regulatory/reservation,images/regulatory/reservation/R310.png,1,112,142,True
+R310-P,R310-P,Minibus parking reservation sign,regulatory/reservation,images/regulatory/reservation/R310-P.png,1,111,142,True
+R311,R311,Midibus reservation sign,regulatory/reservation,images/regulatory/reservation/R311.png,1,112,142,True
+R311-P,R311-P,Midibus parking reservation sign,regulatory/reservation,images/regulatory/reservation/R311-P.png,1,111,142,True
+R312,R312,Delivery vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R312.png,1,112,142,True
+R312-P,R312-P,Delivery vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R312-P.png,1,111,142,True
+R313,R313,Goods vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R313.png,1,111,142,True
+R313-P,R313-P,Goods vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R313-P.png,1,112,142,True
+R314,R314,Goods vehicle over indicated GVM reservation sign,regulatory/reservation,images/regulatory/reservation/R314.png,1,111,142,True
+R314-P,R314-P,Goods vehicle over indicated GVM parking reservation sign,regulatory/reservation,images/regulatory/reservation/R314-P.png,1,112,142,True
+R315,R315,Construction vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R315.png,1,111,142,True
+R315-P,R315-P,Construction vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R315-P.png,1,111,142,True
+R316,R316,Vehicle conveying dangerous goods reservation sign,regulatory/reservation,images/regulatory/reservation/R316.png,1,111,142,True
+R316-P,R316-P,Vehicle conveying dangerous goods parking reservation sign,regulatory/reservation,images/regulatory/reservation/R316-P.png,1,111,142,True
+R317,R317,Abnormal vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R317.png,1,112,142,True
+R317-P,R317-P,Abnormal vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R317-P.png,1,111,142,True
+R318,R318,Rickshaw reservation sign,regulatory/reservation,images/regulatory/reservation/R318.png,1,112,142,True
+R318-P,R318-P,Rickshaw parking reservation sign,regulatory/reservation,images/regulatory/reservation/R318-P.png,1,111,142,True
+R319,R319,Tour bus reservation sign,regulatory/reservation,images/regulatory/reservation/R319.png,1,112,142,True
+R319-P,R319-P,Tour bus parking reservation sign,regulatory/reservation,images/regulatory/reservation/R319-P.png,1,111,142,True
+R320,R320,High occupancy vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R320.png,1,112,142,True
+R320-P,R320-P,High occupancy vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R320-P.png,1,111,143,True
+R321,R321,Emergency vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R321.png,1,111,143,True
+R321-P,R321-P,Emergency vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R321-P.png,1,112,143,True
+R322,R322,Police vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R322.png,1,111,143,True
+R322-P,R322-P,Police vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R322-P.png,1,112,143,True
+R323,R323,Disabled persons vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R323.png,1,111,142,True
+R323-P,R323-P,Disabled persons vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R323-P.png,1,111,142,True
+R324,R324,Authorized vehicle reservation sign,regulatory/reservation,images/regulatory/reservation/R324.png,1,111,142,True
+R324-P,R324-P,Authorized vehicle parking reservation sign,regulatory/reservation,images/regulatory/reservation/R324-P.png,1,111,142,True
+R325,R325,Bus stop reservation sign,regulatory/reservation,images/regulatory/reservation/R325.png,1,112,205,True
+R326,R326,Minibus stop reservation sign,regulatory/reservation,images/regulatory/reservation/R326.png,1,111,205,True
+R327,R327,Bus & minibus reservation sign,regulatory/reservation,images/regulatory/reservation/R327.png,1,112,142,True
+R327-P,R327-P,Bus & minibus parking reservation sign,regulatory/reservation,images/regulatory/reservation/R327-P.png,1,111,142,True
+R328,R328,Bus & minibus lane reservation sign,regulatory/reservation,images/regulatory/reservation/R328.png,1,112,142,True
+R329,R329,Bus & minibus lane reservation begins sign,regulatory/reservation,images/regulatory/reservation/R329.png,1,111,142,True
+R330,R330,Bus & midibus reservation sign,regulatory/reservation,images/regulatory/reservation/R330.png,1,112,142,True
+R330-P,R330-P,Bus & midibus parking reservation sign,regulatory/reservation,images/regulatory/reservation/R330-P.png,1,111,142,True
+R331,R331,Bus & midibus lane reservation sign,regulatory/reservation,images/regulatory/reservation/R331.png,1,111,142,True
+R332,R332,Bus & midibus lane reservation begins sign,regulatory/reservation,images/regulatory/reservation/R332.png,1,112,142,True
+R333,R333,"Bus, midibus & minibus reservation sign",regulatory/reservation,images/regulatory/reservation/R333.png,1,111,172,True
+R333-P,R333-P,"Bus, midibus & minibus parking reservation sign",regulatory/reservation,images/regulatory/reservation/R333-P.png,1,111,172,True
+R334,R334,"Bus, midibus & minibus lane reservation sign",regulatory/reservation,images/regulatory/reservation/R334.png,1,111,172,True
+R335,R335,"Bus, midibus & minibus lane reservation begins sign",regulatory/reservation,images/regulatory/reservation/R335.png,1,111,172,True
+R336,R336,High occupancy vehicle lane reservation sign,regulatory/reservation,images/regulatory/reservation/R336.png,1,111,142,True
+R337,R337,High occupancy vehicle lane reservation begins sign,regulatory/reservation,images/regulatory/reservation/R337.png,1,111,142,True
+R338,R338,Tram reservation sign,regulatory/reservation,images/regulatory/reservation/R338.png,1,112,142,True
+R339,R339,Tram lane reservation sign,regulatory/reservation,images/regulatory/reservation/R339.png,1,111,142,True
+R340,R340,Tram lane reservation begins sign,regulatory/reservation,images/regulatory/reservation/R340.png,1,112,143,True
+R341,R341,Tram stop reservation sign,regulatory/reservation,images/regulatory/reservation/R341.png,1,111,205,True
+R342,R342,Bus & tram reservation sign,regulatory/reservation,images/regulatory/reservation/R342.png,1,112,143,True
+R343,R343,Bus & tram lane reservation sign,regulatory/reservation,images/regulatory/reservation/R343.png,1,111,143,True
+R344,R344,Bus & tram lane reservation begins sign,regulatory/reservation,images/regulatory/reservation/R344.png,1,111,143,True
+R345,R345,"Bus, minibus & tram reservation sign",regulatory/reservation,images/regulatory/reservation/R345.png,1,111,176,True
+R346,R346,"Bus, minibus & tram lane reservation sign",regulatory/reservation,images/regulatory/reservation/R346.png,1,111,177,True
+R347,R347,"Bus, minibus & tram lane reservation begins sign",regulatory/reservation,images/regulatory/reservation/R347.png,1,112,177,True
+R348,R348,Bus lane right reservation sign,regulatory/reservation,images/regulatory/reservation/R348.png,1,111,143,True
+R349,R349,Bus & minibus lane right reservation sign,regulatory/reservation,images/regulatory/reservation/R349.png,1,112,143,True
+R350,R350,Bus & tram lane right reservation sign,regulatory/reservation,images/regulatory/reservation/R350.png,1,111,143,True
+R351,R351,"Bus, minibus & tram lane right reservation sign",regulatory/reservation,images/regulatory/reservation/R351.png,1,111,177,True
+R352,R352,High occupancy vehicle lane right reservation sign,regulatory/reservation,images/regulatory/reservation/R352.png,1,111,143,True
+R353,R353,Authorized passenger transport vehicle lane reservation sign,regulatory/reservation,images/regulatory/reservation/R353.png,1,111,143,True
+R354,R354,Authorized passenger transport vehicle lane right reservation,regulatory/reservation,images/regulatory/reservation/R354.png,1,112,143,True
+R401,R401,Dual-carriageway freeway begins sign,regulatory/comprehensive,images/regulatory/comprehensive/R401.png,1,111,142,True
+R402,R402,Single-carriageway freeway begins sign,regulatory/comprehensive,images/regulatory/comprehensive/R402.png,1,111,142,True
+R403,R403,Woonerf sign,regulatory/comprehensive,images/regulatory/comprehensive/R403.png,1,111,142,True
+(R)501,(R)501,One period time limit sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)501.png,1,143,64,True
+(R)502,(R)502,Two periods time limit sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)502.png,1,142,92,True
+(R)503,(R)503,Two periods or days time limit sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)503.png,1,143,137,True
+(R)504,(R)504,Three periods or days time limit sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)504.png,1,142,167,True
+(R)505,(R)505,Maximum stay during two periods or days time limit sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)505.png,1,143,167,True
+(R)506,(R)506,Maximum stay during one period time limit sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)506.png,1,143,111,True
+(R)511,(R)511,Day condition sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)511.png,1,141,109,True
+(R)512,(R)512,Night condition sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)512.png,1,140,109,True
+(R)520,(R)520,Reserved movement left by vehicle class sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)520.png,1,140,109,True
+(R)521,(R)521,Reserved movement right by vehicle class sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)521.png,1,141,109,True
+(R)522,(R)522,Reserved movement to left & right by vehicle class sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)522.png,1,140,109,True
+(R)523,(R)523,Pay & display sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)523.png,1,141,109,True
+(R)530,(R)530,Operator identity (logo) sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)530.png,1,157,113,True
+(R)531,(R)531,Operator identity (words) sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)531.png,1,141,109,True
+(R)532,(R)532,Mass limit sign (text),regulatory/selective-restriction,images/regulatory/selective-restriction/(R)532.png,1,140,109,True
+(R)533,(R)533,Motor cycle engine size limit sign (text),regulatory/selective-restriction,images/regulatory/selective-restriction/(R)533.png,1,141,109,True
+(R)534,(R)534,“and Local Access Only” limit sign (text),regulatory/selective-restriction,images/regulatory/selective-restriction/(R)534.png,1,140,181,True
+(R)535,(R)535,Distance “For” limit sign (text),regulatory/selective-restriction,images/regulatory/selective-restriction/(R)535.png,1,141,86,True
+(R)540,(R)540,Maximum number of vehicles sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)540.png,1,141,110,True
+(R)560,(R)560,Buses sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)560.png,1,141,113,True
+(R)561,(R)561,Pedal cycles sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)561.png,1,140,113,True
+(R)562,(R)562,Motor cycles sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)562.png,1,141,109,True
+(R)563,(R)563,Motor cars sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)563.png,1,140,109,True
+(R)564,(R)564,Taxi sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)564.png,1,141,109,True
+(R)565,(R)565,Minibus sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)565.png,1,140,109,True
+(R)566,(R)566,Midibus sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)566.png,1,141,109,True
+(R)567,(R)567,Delivery vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)567.png,1,140,109,True
+(R)568,(R)568,Goods vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)568.png,1,140,109,True
+(R)569,(R)569,Goods vehicle over indicated GVM sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)569.png,1,141,109,True
+(R)570,(R)570,Construction vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)570.png,1,140,109,True
+(R)571,(R)571,Vehicle conveying dangerous goods sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)571.png,1,141,109,True
+(R)572,(R)572,Abnormal vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)572.png,1,140,109,True
+(R)573,(R)573,Rickshaw sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)573.png,1,141,109,True
+(R)574,(R)574,Tour bus sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)574.png,1,140,109,True
+(R)575,(R)575,High occupancy vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)575.png,1,140,109,True
+(R)576,(R)576,Emergency vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)576.png,1,141,109,True
+(R)577,(R)577,Police vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)577.png,1,140,109,True
+(R)578,(R)578,Disabled persons vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)578.png,1,141,109,True
+(R)579,(R)579,Authorized vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)579.png,1,140,109,True
+(R)580,(R)580,Agricultural vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)580.png,1,141,109,True
+(R)581,(R)581,Animal-drawn vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)581.png,1,140,110,True
+(R)582,(R)582,Towed vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)582.png,1,141,110,True
+(R)583,(R)583,Tram vehicle sign,regulatory/selective-restriction,images/regulatory/selective-restriction/(R)583.png,1,140,110,True
+(R)600,(R)600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)600.png,1,120,121,True
+(R)600__2,(R)600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)600__2.png,1,114,143,True
+(R)132-600,(R)132-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)132-600.png,1,142,142,True
+(R)133-600,(R)133-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)133-600.png,1,143,142,True
+(R)202-600,(R)202-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)202-600.png,1,142,142,True
+(R)304-600,(R)304-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)304-600.png,1,111,142,True
+(R)401-600,(R)401-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)401-600.png,1,111,142,True
+(R)402-600,(R)402-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)402-600.png,1,111,142,True
+(R)403-600,(R)403-600,,regulatory/de-restriction,images/regulatory/de-restriction/(R)403-600.png,1,111,142,True
+S1,S1,,signals,images/signals/S1.png,1,85,172,True
+S1(L),S1(L),,signals,images/signals/S1(L).png,1,128,172,True
+S1B,S1B,,signals,images/signals/S1B.png,1,84,172,True
+S1T,S1T,,signals,images/signals/S1T.png,1,85,171,True
+S1A,S1A,,signals,images/signals/S1A.png,1,84,171,True
+S1AR,S1AR,,signals,images/signals/S1AR.png,1,85,172,True
+S1AL,S1AL,,signals,images/signals/S1AL.png,1,85,172,True
+S2,S2,,signals,images/signals/S2.png,1,85,171,True
+S3,S3,,signals,images/signals/S3.png,1,85,172,True
+S4,S4,,signals,images/signals/S4.png,1,85,171,True
+S5,S5,,signals,images/signals/S5.png,1,85,215,True
+S6,S6,,signals,images/signals/S6.png,1,85,215,True
+S7,S7,,signals,images/signals/S7.png,1,85,215,True
+S8,S8,,signals,images/signals/S8.png,1,128,171,True
+S8B,S8B,,signals,images/signals/S8B.png,1,128,172,True
+S8T,S8T,,signals,images/signals/S8T.png,1,128,172,True
+S9,S9,,signals,images/signals/S9.png,1,128,172,True
+S9B,S9B,,signals,images/signals/S9B.png,1,128,171,True
+S9T,S9T,,signals,images/signals/S9T.png,1,129,171,True
+S10R,S10R,,signals,images/signals/S10R.png,1,85,129,True
+S10L,S10L,,signals,images/signals/S10L.png,1,85,129,True
+S11,S11,,signals,images/signals/S11.png,1,62,106,True
+S12,S12,,signals,images/signals/S12.png,1,84,129,True
+S13,S13,,signals,images/signals/S13.png,1,128,172,True
+S14,S14,,signals,images/signals/S14.png,1,128,171,True
+S15,S15,,signals,images/signals/S15.png,1,128,215,True
+S16,S16,,signals,images/signals/S16.png,1,147,169,True
+S17,S17,,signals,images/signals/S17.png,1,147,169,True
+S18,S18,,signals,images/signals/S18.png,1,147,169,True
+S19,S19,,signals,images/signals/S19.png,1,147,169,True
+S20,S20,,signals,images/signals/S20.png,1,64,110,True
+SS1-a,SS1-a,,signals,images/signals/SS1-a.png,1,63,177,True
+SS1-b,SS1-b,,signals,images/signals/SS1-b.png,1,97,170,True
+SS1-c,SS1-c,,signals,images/signals/SS1-c.png,1,98,177,True
+SS1-d,SS1-d,,signals,images/signals/SS1-d.png,1,57,178,True
+SS1-e,SS1-e,,signals,images/signals/SS1-e.png,1,57,178,True
+SS2-a,SS2-a,,signals,images/signals/SS2-a.png,1,161,162,True
+SS2-b,SS2-b,,signals,images/signals/SS2-b.png,1,181,180,True
+SS2-c,SS2-c,,signals,images/signals/SS2-c.png,1,162,162,True
+SS2-d,SS2-d,,signals,images/signals/SS2-d.png,1,97,162,True
+SS2-e-1,SS2-e-1,,signals,images/signals/SS2-e-1.png,1,254,163,True
+SS2-e-2,SS2-e-2,,signals,images/signals/SS2-e-2.png,1,304,155,True
+SS3-1,SS3-1,,signals,images/signals/SS3-1.png,1,128,129,True
+SS3-2,SS3-2,,signals,images/signals/SS3-2.png,1,132,153,True
+SS3-3,SS3-3,,signals,images/signals/SS3-3.png,1,114,177,True
+FRD,FRD,,signals,images/signals/FRD.png,1,85,178,True
+FRD-R1,FRD-R1,,signals,images/signals/FRD-R1.png,1,102,178,True
+W101,W101,Crossroad sign,warning/road-layout,images/warning/road-layout/W101.png,2,161,145,True
+W102,W102,Priority crossroad sign,warning/road-layout,images/warning/road-layout/W102.png,2,160,145,True
+W103,W103,Secondary crossroad sign,warning/road-layout,images/warning/road-layout/W103.png,2,160,142,True
+W104,W104,T- & skew T-junction sign,warning/road-layout,images/warning/road-layout/W104.png,2,160,142,True
+W105,W105,T- & skew T-junction sign,warning/road-layout,images/warning/road-layout/W105.png,2,161,142,True
+W106,W106,T- & skew T-junction sign,warning/road-layout,images/warning/road-layout/W106.png,2,160,142,True
+W107,W107,Side road junction sign,warning/road-layout,images/warning/road-layout/W107.png,2,161,142,True
+W108,W108,Side road junction sign,warning/road-layout,images/warning/road-layout/W108.png,2,160,142,True
+W109,W109,Staggered junction sign,warning/road-layout,images/warning/road-layout/W109.png,2,160,142,True
+W110,W110,Staggered junction sign,warning/road-layout,images/warning/road-layout/W110.png,2,161,142,True
+W111,W111,Sharp junction sign,warning/road-layout,images/warning/road-layout/W111.png,2,161,142,True
+W112,W112,Sharp junction sign,warning/road-layout,images/warning/road-layout/W112.png,2,160,142,True
+W113,W113,Sharp junction sign,warning/road-layout,images/warning/road-layout/W113.png,2,160,142,True
+W114,W114,Sharp junction sign,warning/road-layout,images/warning/road-layout/W114.png,2,160,142,True
+W115,W115,Y-junction sign,warning/road-layout,images/warning/road-layout/W115.png,2,161,142,True
+W116,W116,End of dual roadway sign,warning/road-layout,images/warning/road-layout/W116.png,2,161,142,True
+W117,W117,End of dual roadway sign,warning/road-layout,images/warning/road-layout/W117.png,2,161,143,True
+W118,W118,Beginning of dual roadway sign,warning/road-layout,images/warning/road-layout/W118.png,2,160,143,True
+W119,W119,Beginning of dual roadway sign,warning/road-layout,images/warning/road-layout/W119.png,2,160,143,True
+W201,W201,Traffic circle  sign,warning/direction-of-movement,images/warning/direction-of-movement/W201.png,2,161,143,True
+W202,W202,+IN11.1,warning/direction-of-movement,images/warning/direction-of-movement/W202.png,2,161,143,True
+W203,W203,Gentle curve sign,warning/direction-of-movement,images/warning/direction-of-movement/W203.png,2,161,146,True
+W204,W204,Sharp curve sign,warning/direction-of-movement,images/warning/direction-of-movement/W204.png,2,160,143,True
+W205,W205,Sharp curve sign,warning/direction-of-movement,images/warning/direction-of-movement/W205.png,2,160,143,True
+W206,W206,Hairpin bend sign,warning/direction-of-movement,images/warning/direction-of-movement/W206.png,2,161,143,True
+W207,W207,Hairpin bend sign,warning/direction-of-movement,images/warning/direction-of-movement/W207.png,2,161,143,True
+W208,W208,Winding road sign,warning/direction-of-movement,images/warning/direction-of-movement/W208.png,2,161,143,True
+W209,W209,Winding road sign,warning/direction-of-movement,images/warning/direction-of-movement/W209.png,2,161,143,True
+W210,W210,Combined curves sign,warning/direction-of-movement,images/warning/direction-of-movement/W210.png,2,161,143,True
+W211,W211,Combined curves sign,warning/direction-of-movement,images/warning/direction-of-movement/W211.png,2,161,143,True
+W212,W212,Two-way traffic sign,warning/direction-of-movement,images/warning/direction-of-movement/W212.png,2,161,143,True
+W213,W213,Two-way traffic crossroad sign,warning/direction-of-movement,images/warning/direction-of-movement/W213.png,2,161,143,True
+W214,W214,Lane ends sign,warning/direction-of-movement,images/warning/direction-of-movement/W214.png,2,161,143,True
+W215,W215,Lane ends sign,warning/direction-of-movement,images/warning/direction-of-movement/W215.png,2,160,143,True
+W216,W216,+IN11.3,warning/direction-of-movement,images/warning/direction-of-movement/W216.png,2,160,143,True
+W217,W217,Concealed driveway sign,warning/direction-of-movement,images/warning/direction-of-movement/W217.png,2,161,143,True
+W218,W218,Concealed driveway sign,warning/direction-of-movement,images/warning/direction-of-movement/W218.png,2,161,143,True
+W301,W301,Traffic signal ahead sign,warning/symbolic,images/warning/symbolic/W301.png,2,160,146,True
+W302,W302,Traffic control “STOP” ahead sign,warning/symbolic,images/warning/symbolic/W302.png,2,161,146,True
+W303,W303,Traffic control “YIELD” ahead sign,warning/symbolic,images/warning/symbolic/W303.png,2,161,143,True
+W306,W306,Pedestrian crossing sign,warning/symbolic,images/warning/symbolic/W306.png,2,161,143,True
+W307,W307,Pedestrians sign,warning/symbolic,images/warning/symbolic/W307.png,2,161,143,True
+W308,W308,Children sign,warning/symbolic,images/warning/symbolic/W308.png,2,161,143,True
+W309,W309,Cyclists sign,warning/symbolic,images/warning/symbolic/W309.png,2,161,143,True
+W310,W310,Farm animals sign,warning/symbolic,images/warning/symbolic/W310.png,2,161,142,True
+W311,W311,Farm animals sign,warning/symbolic,images/warning/symbolic/W311.png,2,161,142,True
+W312,W312,Farm animals sign,warning/symbolic,images/warning/symbolic/W312.png,2,161,142,True
+W313,W313,Wild animals ahead sign,warning/symbolic,images/warning/symbolic/W313.png,2,160,142,True
+W314,W314,Gate sign,warning/symbolic,images/warning/symbolic/W314.png,2,160,142,True
+W315,W315,Motor gate sign,warning/symbolic,images/warning/symbolic/W315.png,2,160,142,True
+W316,W316,Motor gate sign,warning/symbolic,images/warning/symbolic/W316.png,2,161,142,True
+W317,W317,Motor gate sign,warning/symbolic,images/warning/symbolic/W317.png,2,160,142,True
+W318,W318,Railway crossing sign,warning/symbolic,images/warning/symbolic/W318.png,2,161,142,True
+W319,W319,Tunnel sign,warning/symbolic,images/warning/symbolic/W319.png,2,161,143,True
+W320,W320,Height restriction sign,warning/symbolic,images/warning/symbolic/W320.png,2,160,142,True
+W321,W321,Length restricted sign,warning/symbolic,images/warning/symbolic/W321.png,2,161,142,True
+W322,W322,-WF+IN11.2-SS3,warning/symbolic,images/warning/symbolic/W322.png,2,161,142,True
+W323,W323,Steep descent & ascent sign,warning/symbolic,images/warning/symbolic/W323.png,2,160,142,True
+W324,W324,Slow moving heavy vehicles sign,warning/symbolic,images/warning/symbolic/W324.png,2,160,142,True
+W325,W325,Gravel road begins sign,warning/symbolic,images/warning/symbolic/W325.png,2,161,143,True
+W326,W326,Narrow bridge sign,warning/symbolic,images/warning/symbolic/W326.png,2,161,142,True
+W327,W327,One vehicle width structure sign,warning/symbolic,images/warning/symbolic/W327.png,2,161,142,True
+W328,W328,Road narrrows from both sides sign,warning/symbolic,images/warning/symbolic/W328.png,2,161,143,True
+W329,W329,Road narrows from one side only sign,warning/symbolic,images/warning/symbolic/W329.png,2,160,143,True
+W330,W330,Road narrows from one side only sign,warning/symbolic,images/warning/symbolic/W330.png,2,160,143,True
+W331,W331,Uneven roadway sign,warning/symbolic,images/warning/symbolic/W331.png,2,160,143,True
+W332,W332,-RB,warning/symbolic,images/warning/symbolic/W332.png,2,161,143,True
+W333,W333,Slippery road sign,warning/symbolic,images/warning/symbolic/W333.png,2,160,143,True
+W334,W334,Falling rocks sign,warning/symbolic,images/warning/symbolic/W334.png,2,161,143,True
+W335,W335,Falling rocks sign,warning/symbolic,images/warning/symbolic/W335.png,2,160,143,True
+W339,W339,+IN11.4,warning/symbolic,images/warning/symbolic/W339.png,2,160,143,True
+W346,W346,Emergency flashing light sign,warning/symbolic,images/warning/symbolic/W346.png,2,161,143,True
+W348,W348,Jetty edge or river-bank sign,warning/symbolic,images/warning/symbolic/W348.png,2,161,143,True
+W349,W349,Crosswinds sign,warning/symbolic,images/warning/symbolic/W349.png,2,160,143,True
+W350,W350,+W339-WD+IN11.4,warning/symbolic,images/warning/symbolic/W350.png,2,160,143,True
+W351,W351,Low flying aircraft sign,warning/symbolic,images/warning/symbolic/W351.png,2,161,143,True
+W352,W352,Agricultural vehicle sign,warning/symbolic,images/warning/symbolic/W352.png,2,161,143,True
+W354,W354,Reduced visibility sign,warning/symbolic,images/warning/symbolic/W354.png,2,161,143,True
+W355,W355,Congestion sign,warning/symbolic,images/warning/symbolic/W355.png,2,161,142,True
+W356,W356,Horses & riders sign,warning/symbolic,images/warning/symbolic/W356.png,2,160,142,True
+W357,W357,Elephant sign,warning/symbolic,images/warning/symbolic/W357.png,2,160,142,True
+W358,W358,Warthog sign,warning/symbolic,images/warning/symbolic/W358.png,2,160,142,True
+W359,W359,Hippo sign,warning/symbolic,images/warning/symbolic/W359.png,2,161,142,True
+W360,W360,Width restricted sign,warning/symbolic,images/warning/symbolic/W360.png,2,161,142,True
+W361,W361,Electrical shock sign,warning/symbolic,images/warning/symbolic/W361.png,2,161,142,True
+W362,W362,Tram sign,warning/symbolic,images/warning/symbolic/W362.png,2,160,142,True
+W363,W363,Gravel road ends sign,warning/symbolic,images/warning/symbolic/W363.png,2,160,142,True
+W401,W401,Danger plate sign,warning/hazard-marker,images/warning/hazard-marker/W401.png,2,48,142,True
+W402,W402,Danger plate sign,warning/hazard-marker,images/warning/hazard-marker/W402.png,2,48,142,True
+W403,W403,Railway crossing sign,warning/hazard-marker,images/warning/hazard-marker/W403.png,2,161,147,True
+W404,W404,Railway crossing sign,warning/hazard-marker,images/warning/hazard-marker/W404.png,2,142,117,True
+W405,W405,Sharp curve chevron sign,warning/hazard-marker,images/warning/hazard-marker/W405.png,2,67,68,True
+W406,W406,Sharp curve chevron sign,warning/hazard-marker,images/warning/hazard-marker/W406.png,2,67,68,True
+W407,W407,Sharp curve chevron sign,warning/hazard-marker,images/warning/hazard-marker/W407.png,2,167,67,True
+W408,W408,Sharp curve chevron sign,warning/hazard-marker,images/warning/hazard-marker/W408.png,2,167,67,True
+W409,W409,T-junction chevron sign,warning/hazard-marker,images/warning/hazard-marker/W409.png,2,318,67,True
+W410,W410,Dead end or road closed chevron sign,warning/hazard-marker,images/warning/hazard-marker/W410.png,2,319,67,True
+W411,W411,Boom barricade sign,warning/hazard-marker,images/warning/hazard-marker/W411.png,2,438,67,True
+W413,W413,Gore plate sign,warning/hazard-marker,images/warning/hazard-marker/W413.png,2,90,142,True
+W414,W414,Gore chevron sign,warning/hazard-marker,images/warning/hazard-marker/W414.png,2,118,67,True
+W415,W415,Overhead danger plate sign,warning/hazard-marker,images/warning/hazard-marker/W415.png,2,142,48,True
+IN1,IN1,Countdown sign,information,images/information/IN1.png,2,82,129,True
+IN2,IN2,Countdown sign,information,images/information/IN2.png,2,83,129,True
+IN3,IN3,Countdown sign,information,images/information/IN3.png,2,83,129,True
+IN4,IN4,Cul-de-sac sign,information,images/information/IN4.png,2,102,132,True
+IN5,IN5,Cul-de-sac sign,information,images/information/IN5.png,2,103,132,True
+IN6,IN6,Cul-de-sac sign,information,images/information/IN6.png,2,103,132,True
+IN7,IN7,Right of way sign,information,images/information/IN7.png,2,177,177,True
+IN10,IN10,Park & ride sign,information,images/information/IN10.png,2,178,138,True
+IN11.1,IN11.1,to IN11.5*,information,images/information/IN11.1.png,2,162,56,True
+IN11.2,IN11.2,,information,images/information/IN11.2.png,2,162,56,True
+IN11.3,IN11.3,,information,images/information/IN11.3.png,2,163,56,True
+IN11.4,IN11.4,,information,images/information/IN11.4.png,2,162,56,True
+IN11.568,IN11.568,,information,images/information/IN11.568.png,2,162,109,True
+IN11.577,IN11.577,,information,images/information/IN11.577.png,2,160,124,True
+IN12,IN12,Information centre sign,information,images/information/IN12.png,2,107,138,True
+IN14,IN14,Co-ordinated traffic signals sign,information,images/information/IN14.png,2,137,177,True
+IN15,IN15,Multi-phase traffic signals sign,information,images/information/IN15.png,2,138,148,True
+IN19,IN19,Modal transfer sign,information,images/information/IN19.png,2,178,137,True
+RTM1,RTM1,Stop line marking,road-markings/regulatory,images/road-markings/regulatory/RTM1.png,2,174,247,True
+RTM2,RTM2,Yield line marking,road-markings/regulatory,images/road-markings/regulatory/RTM2.png,2,152,219,True
+RTM3,RTM3,Pedestrian crossing lines marking,road-markings/regulatory,images/road-markings/regulatory/RTM3.png,2,247,196,True
+RTM4,RTM4,Block pedestrian crossing marking,road-markings/regulatory,images/road-markings/regulatory/RTM4.png,2,224,174,True
+RM1,RM1,No overtaking marking,road-markings/regulatory,images/road-markings/regulatory/RM1.png,2,102,224,True
+RM2,RM2,No crossing marking,road-markings/regulatory,images/road-markings/regulatory/RM2.png,2,196,224,True
+RM3,RM3,Channelizing line marking,road-markings/regulatory,images/road-markings/regulatory/RM3.png,2,102,224,True
+RM4.1,RM4.1,Left edge line marking,road-markings/regulatory,images/road-markings/regulatory/RM4.1.png,2,131,224,True
+RM4.2,RM4.2,Right edge line marking,road-markings/regulatory,images/road-markings/regulatory/RM4.2.png,2,132,224,True
+RM5,RM5,Painted island marking,road-markings/regulatory,images/road-markings/regulatory/RM5.png,2,605,320,True
+RM6,RM6,Parking bay marking,road-markings/regulatory,images/road-markings/regulatory/RM6.png,2,190,240,True
+RM7,RM7,Exclusive parking bay marking,road-markings/regulatory,images/road-markings/regulatory/RM7.png,2,170,240,True
+RM8,RM8,Mandatory direction arrow marking,road-markings/regulatory,images/road-markings/regulatory/RM8.png,2,374,257,True
+RM9,RM9,Exclusive lane line marking,road-markings/regulatory,images/road-markings/regulatory/RM9.png,2,171,284,True
+RM10,RM10,Box junction marking,road-markings/regulatory,images/road-markings/regulatory/RM10.png,2,171,284,True
+RM11,RM11,Zig-zag zone marking,road-markings/regulatory,images/road-markings/regulatory/RM11.png,2,213,311,True
+RM12,RM12,No stopping line marking,road-markings/regulatory,images/road-markings/regulatory/RM12.png,2,319,240,True
+RM13,RM13,No parking line marking,road-markings/regulatory,images/road-markings/regulatory/RM13.png,2,323,255,True
+RM14,RM14,No motor cycles marking,road-markings/regulatory,images/road-markings/regulatory/RM14.png,2,284,165,True
+RM15,RM15,Mini-circle marking,road-markings/regulatory,images/road-markings/regulatory/RM15.png,2,262,261,True
+RM16,RM16,Disabled persons parking marking,road-markings/regulatory,images/road-markings/regulatory/RM16.png,2,362,212,True
+ambulance,ambulance,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/ambulance.png,2,119,167,True
+bus,bus,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/bus.png,2,118,167,True
+loading,loading,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/loading.png,2,118,167,True
+taxi,taxi,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/taxi.png,2,118,167,True
+fire,fire,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/fire.png,2,118,166,True
+rickshaw,rickshaw,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/rickshaw.png,2,118,167,True
+diplomat,diplomat,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/diplomat.png,2,119,167,True
+minibus,minibus,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/minibus.png,2,118,167,True
+SOS,SOS,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/SOS.png,2,118,167,True
+defence,defence,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/defence.png,2,119,167,True
+police,police,,road-markings/exclusive-parking-symbols,images/road-markings/exclusive-parking-symbols/police.png,2,119,167,True
+RM17-cycle,RM17-cycle,,road-markings/regulatory,images/road-markings/regulatory/RM17-cycle.png,2,133,227,True
+RM17-bus,RM17-bus,,road-markings/regulatory,images/road-markings/regulatory/RM17-bus.png,2,133,227,True
+RM17-tram,RM17-tram,,road-markings/regulatory,images/road-markings/regulatory/RM17-tram.png,2,132,227,True
+RM17-disabled,RM17-disabled,,road-markings/regulatory,images/road-markings/regulatory/RM17-disabled.png,2,133,227,True
+RM17-high-occupancy,RM17-high-occupancy,,road-markings/regulatory,images/road-markings/regulatory/RM17-high-occupancy.png,2,133,227,True
+WM1,WM1,Railway crossing marking,road-markings/warning,images/road-markings/warning/WM1.png,2,141,266,True
+WM2,WM2,Continuity line marking,road-markings/warning,images/road-markings/warning/WM2.png,2,309,247,True
+WM3,WM3,Dividing line marking,road-markings/warning,images/road-markings/warning/WM3.png,2,230,247,True
+WM4,WM4,Reversible lane line marking,road-markings/warning,images/road-markings/warning/WM4.png,2,122,247,True
+WM5,WM5,Yield sign ahead marking,road-markings/warning,images/road-markings/warning/WM5.png,2,142,266,True
+WM6,WM6,Lane reduction arrow marking,road-markings/warning,images/road-markings/warning/WM6.png,2,437,199,True
+WM7,WM7,Mandatory direction arrow ahead marking,road-markings/warning,images/road-markings/warning/WM7.png,2,386,265,True
+WM8,WM8,No overtaking or no crossing line ahead marking,road-markings/warning,images/road-markings/warning/WM8.png,2,271,176,True
+WM9.1,WM9.1,Arrestor bed ahead marking,road-markings/warning,images/road-markings/warning/WM9.1.png,2,412,288,True
+WM9.2,WM9.2,Escape road ahead marking,road-markings/warning,images/road-markings/warning/WM9.2.png,2,412,288,True
+WM10,WM10,Speed hump marking,road-markings/warning,images/road-markings/warning/WM10.png,2,219,270,True
+WM11,WM11,End of exclusive use lane arrows marking,road-markings/warning,images/road-markings/warning/WM11.png,2,450,270,True
+GM1,GM1,Lane line marking,road-markings/guidance,images/road-markings/guidance/GM1.png,2,498,248,True
+GM2,GM2,Guide line marking,road-markings/guidance,images/road-markings/guidance/GM2.png,2,293,293,True
+GM3,GM3,Furcation arrow marking,road-markings/guidance,images/road-markings/guidance/GM3.png,2,324,210,True
+GM4,GM4,Information arrow marking,road-markings/guidance,images/road-markings/guidance/GM4.png,2,206,183,True
+GM5,GM5,Bicycle crossing guidelines marking,road-markings/guidance,images/road-markings/guidance/GM5.png,2,410,217,True
+GM6,GM6,Symbol road marking,road-markings/guidance,images/road-markings/guidance/GM6.png,2,601,226,True
+GM7,GM7,Word marking,road-markings/guidance,images/road-markings/guidance/GM7.png,2,477,270,True
+GM8,GM8,Kerbing marking,road-markings/guidance,images/road-markings/guidance/GM8.png,2,870,62,True
+GLS-1,GLS-1,River name,guidance/location,images/guidance/location/GLS-1.png,3,166,47,True
+GLS-2,GLS-2,Toll route name,guidance/location,images/guidance/location/GLS-2.png,3,97,97,True
+GLS-3,GLS-3,End of toll route,guidance/location,images/guidance/location/GLS-3.png,3,97,97,True
+GLS-4,GLS-4,Dual carriageway freeway name (Class,guidance/location,images/guidance/location/GLS-4.png,3,102,81,True
+GLS-5,GLS-5,Single carriageway freeway name (Class,guidance/location,images/guidance/location/GLS-5.png,3,102,81,True
+GLS-6,GLS-6,Interchange name,guidance/location,images/guidance/location/GLS-6.png,3,102,81,True
+GLS-7,GLS-7,Conservancy area,guidance/location,images/guidance/location/GLS-7.png,3,61,81,True
+GL1,GL1,Street name,guidance/location,images/guidance/location/GL1.png,3,263,67,True
+GL2,GL2,Suburb name,guidance/location,images/guidance/location/GL2.png,3,218,66,True
+GL3,GL3,Town or city name,guidance/location,images/guidance/location/GL3.png,3,187,131,True
+GL4,GL4,River name,guidance/location,images/guidance/location/GL4.png,3,197,138,True
+GL5,GL5,National or provincial border,guidance/location,images/guidance/location/GL5.png,3,182,97,True
+GL6,GL6,Geographical location,guidance/location,images/guidance/location/GL6.png,3,223,130,True
+GL7,GL7,Route name,guidance/location,images/guidance/location/GL7.png,3,277,130,True
+GL8,GL8,Interchange name,guidance/location,images/guidance/location/GL8.png,3,208,129,True
+GDS-1,GDS-1,Railway station,guidance/direction-symbols,images/guidance/direction-symbols/GDS-1.png,3,95,96,True
+GDS-2,GDS-2,Bus terminus,guidance/direction-symbols,images/guidance/direction-symbols/GDS-2.png,3,96,96,True
+GDS-3,GDS-3,Airport,guidance/direction-symbols,images/guidance/direction-symbols/GDS-3.png,3,96,96,True
+GDS-4,GDS-4,Freeway (Class A-1),guidance/direction-symbols,images/guidance/direction-symbols/GDS-4.png,3,95,96,True
+GDS-5,GDS-5,Freeway (Class A-2),guidance/direction-symbols,images/guidance/direction-symbols/GDS-5.png,3,95,96,True
+GDS-6,GDS-6,Power station,guidance/direction-symbols,images/guidance/direction-symbols/GDS-6.png,3,96,96,True
+GDS-7,GDS-7,Industrial area,guidance/direction-symbols,images/guidance/direction-symbols/GDS-7.png,3,95,96,True
+GDS-8,GDS-8,City centre/central business district,guidance/direction-symbols,images/guidance/direction-symbols/GDS-8.png,3,96,96,True
+GDS-9,GDS-9,Toll route,guidance/direction-symbols,images/guidance/direction-symbols/GDS-9.png,3,95,96,True
+GDS-10,GDS-10,Alternative route,guidance/direction-symbols,images/guidance/direction-symbols/GDS-10.png,3,96,96,True
+GDS-11,GDS-11,Heliport,guidance/direction-symbols,images/guidance/direction-symbols/GDS-11.png,3,95,96,True
+GDS-12,GDS-12,Mine,guidance/direction-symbols,images/guidance/direction-symbols/GDS-12.png,3,96,96,True
+GDS-13,GDS-13,Harbour,guidance/direction-symbols,images/guidance/direction-symbols/GDS-13.png,3,96,96,True
+GDS-14,GDS-14,Shopping centre,guidance/direction-symbols,images/guidance/direction-symbols/GDS-14.png,3,96,96,True
+GDS-15,GDS-15,Library,guidance/direction-symbols,images/guidance/direction-symbols/GDS-15.png,3,95,95,True
+GDS-16,GDS-16,Bicycle route,guidance/direction-symbols,images/guidance/direction-symbols/GDS-16.png,3,95,95,True
+GDS-17,GDS-17,Park ‘n ride (train),guidance/direction-symbols,images/guidance/direction-symbols/GDS-17.png,3,126,95,True
+GDS-18,GDS-18,Park ‘n ride (bus),guidance/direction-symbols,images/guidance/direction-symbols/GDS-18.png,3,126,94,True
+GDS-19,GDS-19,Pick-up point,guidance/direction-symbols,images/guidance/direction-symbols/GDS-19.png,3,121,94,True
+GDS-20,GDS-20,Parking,guidance/direction-symbols,images/guidance/direction-symbols/GDS-20.png,3,95,94,True
+GDS-21,GDS-21,Minibus rank,guidance/direction-symbols,images/guidance/direction-symbols/GDS-21.png,3,95,94,True
+GDS-22,GDS-22,Toll plaza ahead,guidance/direction-symbols,images/guidance/direction-symbols/GDS-22.png,3,148,88,True
+GDS-23,GDS-23,Border/customs post,guidance/direction-symbols,images/guidance/direction-symbols/GDS-23.png,3,95,94,True
+GE2,GE2,Advance trailblazer,guidance/route-markers,images/guidance/route-markers/GE2.png,3,159,194,True
+GE9,GE9,Advance transport trailblazer,guidance/route-markers,images/guidance/route-markers/GE9.png,3,97,137,True
+GE18.3,GE18.3,Tourism route marker,guidance/route-markers,images/guidance/route-markers/GE18.3.png,3,185,127,True
+GE19.3,GE19.3,SADC route marker sign,guidance/route-markers,images/guidance/route-markers/GE19.3.png,3,236,127,True
+GD1_GD2,GD1/GD2,,guidance/direction,images/guidance/direction/GD1_GD2.png,3,432,277,True
+GD3,GD3,,guidance/direction,images/guidance/direction/GD3.png,3,418,162,True
+GD4,GD4,Fingerboard,guidance/direction,images/guidance/direction/GD4.png,3,325,122,True
+GD9,GD9,Map-type advance direction,guidance/direction,images/guidance/direction/GD9.png,3,206,244,True
+GD10,GD10,Overhead advance direction,guidance/direction,images/guidance/direction/GD10.png,3,173,154,True
+GD12,GD12,Overhead advance direction,guidance/direction,images/guidance/direction/GD12.png,3,498,178,True
+GA2,GA2,Advance exit direction,guidance/direction,images/guidance/direction/GA2.png,3,225,168,True
+GA3,GA3,Exit direction,guidance/direction,images/guidance/direction/GA3.png,3,302,158,True
+GA4,GA4,Gore exit direction,guidance/direction,images/guidance/direction/GA4.png,3,107,163,True
+GA4(E),GA4(E),Gore exit direction,guidance/direction,images/guidance/direction/GA4(E).png,3,108,164,True
+GA8,GA8,Exit sequence,guidance/direction,images/guidance/direction/GA8.png,3,317,215,True
+GB1,GB1,Cross-road advance direction,guidance/direction,images/guidance/direction/GB1.png,3,285,173,True
+GB2,GB2,Near-side on-ramp direction,guidance/direction,images/guidance/direction/GB2.png,3,232,62,True
+GB3,GB3,(+IN25),guidance/direction,images/guidance/direction/GB3.png,3,260,70,True
+GB4,GB4,Far-side on-ramp direction,guidance/direction,images/guidance/direction/GB4.png,3,252,65,True
+GC1,GC1,Overhead pre-advance exit,guidance/direction,images/guidance/direction/GC1.png,3,227,221,True
+GC3U,GC3U,,guidance/direction,images/guidance/direction/GC3U.png,3,609,209,True
+GB3(+IN25),GB3(+IN25),,guidance/direction,images/guidance/direction/GB3(+IN25).png,3,265,294,True
+GA7A,GA7A,,guidance/direction,images/guidance/direction/GA7A.png,3,409,117,True
+GFSA1,GFSA1,Generic - National park,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA1.png,3,124,82,True
+GFSA1-1,GFSA1-1,National parks,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA1-1.png,3,84,83,True
+GFSA1-2,GFSA1-2,,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA1-2.png,3,84,84,True
+GFSA2,GFSA2,Generic - Provincial parks,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA2.png,3,84,84,True
+GFSA2-1,GFSA2-1,Provincial parks Gauteng,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA2-1.png,3,124,83,True
+GFSA2-2,GFSA2-2,Provincial parks Free State,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA2-2.png,3,84,83,True
+GFSA2-3,GFSA2-3,Provincial parks Western Cape,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA2-3.png,3,84,83,True
+GFSA2-4,GFSA2-4,Provincial parks Kwazulu-Natal,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA2-4.png,3,123,83,True
+GFSA3,GFSA3,Generic - Resorts,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA3.png,3,123,83,True
+GFSA3-1,GFSA3-1,Country clubs (Golf),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA3-1.png,3,85,84,True
+GFSA3-2,GFSA3-2,Hot springs,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA3-2.png,3,84,84,True
+GFSA3-3,GFSA3-3,Inland water,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA3-3.png,3,123,83,True
+GFSA3-4,GFSA3-4,Seaside/beach,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA3-4.png,3,124,83,True
+GFSA3-5,GFSA3-5,Berg/mountain,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA3-5.png,3,124,83,True
+GFSA4,GFSA4,Generic - Scenic,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4.png,3,123,82,True
+GFSA4-1,GFSA4-1,Nature reserve,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-1.png,3,85,83,True
+GFSA4-2,GFSA4-2,National Heritage site,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-2.png,3,84,83,True
+GFSA4-3,GFSA4-3,Botanical gardens,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-3.png,3,85,83,True
+GFSA4-4,GFSA4-4,Gardens (Flowers),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-4.png,3,84,83,True
+GFSA4-5,GFSA4-5,Waterfall,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-5.png,3,124,82,True
+GFSA4-6,GFSA4-6,Lake or dam (No watersport),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-6.png,3,124,83,True
+GFSA4-7,GFSA4-7,Caves,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-7.png,3,85,83,True
+GFSA4-8,GFSA4-8,View point,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-8.png,3,84,83,True
+GFSA4-9,GFSA4-9,Forest (Natural),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-9.png,3,124,80,True
+GFSA4-10,GFSA4-10,State forest,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-10.png,3,84,83,True
+GFSA4-11,GFSA4-11,Mountain/berg,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA4-11.png,3,124,82,True
+GFSA5-1,GFSA5-1,Motor racing track,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-1.png,3,124,82,True
+GFSA5-2,GFSA5-2,Golf course,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-2.png,3,83,82,True
+GFSA5-3,GFSA5-3,Horse racecourse,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-3.png,3,121,81,True
+GFSA5-4,GFSA5-4,Equestrian events,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-4.png,3,122,81,True
+GFSA5-5,GFSA5-5,Fishing,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-5.png,3,121,81,True
+GFSA5-6,GFSA5-6,Cricket field,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-6.png,3,83,82,True
+GFSA5-7,GFSA5-7,Swimming pool,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-7.png,3,83,82,True
+GFSA5-8,GFSA5-8,Sports stadium,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA5-8.png,3,122,81,True
+GFSA6,GFSA6,Generic - Wildlife,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6.png,3,83,82,True
+GFSA6-1,GFSA6-1,Conservancy area,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-1.png,3,83,82,True
+GFSA6-2,GFSA6-2,Game reserve,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-2.png,3,83,82,True
+GFSA6-3,GFSA6-3,Bird park/sanctuary,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-3.png,3,83,82,True
+GFSA6-4,GFSA6-4,Zoo,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-4.png,3,82,82,True
+GFSA6-5,GFSA6-5,Snake park,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-5.png,3,82,81,True
+GFSA6-6,GFSA6-6,Crocodile park,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-6.png,3,120,80,True
+GFSA6-7,GFSA6-7,Rhino park,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-7.png,3,82,81,True
+GFSA6-8,GFSA6-8,Lion park,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA6-8.png,3,81,81,True
+GFSA7,GFSA7,Generic - Historical,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7.png,3,82,82,True
+GFSA7-1,GFSA7-1,National monument,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-1.png,3,82,82,True
+GFSA7-1__2,GFSA7-1,National monument,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-1__2.png,3,82,82,True
+GFSA7-2,GFSA7-2,Museum,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-2.png,3,83,83,True
+GFSA7-3,GFSA7-3,Historic mine,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-3.png,3,82,83,True
+GFSA7-4,GFSA7-4,Historic railway station,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-4.png,3,120,81,True
+GFSA7-5,GFSA7-5,Historic battlefield,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-5.png,3,121,81,True
+GFSA7-6,GFSA7-6,Historic cemetry,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-6.png,3,82,82,True
+GFSA7-7,GFSA7-7,Geological site,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA7-7.png,3,82,82,True
+GFSA8,GFSA8,Generic - Coastal,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8.png,3,123,81,True
+GFSA8-1,GFSA8-1,Marine reserve,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-1.png,3,122,81,True
+GFSA8-2,GFSA8-2,Maritime museum,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-2.png,3,83,82,True
+GFSA8-3,GFSA8-3,Aquarium,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-3.png,3,83,82,True
+GFSA8-4,GFSA8-4,Whales,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-4.png,3,122,81,True
+GFSA8-5,GFSA8-5,Dolphins,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-5.png,3,122,81,True
+GFSA8-6,GFSA8-6,Lighthouse,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-6.png,3,122,81,True
+GFSA8-7,GFSA8-7,Dockyard,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-7.png,3,83,82,True
+GFSA8-8,GFSA8-8,Boat launch,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-8.png,3,122,81,True
+GFSA8-9,GFSA8-9,Fishing,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-9.png,3,83,82,True
+GFSA8-10,GFSA8-10,Crayfish,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-10.png,3,122,81,True
+GFSA8-11,GFSA8-11,Oceanarium,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-11.png,3,122,81,True
+GFSA8-12,GFSA8-12,Beach,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA8-12.png,3,122,81,True
+GFSA9,GFSA9,Generic - Arts & craft,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9.png,3,122,81,True
+GFSA9-1,GFSA9-1,Painting & drawing,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-1.png,3,83,82,True
+GFSA9-2,GFSA9-2,Pottery,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-2.png,3,83,82,True
+GFSA9-3,GFSA9-3,Jewellery,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-3.png,3,83,82,True
+GFSA9-4,GFSA9-4,Weaving & knitting,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-4.png,3,83,82,True
+GFSA9-5,GFSA9-5,Leatherwork,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-5.png,3,83,82,True
+GFSA9-6,GFSA9-6,African arts & crafts,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-6.png,3,121,81,True
+GFSA9-7,GFSA9-7,Woodwork,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-7.png,3,122,81,True
+GFSA9-8,GFSA9-8,Metalwork,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA9-8.png,3,121,81,True
+GFSA10,GFSA10,Generic - Cultural,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA10.png,3,122,82,True
+GFSA10-1,GFSA10-1,Theatre,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA10-1.png,3,83,83,True
+GFSA10-2,GFSA10-2,Amphitheatre,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA10-2.png,3,83,83,True
+GFSA11-1,GFSA11-1,Hiking trail,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-1.png,3,83,82,True
+GFSA11-2,GFSA11-2,Horse trail,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-2.png,3,82,82,True
+GFSA11-3,GFSA11-3,4x4 trail,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-3.png,3,82,82,True
+GFSA11-4,GFSA11-4,Bike trail,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-4.png,3,83,82,True
+GFSA11-5,GFSA11-5,River rafting,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-5.png,3,83,82,True
+GFSA11-6,GFSA11-6,Scuba diving,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-6.png,3,83,82,True
+GFSA11-7,GFSA11-7,Ballooning,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA11-7.png,3,82,82,True
+GFSA12,GFSA12,Generic - Farming,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12.png,3,122,82,True
+GFSA12-1,GFSA12-1,Wine cellar,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-1.png,3,82,82,True
+GFSA12-2,GFSA12-2,Wine route/estate,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-2.png,3,83,82,True
+GFSA12-3,GFSA12-3,Showground,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-3.png,3,123,82,True
+GFSA12-4,GFSA12-4,Cherry farm,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-4.png,3,83,82,True
+GFSA12-5,GFSA12-5,Ostrich farm & riding,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-5.png,3,83,82,True
+GFSA12-6,GFSA12-6,Ostrich farm,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-6.png,3,83,82,True
+GFSA12-7,GFSA12-7,Fish farm,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-7.png,3,123,82,True
+GFSA12-8,GFSA12-8,Roadside stall,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-8.png,3,83,83,True
+GFSA12-9,GFSA12-9,Butterfly,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA12-9.png,3,122,82,True
+GFSA13-1,GFSA13-1,Animal theme park,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSA13-1.png,3,83,82,True
+GFSB1-1,GFSB1-1,Telephone,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-1.png,3,84,84,True
+GFSB1-2,GFSB1-2,Police,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-2.png,3,82,81,True
+GFSB1-2__2,GFSB1-2,Police,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-2__2.png,3,83,83,True
+GFSB1-2__3,GFSB1-2,Police,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-2__3.png,3,83,82,True
+GFSB1-3,GFSB1-3,Hospital (with name),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-3.png,3,83,82,True
+GFSB1-4,GFSB1-4,First aid post,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-4.png,3,83,83,True
+GFSB1-5,GFSB1-5,SOS call station (sign),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-5.png,3,83,82,True
+GFSB1-6,GFSB1-6,SOS call station (post),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-6.png,3,83,82,True
+GFSB1-7,GFSB1-7,NSRI,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-7.png,3,83,82,True
+GFSB1-8,GFSB1-8,Ambulance/medical services,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-8.png,3,83,82,True
+GFSB1-9,GFSB1-9,Fire station/services,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-9.png,3,83,82,True
+GFSB1-10,GFSB1-10,Cell phone emergency number,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB1-10.png,3,83,82,True
+GFSB2-1,GFSB2-1,Filling station & workshop,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB2-1.png,3,122,82,True
+GFSB2-2,GFSB2-2,Filling station,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB2-2.png,3,83,82,True
+GFSB2-3,GFSB2-3,Workshop,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB2-3.png,3,83,82,True
+GFSB2-4,GFSB2-4,Tow-in service,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB2-4.png,3,122,82,True
+GFSB3-1,GFSB3-1,Truck rest & service area,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB3-1.png,3,123,82,True
+GFSB4-1,GFSB4-1,Restaurant,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB4-1.png,3,83,82,True
+GFSB4-2,GFSB4-2,Refreshments,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB4-2.png,3,83,82,True
+GFSB4-3,GFSB4-3,Take-away,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB4-3.png,3,83,82,True
+GFSB4-4,GFSB4-4,Rural shop/cafe/corner shop,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB4-4.png,3,83,81,True
+GFSB5-1,GFSB5-1,Parking area (free parking),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-1.png,3,83,83,True
+GFSB5-2,GFSB5-2,Toilets,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-2.png,3,84,82,True
+GFSB5-3,GFSB5-3,Shower,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-3.png,3,83,83,True
+GFSB5-4,GFSB5-4,Drinking water,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-4.png,3,83,82,True
+GFSB5-5,GFSB5-5,Fireplace,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-5.png,3,83,82,True
+GFSB5-6,GFSB5-6,Cooking facilities,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-6.png,3,83,82,True
+GFSB5-7,GFSB5-7,Picnic area,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-7.png,3,82,81,True
+GFSB5-8,GFSB5-8,Tourist information,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-8.png,3,83,83,True
+GFSB5-9,GFSB5-9,Facility for handicapped,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-9.png,3,83,83,True
+GFSB5-10,GFSB5-10,Roadside stall/curio shop,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-10.png,3,83,83,True
+GFSB5-11,GFSB5-11,Post office,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB5-11.png,3,82,82,True
+GFSB6-1,GFSB6-1,Rest area (Class 1),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB6-1.png,3,123,82,True
+GFSB6-2,GFSB6-2,Rest area (Class 2),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB6-2.png,3,122,82,True
+GFSB6-3,GFSB6-3,Rest area (Class 3),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB6-3.png,3,123,82,True
+GFSB7-1,GFSB7-1,Motor cars,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB7-1.png,3,124,82,True
+GFSB7-2,GFSB7-2,Caravans,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB7-2.png,3,122,82,True
+GFSB7-3,GFSB7-3,Buses,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB7-3.png,3,123,82,True
+GFSB7-4,GFSB7-4,Trucks,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB7-4.png,3,122,82,True
+GFSB7-5,GFSB7-5,Delivery vehicles,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB7-5.png,3,122,82,True
+GFSB7-6,GFSB7-6,Motor cycles,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSB7-6.png,3,122,81,True
+GFSC1-1,GFSC1-1,"Accommodation (incl. hotels,",guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-1.png,3,123,82,True
+GFSC1-2,GFSC1-2,Chalet/self catering,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-2.png,3,121,81,True
+GFSC1-3,GFSC1-3,Caravan site,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-3.png,3,124,79,True
+GFSC1-4,GFSC1-4,Camp site,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-4.png,3,84,81,True
+GFSC1-5,GFSC1-5,Guest house,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-5.png,3,124,79,True
+GFSC1-6,GFSC1-6,Bed & breakfast,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-6.png,3,124,79,True
+GFSC1-7,GFSC1-7,Rooms (bed only),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-7.png,3,84,80,True
+GFSC1-8,GFSC1-8,Youth hostel/centre/camp,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-8.png,3,123,80,True
+GFSC1-9,GFSC1-9,Trail shelter,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-9.png,3,84,80,True
+GFSC1-10,GFSC1-10,Guest farm,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-10.png,3,124,80,True
+GFSC1-11,GFSC1-11,Ethnic (Zulu),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSC1-11.png,3,124,80,True
+GFSD1-1,GFSD1-1,Motor cars,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-1.png,3,73,73,True
+GFSD1-2,GFSD1-2,Caravans,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-2.png,3,73,74,True
+GFSD1-3,GFSD1-3,Buses,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-3.png,3,73,73,True
+GFSD1-4,GFSD1-4,Trucks,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-4.png,3,73,73,True
+GFSD1-5,GFSD1-5,Motor cycles,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-5.png,3,73,73,True
+GFSD1-6,GFSD1-6,Take-away,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-6.png,3,73,73,True
+GFSD1-7,GFSD1-7,Restaurant,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-7.png,3,73,73,True
+GFSD1-8,GFSD1-8,Refreshments,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-8.png,3,73,73,True
+GFSD1-9,GFSD1-9,Shop,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-9.png,3,73,73,True
+GFSD1-10,GFSD1-10,Facility for handicapped,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-10.png,3,73,73,True
+GFSD1-11,GFSD1-11,Toilets,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-11.png,3,73,73,True
+GFSD1-12,GFSD1-12,Telephone,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-12.png,3,73,73,True
+GFSD1-13,GFSD1-13,Straight-on arrow,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-13.png,3,73,73,True
+GFSD1-14,GFSD1-14,Left/right arrow,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-14.png,3,73,73,True
+GFSD1-15,GFSD1-15,Diagonal left/right arrow,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-15.png,3,73,73,True
+GFSD1-16,GFSD1-16,Advance left/right arrow,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-16.png,3,73,73,True
+GFSD1-17,GFSD1-17,Exit (route number),guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-17.png,3,74,73,True
+GFSD1-18,GFSD1-18,Parking,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-18.png,3,74,73,True
+GFSD1-19,GFSD1-19,Filling station & workshop,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-19.png,3,73,73,True
+GFSD1-20,GFSD1-20,Filling station,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-20.png,3,74,73,True
+GFSD1-21,GFSD1-21,Picnic area,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-21.png,3,74,73,True
+GFSD1-22,GFSD1-22,Tourist information,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-22.png,3,74,73,True
+GFSD1-23,GFSD1-23,Motor car wash,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-23.png,3,73,73,True
+GFSD1-24,GFSD1-24,Truck wash,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-24.png,3,73,73,True
+GFSD1-25,GFSD1-25,Drinking water,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-25.png,3,74,73,True
+GFSD1-26,GFSD1-26,Fireplace,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-26.png,3,73,73,True
+GFSD1-27,GFSD1-27,Cooking facilities,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-27.png,3,74,73,True
+GFSD1-28,GFSD1-28,Shower,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD1-28.png,3,73,73,True
+GFSD2-1,GFSD2-1,,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD2-1.png,3,82,81,True
+GFSD2-2,GFSD2-2,,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD2-2.png,3,82,81,True
+GFSD2-3,GFSD2-3,,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD2-3.png,3,119,79,True
+GFSD2-4,GFSD2-4,,guidance/tourism-symbols,images/guidance/tourism-symbols/GFSD2-4.png,3,200,79,True
+GF1,GF1,Freeway advance exit,guidance/tourism-direction,images/guidance/tourism-direction/GF1.png,3,362,194,True
+GF2,GF2,Advance turn,guidance/tourism-direction,images/guidance/tourism-direction/GF2.png,3,380,88,True
+GF3,GF3,Final turn,guidance/tourism-direction,images/guidance/tourism-direction/GF3.png,3,254,88,True
+GF8,GF8,Service exit sequence,guidance/tourism-direction,images/guidance/tourism-direction/GF8.png,3,296,210,True
+GF9,GF9,Rest & service sequence,guidance/tourism-direction,images/guidance/tourism-direction/GF9.png,3,321,210,True
+GF12,GF12,Advance roadside emergency service,guidance/tourism-direction,images/guidance/tourism-direction/GF12.png,3,158,204,True
+GF17,GF17,Part-time attraction,guidance/tourism-direction,images/guidance/tourism-direction/GF17.png,3,212,77,True
+GDLSA1-1,GDLSA1-1,Central business centre,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-1.png,3,72,72,True
+GDLSA1-5,GDLSA1-5,Shopping centre,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-5.png,3,72,72,True
+GDLSA1-6,GDLSA1-6,Railway station,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-6.png,3,50,72,True
+GDLSA1-7,GDLSA1-7,Airport,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-7.png,3,71,72,True
+GDLSA1-8,GDLSA1-8,Bus station,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-8.png,3,72,72,True
+GDLSA1-9,GDLSA1-9,Minibus rank,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-9.png,3,66,72,True
+GDLSA1-10,GDLSA1-10,Harbour,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-10.png,3,72,72,True
+GDLSA1-11,GDLSA1-11,Parking,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-11.png,3,62,72,True
+GDLSA1-12,GDLSA1-12,Parking garage,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-12.png,3,72,71,True
+GDLSA1-14,GDLSA1-14,Mine,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA1-14.png,3,72,71,True
+GDLSA2-1,GDLSA2-1,Information centre/layby,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-1.png,3,50,71,True
+GDLSA2-2,GDLSA2-2,Post office,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-2.png,3,83,56,True
+GDLSA2-4,GDLSA2-4,Industrial area,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-4.png,3,76,71,True
+GDLSA2-6,GDLSA2-6,Waste disposal site,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-6.png,3,90,72,True
+GDLSA2-7,GDLSA2-7,Produce market,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-7.png,3,72,72,True
+GDLSA2-9,GDLSA2-9,Conference facilities,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-9.png,3,72,72,True
+GDLSA2-11,GDLSA2-11,Power station,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-11.png,3,74,73,True
+GDLSA2-12,GDLSA2-12,School,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-12.png,3,71,73,True
+GDLSA2-13,GDLSA2-13,Library,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-13.png,3,60,72,True
+GDLSA2-14,GDLSA2-14,Swimming pool,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-14.png,3,89,56,True
+GDLSA2-15,GDLSA2-15,Border/customs post,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA2-15.png,3,70,63,True
+GDLSA4-3,GDLSA4-3,Fire station,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA4-3.png,3,71,73,True
+GDLSA4-5,GDLSA4-5,Heliport,guidance/local-direction-symbols,images/guidance/local-direction-symbols/GDLSA4-5.png,3,103,72,True
+GDL1,GDL1,,guidance/local-direction,images/guidance/local-direction/GDL1.png,3,417,178,True
+GDL2,GDL2,,guidance/local-direction,images/guidance/local-direction/GDL2.png,3,410,171,True
+GDL3,GDL3,,guidance/local-direction,images/guidance/local-direction/GDL3.png,3,184,115,True
+GSS-1,GSS-1,Arrestor bed,guidance/diagrammatic,images/guidance/diagrammatic/GSS-1.png,3,67,98,True
+GSS-2,GSS-2,Change to lower gear,guidance/diagrammatic,images/guidance/diagrammatic/GSS-2.png,3,100,125,True
+GS103,GS103,Traffic movement affected by obstruction,guidance/diagrammatic,images/guidance/diagrammatic/GS103.png,3,139,179,True
+GS205,GS205,Additional lane,guidance/diagrammatic,images/guidance/diagrammatic/GS205.png,3,139,179,True
+GS302,GS302,Lane use control by regulatory sign,guidance/diagrammatic,images/guidance/diagrammatic/GS302.png,3,138,179,True
+GS403,GS403,Lanes merge,guidance/diagrammatic,images/guidance/diagrammatic/GS403.png,3,165,179,True
+GS501,GS501,Arrestor bed pre-advance exit,guidance/diagrammatic,images/guidance/diagrammatic/GS501.png,3,147,179,True
+GS505,GS505,Engage lower gear,guidance/diagrammatic,images/guidance/diagrammatic/GS505.png,3,139,179,True
+GS605,GS605,Overhead lane use control by regulation sign,guidance/diagrammatic,images/guidance/diagrammatic/GS605.png,3,128,164,True
+GS701,GS701,Public transport,guidance/diagrammatic,images/guidance/diagrammatic/GS701.png,3,164,164,True
+GS818,GS818,At grade lane layout,guidance/diagrammatic,images/guidance/diagrammatic/GS818.png,3,155,164,True
+GS901,GS901,Junction with warning sign,guidance/diagrammatic,images/guidance/diagrammatic/GS901.png,3,127,164,True
+GP4+GP17,GP4+GP17,,guidance/diagrammatic,images/guidance/diagrammatic/GP4+GP17.png,3,181,97,True
+GP18+GP3,GP18+GP3,,guidance/diagrammatic,images/guidance/diagrammatic/GP18+GP3.png,3,178,97,True
+VMS1,VMS1,,guidance/variable-message,images/guidance/variable-message/VMS1.png,3,228,248,True
+VMS2,VMS2,,guidance/variable-message,images/guidance/variable-message/VMS2.png,3,314,184,True
+VMS3,VMS3,,guidance/variable-message,images/guidance/variable-message/VMS3.png,3,356,198,True
+VMS4,VMS4,,guidance/variable-message,images/guidance/variable-message/VMS4.png,3,197,197,True
+VMS5,VMS5,,guidance/variable-message,images/guidance/variable-message/VMS5.png,3,780,184,True
+VMS6,VMS6,,guidance/variable-message,images/guidance/variable-message/VMS6.png,3,152,197,True
+VMS7,VMS7,,guidance/variable-message,images/guidance/variable-message/VMS7.png,3,198,197,True
+VMS8,VMS8,,guidance/variable-message,images/guidance/variable-message/VMS8.png,3,200,423,True
+TR101,TR101,Minimum Speed sign,temporary/regulatory/command,images/temporary/regulatory/command/TR101.png,4,143,142,True
+TR104,TR104,Keep right sign,temporary/regulatory/command,images/temporary/regulatory/command/TR104.png,4,142,143,True
+TR106,TR106,Proceed right only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR106.png,4,143,142,True
+TR109,TR109,Turn right sign,temporary/regulatory/command,images/temporary/regulatory/command/TR109.png,4,142,142,True
+TR110,TR110,Pedestrians only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR110.png,4,142,143,True
+TR111,TR111,Pedal cycles only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR111.png,4,142,143,True
+TR112,TR112,Pedal cycles & pedestrians only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR112.png,4,142,142,True
+TR118,TR118,Taxis only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR118.png,4,142,143,True
+TR119,TR119,Minibuses only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR119.png,4,143,143,True
+TR121,TR121,Buses only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR121.png,4,142,142,True
+TR123,TR123,Goods vehicles only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR123.png,4,143,142,True
+TR125,TR125,Construction vehicles only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR125.png,4,143,142,True
+TR127,TR127,Abnormal vehicles only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR127.png,4,142,142,True
+TR129,TR129,Tour buses only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR129.png,4,142,142,True
+TR130,TR130,Agricultural vehicles only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR130.png,4,143,142,True
+TR131,TR131,Animal-drawn vehicles only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR131.png,4,142,142,True
+TR133,TR133,Switch head lamps on sign,temporary/regulatory/command,images/temporary/regulatory/command/TR133.png,4,142,142,True
+TR134,TR134,Buses & minibuses only sign,temporary/regulatory/command,images/temporary/regulatory/command/TR134.png,4,143,143,True
+TR136,TR136,"Buses, midibuses & minibuses only sign",temporary/regulatory/command,images/temporary/regulatory/command/TR136.png,4,183,180,True
+TR137,TR137,Roundabout sign,temporary/regulatory/command,images/temporary/regulatory/command/TR137.png,4,143,142,True
+TR201,TR201,Speed limit sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR201.png,4,143,142,True
+TR202,TR202,Mass limit sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR202.png,4,151,148,True
+TR203,TR203,Axle massload limit sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR203.png,4,143,143,True
+TR204,TR204,-RF+IN11.3-SS3,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR204.png,4,142,143,True
+TR205,TR205,Length limit sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR205.png,4,143,143,True
+TR208,TR208,Unauthorized vehicles prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR208.png,4,143,143,True
+TR210,TR210,Right turn ahead prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR210.png,4,143,143,True
+TR211,TR211,Left turn prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR211.png,4,142,143,True
+TR212,TR212,Right turn prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR212.png,4,142,143,True
+TR214,TR214,+IN11.2,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR214.png,4,143,143,True
+TR215,TR215,Overtaking by goods vehicle prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR215.png,4,143,142,True
+TR216,TR216,Parking prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR216.png,4,142,142,True
+TR217,TR217,Stopping prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR217.png,4,142,142,True
+TR218,TR218,Pedestrian prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR218.png,4,143,142,True
+TR219,TR219,Pedal cycle prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR219.png,4,142,142,True
+TR222,TR222,Motor cycle prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR222.png,4,143,142,True
+TR223,TR223,Motor car prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR223.png,4,142,142,True
+TR226,TR226,Midibus prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR226.png,4,143,142,True
+TR228,TR228,Delivery vehicle prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR228.png,4,142,143,True
+TR230,TR230,Goods vehicle over indicated GVM prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR230.png,4,143,143,True
+TR232,TR232,Vehicle conveying dangerous goods prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR232.png,4,142,142,True
+TR234,TR234,Rickshaw prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR234.png,4,143,143,True
+TR239,TR239,Width limit sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR239.png,4,143,142,True
+TR240,TR240,Towed vehicles prohibited sign,temporary/regulatory/prohibition,images/temporary/regulatory/prohibition/TR240.png,4,142,142,True
+TR301-P,TR301-P,Bus parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR301-P.png,4,111,142,True
+TR304,TR304,Pedal cycle lane reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR304.png,4,127,149,True
+TR305-P,TR305-P,Parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR305-P.png,4,111,142,True
+TR306-P,TR306-P,Limited parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR306-P.png,4,111,142,True
+TR307,TR307,Motor cycle reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR307.png,4,111,142,True
+TR308-P,TR308-P,Motor car parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR308-P.png,4,112,142,True
+TR309,TR309,Taxi reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR309.png,4,111,142,True
+TR314-P,TR314-P,Goods vehicle over indicated GVM parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR314-P.png,4,111,143,True
+TR315,TR315,Construction vehicle reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR315.png,4,111,143,True
+TR316-P,TR316-P,Vehicle conveying dangerous goods parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR316-P.png,4,111,143,True
+TR317,TR317,Abnormal vehicle reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR317.png,4,111,143,True
+TR319,TR319,Tour bus reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR319.png,4,112,143,True
+TR320-P,TR320-P,High occupancy vehicle parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR320-P.png,4,111,143,True
+TR321,TR321,Emergency vehicle reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR321.png,4,111,142,True
+TR322-P,TR322-P,Police vehicle parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR322-P.png,4,111,142,True
+TR323,TR323,Disabled persons vehicle reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR323.png,4,111,142,True
+TR324-P,TR324-P,Authorized vehicle parking reservation sign,temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR324-P.png,4,112,142,True
+TR333,TR333,"Bus, midibus & minibus reservation sign",temporary/regulatory/reservation,images/temporary/regulatory/reservation/TR333.png,4,112,171,True
+TR402,TR402,Single-carriageway freeway begins sign,temporary/regulatory/comprehensive,images/temporary/regulatory/comprehensive/TR402.png,4,111,143,True
+(TR)501,(TR)501,One period time limit sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)501.png,4,143,64,True
+(TR)504,(TR)504,Three periods or days time limit sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)504.png,4,142,167,True
+(TR)505,(TR)505,Maximum stay during two periods or days time limit sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)505.png,4,143,177,True
+(TR)506,(TR)506,Maximum stay during one period time limit sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)506.png,4,142,111,True
+(TR)511,(TR)511,Day condition sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)511.png,4,141,109,True
+(TR)512,(TR)512,Night condition sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)512.png,4,140,109,True
+(TR)522,(TR)522,Reserved movement to left & right by vehicle class sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)522.png,4,140,110,True
+(TR)523,(TR)523,Pay & display sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)523.png,4,140,110,True
+(TR)530,(TR)530,Operator identity (logo) sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)530.png,4,141,110,True
+(TR)532,(TR)532,Mass limit sign (text),temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)532.png,4,140,110,True
+(TR)534,(TR)534,“and Local Access Only” limit sign (text),temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)534.png,4,141,182,True
+(TR)535,(TR)535,Distance “For” limit sign (text),temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)535.png,4,140,86,True
+(TR)540,(TR)540,Maximum number of vehicles sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)540.png,4,141,109,True
+(TR)565,(TR)565,Minibus sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)565.png,4,140,110,True
+(TR)571,(TR)571,Vehicle conveying dangerous goods sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)571.png,4,140,110,True
+(TR)572,(TR)572,Abnormal vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)572.png,4,141,110,True
+(TR)574,(TR)574,Tour bus sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)574.png,4,140,110,True
+(TR)576,(TR)576,Emergency vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)576.png,4,141,110,True
+(TR)577,(TR)577,Police vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)577.png,4,140,110,True
+(TR)578,(TR)578,Disabled persons vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)578.png,4,140,110,True
+(TR)581,(TR)581,Animal-drawn vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)581.png,4,141,110,True
+(TR)582,(TR)582,Towed vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)582.png,4,140,110,True
+(TR)583,(TR)583,Tram vehicle sign,temporary/regulatory/selective-restriction,images/temporary/regulatory/selective-restriction/(TR)583.png,4,141,110,True
+(TR)202-600,(TR)202-600,,temporary/regulatory/de-restriction,images/temporary/regulatory/de-restriction/(TR)202-600.png,4,142,142,True
+(TR)402-600,(TR)402-600,,temporary/regulatory/de-restriction,images/temporary/regulatory/de-restriction/(TR)402-600.png,4,111,142,True
+TW101,TW101,Crossroad sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW101.png,4,164,149,True
+TW104,TW104,T- & skew T-junction sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW104.png,4,169,149,True
+TW106,TW106,T- & skew T-junction sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW106.png,4,161,143,True
+TW108,TW108,Side road junction sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW108.png,4,160,143,True
+TW110,TW110,Staggered junction sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW110.png,4,161,143,True
+TW114,TW114,Sharp junction sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW114.png,4,161,143,True
+TW115,TW115,Y-junction sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW115.png,4,160,143,True
+TW119,TW119,Beginning of dual roadway sign,temporary/warning/road-layout,images/temporary/warning/road-layout/TW119.png,4,160,143,True
+TW201,TW201,Traffic circle  sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW201.png,4,161,143,True
+TW203,TW203,Gentle curve sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW203.png,4,161,143,True
+TW205,TW205,Sharp curve sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW205.png,4,161,149,True
+TW207,TW207,Hairpin bend sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW207.png,4,160,143,True
+TW209,TW209,Winding road sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW209.png,4,161,143,True
+TW211,TW211,Combined curves sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW211.png,4,161,143,True
+TW212,TW212,Two-way traffic sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW212.png,4,161,143,True
+TW213,TW213,Two-way traffic crossroad sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW213.png,4,160,143,True
+TW215,TW215,Lane ends sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW215.png,4,161,143,True
+TW218,TW218,Concealed driveway sign,temporary/warning/direction-of-movement,images/temporary/warning/direction-of-movement/TW218.png,4,161,143,True
+TW301,TW301,Traffic signal ahead sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW301.png,4,160,145,True
+TW302,TW302,Traffic control “STOP” ahead sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW302.png,4,161,145,True
+TW303,TW303,Traffic control “YIELD” ahead sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW303.png,4,161,143,True
+TW304,TW304,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW304.png,4,161,143,True
+TW305,TW305,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW305.png,4,161,143,True
+TW306,TW306,Pedestrian crossing sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW306.png,4,161,142,True
+TW307,TW307,Pedestrians sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW307.png,4,160,142,True
+TW309,TW309,Cyclists sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW309.png,4,161,143,True
+TW310,TW310,Farm animals sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW310.png,4,160,142,True
+TW311,TW311,Farm animals sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW311.png,4,160,142,True
+TW312,TW312,Farm animals sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW312.png,4,161,142,True
+TW318,TW318,Railway crossing sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW318.png,4,160,142,True
+TW320,TW320,Height restriction sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW320.png,4,160,142,True
+TW321,TW321,Length restricted sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW321.png,4,161,142,True
+TW322,TW322,-WF+IN11.2-SS3,temporary/warning/symbolic,images/temporary/warning/symbolic/TW322.png,4,161,142,True
+TW323,TW323,Steep descent & ascent sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW323.png,4,160,142,True
+TW324,TW324,Slow moving heavy vehicles sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW324.png,4,160,142,True
+TW325,TW325,Gravel road begins sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW325.png,4,161,143,True
+TW326,TW326,Narrow bridge sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW326.png,4,161,142,True
+TW327,TW327,One vehicle width structure sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW327.png,4,161,142,True
+TW328,TW328,Road narrrows from both sides sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW328.png,4,161,142,True
+TW331,TW331,Uneven roadway sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW331.png,4,160,142,True
+TW332,TW332,-RB,temporary/warning/symbolic,images/temporary/warning/symbolic/TW332.png,4,160,142,True
+TW333,TW333,Slippery road sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW333.png,4,161,142,True
+TW335,TW335,Falling rocks sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW335.png,4,160,142,True
+TW336,TW336,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW336.png,4,160,142,True
+TW337,TW337,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW337.png,4,161,142,True
+TW338,TW338,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW338.png,4,160,142,True
+TW339,TW339,+IN11.4,temporary/warning/symbolic,images/temporary/warning/symbolic/TW339.png,4,160,142,True
+TW340,TW340,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW340.png,4,161,143,True
+TW341,TW341,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW341.png,4,161,143,True
+TW342,TW342,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW342.png,4,160,143,True
+TW343,TW343,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW343.png,4,161,142,True
+TW344,TW344,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW344.png,4,160,142,True
+TW345,TW345,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW345.png,4,161,142,True
+TW346,TW346,Emergency flashing light sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW346.png,4,160,142,True
+TW347,TW347,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW347.png,4,161,142,True
+TW349,TW349,Crosswinds sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW349.png,4,161,143,True
+TW350,TW350,+W339-WD+IN11.4,temporary/warning/symbolic,images/temporary/warning/symbolic/TW350.png,4,161,143,True
+TW353,TW353,,temporary/warning/symbolic,images/temporary/warning/symbolic/TW353.png,4,161,143,True
+TW354,TW354,Reduced visibility sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW354.png,4,161,143,True
+TW355,TW355,Congestion sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW355.png,4,160,143,True
+TW356,TW356,Horses & riders sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW356.png,4,161,142,True
+TW360,TW360,Width restricted sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW360.png,4,161,143,True
+TW361,TW361,Electrical shock sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW361.png,4,160,142,True
+TW363,TW363,Gravel road ends sign,temporary/warning/symbolic,images/temporary/warning/symbolic/TW363.png,4,161,142,True
+TW401,TW401,Danger plate sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW401.png,4,49,142,True
+TW405,TW405,Sharp curve chevron sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW405.png,4,67,68,True
+TW407,TW407,Sharp curve chevron sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW407.png,4,168,67,True
+TW409,TW409,T-junction chevron sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW409.png,4,319,67,True
+TW410,TW410,Dead end or road closed chevron sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW410.png,4,318,67,True
+TW411,TW411,Boom barricade sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW411.png,4,322,68,True
+TW412,TW412,,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW412.png,4,233,133,True
+TW413,TW413,Gore plate sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW413.png,4,90,143,True
+TW414,TW414,Gore chevron sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW414.png,4,117,67,True
+TW415,TW415,Overhead danger plate sign,temporary/warning/hazard-marker,images/temporary/warning/hazard-marker/TW415.png,4,142,48,True
+TIN3,TIN3,,temporary/information,images/temporary/information/TIN3.png,4,87,137,True
+TIN11.1,TIN11.1,,temporary/information,images/temporary/information/TIN11.1.png,4,163,56,True
+TIN11.3,TIN11.3,,temporary/information,images/temporary/information/TIN11.3.png,4,163,56,True
+TIN11.2,TIN11.2,,temporary/information,images/temporary/information/TIN11.2.png,4,162,56,True
+TIN11.4,TIN11.4,,temporary/information,images/temporary/information/TIN11.4.png,4,162,56,True
+TIN4,TIN4,,temporary/information,images/temporary/information/TIN4.png,4,108,138,True
+TGE2,TGE2,,temporary/guidance,images/temporary/guidance/TGE2.png,4,141,171,True
+TGA5,TGA5,,temporary/guidance,images/temporary/guidance/TGA5.png,4,272,120,True
+TGD1,TGD1,,temporary/guidance,images/temporary/guidance/TGD1.png,4,324,165,True
+TGA4(E),TGA4(E),,temporary/guidance,images/temporary/guidance/TGA4(E).png,4,115,177,True
+TGA4(V),TGA4(V),,temporary/guidance,images/temporary/guidance/TGA4(V).png,4,65,187,True
+TGD2-D,TGD2-D,,temporary/guidance,images/temporary/guidance/TGD2-D.png,4,77,61,True
+TGD4,TGD4,,temporary/guidance,images/temporary/guidance/TGD4.png,4,134,45,True
+TGD9,TGD9,,temporary/guidance,images/temporary/guidance/TGD9.png,4,168,168,True
+TGS304+TIN11.2,TGS304+TIN11.2,,temporary/guidance,images/temporary/guidance/TGS304+TIN11.2.png,4,205,268,True
+TGS303,TGS303,,temporary/guidance,images/temporary/guidance/TGS303.png,4,206,219,True
+TGS106+TIN11.3,TGS106+TIN11.3,,temporary/guidance,images/temporary/guidance/TGS106+TIN11.3.png,4,167,228,True
+TR201-RC+TW331-WC+TIN11.2-SS3,TR201-RC+TW331-WC+TIN11.2-SS3,,temporary/combination,images/temporary/combination/TR201-RC+TW331-WC+TIN11.2-SS3.png,4,168,393,True
+TR201-RB_RE,TR201-RB/RE,,temporary/combination,images/temporary/combination/TR201-RB_RE.png,4,168,242,True
+TR133-RC+TW354-WC,TR133-RC+TW354-WC,,temporary/combination,images/temporary/combination/TR133-RC+TW354-WC.png,4,167,343,True
+TW336-WF+TIN11.3,TW336-WF+TIN11.3,,temporary/combination,images/temporary/combination/TW336-WF+TIN11.3.png,4,175,279,True
+TR103-RD,TR103-RD,,temporary/combination,images/temporary/combination/TR103-RD.png,4,175,332,True
+R1+TIN11.577,R1+TIN11.577,,temporary/combination,images/temporary/combination/R1+TIN11.577.png,4,158,263,True
+TR102+TIN11.3,TR102+TIN11.3,,temporary/combination,images/temporary/combination/TR102+TIN11.3.png,4,142,184,True
+TR106-562,TR106-562,,temporary/combination,images/temporary/combination/TR106-562.png,4,143,236,True
+TR210-560,TR210-560,,temporary/combination,images/temporary/combination/TR210-560.png,4,143,237,True
+TR216-562,TR216-562,,temporary/combination,images/temporary/combination/TR216-562.png,4,143,235,True
+TR315-501,TR315-501,,temporary/combination,images/temporary/combination/TR315-501.png,4,141,228,True
+TW336+TIN11.2,TW336+TIN11.2,,temporary/combination,images/temporary/combination/TW336+TIN11.2.png,4,167,183,True
+TW343+TIN11.3,TW343+TIN11.3,,temporary/combination,images/temporary/combination/TW343+TIN11.3.png,4,167,183,True
+R208-502,R208-502,,combination,images/combination/R208-502.png,4,143,218,True
+R213-512,R213-512,,combination,images/combination/R213-512.png,4,143,239,True
+R306-P-523,R306-P-523,,combination,images/combination/R306-P-523.png,4,111,213,True
+R105-569,R105-569,,combination,images/combination/R105-569.png,4,143,236,True
+R109-502,R109-502,,combination,images/combination/R109-502.png,4,143,217,True
+R209-569,R209-569,,combination,images/combination/R209-569.png,4,142,236,True
+R217-571,R217-571,,combination,images/combination/R217-571.png,4,143,236,True
+R201-511,R201-511,,combination,images/combination/R201-511.png,4,143,236,True
+R205-502,R205-502,,combination,images/combination/R205-502.png,4,143,217,True
+R101-568,R101-568,,combination,images/combination/R101-568.png,4,143,236,True
+R201-562,R201-562,,combination,images/combination/R201-562.png,4,143,236,True
+R132+IN11.3,R132+IN11.3,,combination,images/combination/R132+IN11.3.png,4,168,216,True
+R214+IN11.2,R214+IN11.2,,combination,images/combination/R214+IN11.2.png,4,168,217,True
+R201-RC+W354-WC+IN11.2,R201-RC+W354-WC+IN11.2,,combination,images/combination/R201-RC+W354-WC+IN11.2.png,4,168,393,True
+R108-569+IN11.4+IN11.3,R108-569+IN11.4+IN11.3,,combination,images/combination/R108-569+IN11.4+IN11.3.png,4,155,345,True
+R107-569-RA,R107-569-RA,,combination,images/combination/R107-569-RA.png,4,162,210,True
+R204-RF+IN11.3-SS3,R204-RF+IN11.3-SS3,,combination,images/combination/R204-RF+IN11.3-SS3.png,4,176,282,True
+W202+IN11.1,W202+IN11.1,,combination,images/combination/W202+IN11.1.png,4,167,182,True
+W216+IN11.3,W216+IN11.3,,combination,images/combination/W216+IN11.3.png,4,167,182,True
+W302+IN11.3,W302+IN11.3,,combination,images/combination/W302+IN11.3.png,4,167,182,True
+W339+IN11.4,W339+IN11.4,,combination,images/combination/W339+IN11.4.png,4,167,183,True
+W332-RB,W332-RB,,combination,images/combination/W332-RB.png,4,169,220,True
+W322-WF+IN11.2-SS3,W322-WF+IN11.2-SS3,,combination,images/combination/W322-WF+IN11.2-SS3.png,4,167,265,True
+W302-WA+IN11.569+IN11.3,W302-WA+IN11.569+IN11.3,,combination,images/combination/W302-WA+IN11.569+IN11.3.png,4,169,302,True
+W350+W339-WD+IN11.4,W350+W339-WD+IN11.4,,combination,images/combination/W350+W339-WD+IN11.4.png,4,168,392,True
+R201-RC+W208-WC+IN11.2-SS3,R201-RC+W208-WC+IN11.2-SS3,,combination,images/combination/R201-RC+W208-WC+IN11.2-SS3.png,4,168,372,True

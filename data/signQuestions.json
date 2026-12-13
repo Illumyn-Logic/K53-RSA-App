@@ -1,0 +1,1180 @@
+{
+  "questions": [
+    {
+      "id": "sign-R1",
+      "category": "road_signs",
+      "signId": "R1",
+      "question": "What must you do at this sign?",
+      "options": [
+        "Stop completely, then proceed when safe",
+        "Slow down and continue if the road looks clear",
+        "Stop only if someone is crossing",
+        "Give way without ever stopping"
+      ],
+      "correctAnswer": 0,
+      "explanation": "STOP requires a complete stop behind the stop line, or in line with the sign if there is no line. Continue only when safe."
+    },
+    {
+      "id": "sign-R2",
+      "category": "road_signs",
+      "signId": "R2",
+      "question": "What does this sign require?",
+      "options": [
+        "You always have priority",
+        "Give way and stop if necessary",
+        "Accelerate to join the traffic",
+        "Stop only at night"
+      ],
+      "correctAnswer": 1,
+      "explanation": "YIELD requires you to give priority to traffic that your entry could endanger. Slow down and stop if needed."
+    },
+    {
+      "id": "sign-R3",
+      "category": "road_signs",
+      "signId": "R3",
+      "question": "May you enter the roadway past this sign?",
+      "options": [
+        "Yes, if you indicate",
+        "Yes, when the road is empty",
+        "No, entry from this direction is prohibited",
+        "Only when driving a light vehicle"
+      ],
+      "correctAnswer": 2,
+      "explanation": "No entry prohibits traffic from entering this roadway or carriageway from the direction facing the sign."
+    },
+    {
+      "id": "sign-R101",
+      "category": "road_signs",
+      "signId": "R101",
+      "question": "Which speed rule does this sign indicate?",
+      "options": [
+        "An advisory speed of 50 km/h",
+        "A maximum speed of 50 km/h",
+        "A distance of 50 km to the next exit",
+        "A minimum speed of 50 km/h"
+      ],
+      "correctAnswer": 3,
+      "explanation": "A blue circular number sign specifies a minimum speed. It differs from a red-bordered maximum-speed sign. Actual hazards still require a safe response."
+    },
+    {
+      "id": "sign-R201",
+      "category": "road_signs",
+      "signId": "R201",
+      "question": "Which speed instruction is shown?",
+      "options": [
+        "A maximum of 100 km/h, subject to any lower applicable limit",
+        "A minimum of 100 km/h for every vehicle",
+        "Exactly 100 km/h in all weather",
+        "100 km to the next town"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The red-bordered sign sets a maximum speed of 100 km/h. Vehicle-class limits and conditions can require a lower speed."
+    },
+    {
+      "id": "sign-R103",
+      "category": "road_signs",
+      "signId": "R103",
+      "question": "On which side of the obstruction must you pass?",
+      "options": [
+        "Either side",
+        "The left",
+        "The right",
+        "Only over the obstruction"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The down-left arrow is a keep-left instruction. Pass to the left of the obstruction safely."
+    },
+    {
+      "id": "sign-R104",
+      "category": "road_signs",
+      "signId": "R104",
+      "question": "On which side of the obstruction must you pass?",
+      "options": [
+        "The left",
+        "Either side if you hoot",
+        "The right",
+        "The side with the shorter queue"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The down-right arrow directs you to keep right of the obstruction. Follow it without endangering others."
+    },
+    {
+      "id": "sign-R107",
+      "category": "road_signs",
+      "signId": "R107",
+      "question": "Which direction must you take where this instruction applies?",
+      "options": [
+        "Turn left",
+        "Turn right",
+        "Make a U-turn",
+        "Proceed straight ahead"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The straight arrow in a blue circle requires you to proceed straight. It is a compulsory direction, not a route suggestion."
+    },
+    {
+      "id": "sign-R213",
+      "category": "road_signs",
+      "signId": "R213",
+      "question": "Which manoeuvre is prohibited?",
+      "options": [
+        "A U-turn",
+        "Every right turn",
+        "Every left turn",
+        "Continuing straight"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The crossed U-shaped arrow prohibits turning around to face the opposite direction."
+    },
+    {
+      "id": "sign-R216",
+      "category": "road_signs",
+      "signId": "R216",
+      "question": "Which restriction is indicated?",
+      "options": [
+        "Parking is compulsory",
+        "Parking is prohibited",
+        "Only motorcycles may park",
+        "Stopping is compulsory"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The crossed P means no parking. Read any supplementary times and arrows. No stopping is a separate, stricter restriction."
+    },
+    {
+      "id": "sign-R217",
+      "category": "road_signs",
+      "signId": "R217",
+      "question": "Can you choose to stop here to collect a passenger?",
+      "options": [
+        "Yes, for less than a minute",
+        "Yes, with hazard lights on",
+        "No, voluntary stopping is prohibited",
+        "Yes, if the passenger is waiting"
+      ],
+      "correctAnswer": 2,
+      "explanation": "No stopping does not permit a routine pickup or waiting. Necessary stops to obey traffic controls or avoid a collision are different."
+    },
+    {
+      "id": "sign-W302",
+      "category": "road_signs",
+      "signId": "W302",
+      "question": "What does this advance warning tell you?",
+      "options": [
+        "The STOP control has ended",
+        "You have priority at the next junction",
+        "You must park at this warning sign",
+        "A STOP control is ahead; prepare to stop there"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The triangle warns that a STOP control lies ahead. Slow down in time to make a complete stop at that control."
+    },
+    {
+      "id": "sign-W204",
+      "category": "road_signs",
+      "signId": "W204",
+      "question": "What hazard is ahead?",
+      "options": [
+        "A sharp curve to the right",
+        "A compulsory right turn at this sign",
+        "A sharp curve to the left",
+        "A road closed to traffic"
+      ],
+      "correctAnswer": 0,
+      "explanation": "An upright red-bordered triangle warns of a hazard. Here the symbol indicates a sharp right curve, so reduce speed before it."
+    },
+    {
+      "id": "sign-W205",
+      "category": "road_signs",
+      "signId": "W205",
+      "question": "What hazard is ahead?",
+      "options": [
+        "A compulsory left turn at this sign",
+        "A sharp curve to the left",
+        "A sharp curve to the right",
+        "A one-way road to the left"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The warning symbol indicates a sharp left curve. It warns about the road layout rather than commanding a turn at the sign."
+    },
+    {
+      "id": "sign-W308",
+      "category": "road_signs",
+      "signId": "W308",
+      "question": "How should you respond to this warning?",
+      "options": [
+        "Maintain speed because children must wait",
+        "Hoot continuously",
+        "Slow down and watch for children entering the road",
+        "Stop only if an adult signals"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The children warning calls for reduced speed and careful observation because children may cross unexpectedly."
+    },
+    {
+      "id": "sign-TW336",
+      "category": "road_signs",
+      "signId": "TW336",
+      "question": "What should you expect ahead?",
+      "options": [
+        "A picnic site",
+        "A permanent pedestrian-only road",
+        "A railway station",
+        "Roadworks, workers and possible changes to traffic layout"
+      ],
+      "correctAnswer": 3,
+      "explanation": "This temporary warning indicates roadworks. Slow down and follow the temporary signs, lane arrangements and traffic controls."
+    },
+    {
+      "id": "sign-RTM1",
+      "category": "road_signs",
+      "signId": "RTM1",
+      "question": "Where must the front of your vehicle be when the control requires a stop?",
+      "options": [
+        "Behind the solid transverse stop line",
+        "Beyond the line so that your rear wheels touch it",
+        "Anywhere within the junction",
+        "On top of the word STOP"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A stop line marks the position for a required stop. Keep the front of the vehicle behind it."
+    },
+    {
+      "id": "sign-S2-direction",
+      "category": "road_signs",
+      "signId": "S2",
+      "question": "In which direction may traffic proceed when this face displays its green arrow?",
+      "options": [
+        "Any direction",
+        "Right only, when safe and permitted",
+        "Left only",
+        "Straight ahead only"
+      ],
+      "correctAnswer": 1,
+      "explanation": "S2 has a right-pointing green arrow. On its green aspect, traffic may proceed only right, subject to safety and other controls. The diagram shows the available lamps, not a simultaneous red/amber/green phase."
+    },
+    {
+      "id": "sign-S3-direction",
+      "category": "road_signs",
+      "signId": "S3",
+      "question": "In which direction may traffic proceed when this face displays its green arrow?",
+      "options": [
+        "Right only",
+        "Any direction",
+        "Left only, when safe and permitted",
+        "Straight ahead only"
+      ],
+      "correctAnswer": 2,
+      "explanation": "S3 has a left-pointing green arrow. On its green aspect, traffic may proceed only left, subject to safety and other controls. It is not an illustration of a standalone amber phase."
+    },
+    {
+      "id": "sign-S17",
+      "category": "road_signs",
+      "signId": "S17",
+      "question": "What does this overhead lane signal mean?",
+      "options": [
+        "The lane is reserved for overtaking",
+        "The lane is open if empty",
+        "You must stop beneath the signal",
+        "You may not drive in the lane beneath the red cross"
+      ],
+      "correctAnswer": 3,
+      "explanation": "A steady red overhead cross closes the lane beneath it. Use an open lane and change lanes only when safe and permitted."
+    },
+    {
+      "id": "sign-R1.2",
+      "category": "road_signs",
+      "signId": "R1.2",
+      "question": "If you intend to turn left at this combined control, what must you do?",
+      "options": [
+        "Yield to traffic and pedestrians, stopping if necessary",
+        "Always have priority",
+        "Ignore crossing pedestrians",
+        "Treat every movement as unrestricted"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The stop requirement applies except to a left turn, for which you must yield. Stop for other movements. For a permitted left turn, give way to all traffic and pedestrians whose path you cross; stop if necessary."
+    },
+    {
+      "id": "sign-R1.3",
+      "category": "road_signs",
+      "signId": "R1.3",
+      "question": "How should you approach this control?",
+      "options": [
+        "Only slow down",
+        "Stop fully and let vehicles that stopped before you move first",
+        "Stop only if three vehicles are waiting",
+        "Treat it as a roundabout"
+      ],
+      "correctAnswer": 1,
+      "explanation": "All three approaches are controlled by STOP signs. Stop fully. Let vehicles that stopped before you move first, and proceed only when safe."
+    },
+    {
+      "id": "sign-R1.5",
+      "category": "road_signs",
+      "signId": "R1.5",
+      "question": "What do the two faces of this control paddle do?",
+      "options": [
+        "Give all traffic priority at once",
+        "Set a minimum speed",
+        "Alternate traffic between stopping and proceeding cautiously",
+        "Reserve a parking bay"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A controller alternates STOP and GO faces to manage traffic. Stop for the displayed STOP face. Proceed cautiously only when the controller displays GO and the route is safe."
+    },
+    {
+      "id": "sign-R5",
+      "category": "road_signs",
+      "signId": "R5",
+      "question": "Who has priority in the area indicated?",
+      "options": [
+        "Every motor vehicle",
+        "Only motorcycles",
+        "Only vehicles arriving from the right",
+        "Pedestrians, with only permitted vehicles entering under the restrictions"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Pedestrians have priority in this restricted area. Enter only if your vehicle is permitted, give pedestrians priority and do not exceed 15 km/h."
+    },
+    {
+      "id": "sign-R6",
+      "category": "road_signs",
+      "signId": "R6",
+      "question": "Who must you allow through the narrow section when necessary?",
+      "options": [
+        "Oncoming traffic with priority",
+        "Only vehicles behind you",
+        "Only pedestrians on the pavement",
+        "No one, because your direction has priority"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Oncoming traffic has priority through the narrow section. Wait when necessary and use the section only when you can do so safely."
+    },
+    {
+      "id": "sign-R112",
+      "category": "road_signs",
+      "signId": "R112",
+      "question": "Who may use the indicated path?",
+      "options": [
+        "Motor cars only",
+        "Pedestrians and cyclists sharing the path",
+        "Motorcycles only",
+        "All vehicles as an overtaking lane"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The path is for cyclists and pedestrians, sharing the space shown. Keep motor vehicles out. Cyclists and pedestrians must use the indicated path with care for each other."
+    },
+    {
+      "id": "sign-R113",
+      "category": "road_signs",
+      "signId": "R113",
+      "question": "Which allocation does this divided path show?",
+      "options": [
+        "Pedestrians on the left, cycles on the right",
+        "Motorcycles on both sides",
+        "Cycles on the left, pedestrians on the right",
+        "Cars on the left and buses on the right"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Cyclists use the left part of the path and pedestrians the right part. Keep motor vehicles out. Use the side allocated to your type of road user."
+    },
+    {
+      "id": "sign-R132",
+      "category": "road_signs",
+      "signId": "R132",
+      "question": "What does this compulsory instruction concern?",
+      "options": [
+        "A minimum speed",
+        "A railway crossing",
+        "Free parking",
+        "Payment of toll on the route"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The route requires payment of a toll. Choose the toll route or a signed alternative in good time, then follow the toll-plaza lane instructions."
+    },
+    {
+      "id": "sign-R133",
+      "category": "road_signs",
+      "signId": "R133",
+      "question": "What should you switch on?",
+      "options": [
+        "Dipped headlamps",
+        "Only the interior light",
+        "Hazard lights throughout the route",
+        "Main-beam headlights regardless of other traffic"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Dipped headlamps must be used on the signed section. Switch on dipped headlights so that you can see and be seen. Do not dazzle other road users."
+    },
+    {
+      "id": "sign-R102",
+      "category": "road_signs",
+      "signId": "R102",
+      "question": "Which vehicles must use the indicated portion?",
+      "options": [
+        "Vehicles below the displayed mass only",
+        "Vehicles exceeding the displayed GVM or GCM threshold",
+        "All vehicles regardless of mass",
+        "Only vehicles with exactly ten passengers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The indicated road or portion is for vehicles whose GVM or GCM exceeds the displayed mass; this example shows 10 tonnes. Use the signed portion if your vehicle meets the mass condition. Other vehicles must use a permitted alternative."
+    },
+    {
+      "id": "sign-R202",
+      "category": "road_signs",
+      "signId": "R202",
+      "question": "What restriction is shown?",
+      "options": [
+        "A minimum speed",
+        "A minimum number of passengers",
+        "A maximum permitted vehicle mass",
+        "A distance to a fuel station"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Vehicles exceeding the indicated mass restriction may not proceed; the example shows 12 tonnes. Check the applicable vehicle mass before using the route. Take a suitable alternative if your vehicle exceeds the restriction."
+    },
+    {
+      "id": "sign-R203",
+      "category": "road_signs",
+      "signId": "R203",
+      "question": "What must you check before using the route?",
+      "options": [
+        "Only the number of passengers",
+        "Only the engine capacity",
+        "Only the speedometer",
+        "The load on each axle against the indicated limit"
+      ],
+      "correctAnswer": 3,
+      "explanation": "An axle may not exceed the mass shown; this example is 2 tonnes. Check each axle load and use another route if any axle exceeds the indicated limit."
+    },
+    {
+      "id": "sign-R205",
+      "category": "road_signs",
+      "signId": "R205",
+      "question": "What vehicle dimension is restricted?",
+      "options": [
+        "Overall length, including the combination where applicable",
+        "Only wheel diameter",
+        "Only engine capacity",
+        "Only roof height"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Vehicles or combinations longer than the indicated length may not proceed; this example shows 15 metres. Check the complete vehicle and any trailer or load before choosing this route."
+    },
+    {
+      "id": "sign-R208",
+      "category": "road_signs",
+      "signId": "R208",
+      "question": "Who may enter beyond this control?",
+      "options": [
+        "Any vehicle during daylight",
+        "Vehicles with the required authorisation",
+        "Only motorcycles, without permission",
+        "Every vehicle that sounds its horn"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Only vehicles with the required authorisation may enter. Do not proceed without permission. Use another route if your vehicle is not authorised."
+    },
+    {
+      "id": "sign-R209",
+      "category": "road_signs",
+      "signId": "R209",
+      "question": "Which movement is prohibited at the junction ahead?",
+      "options": [
+        "A right turn",
+        "Continuing straight in every case",
+        "A left turn",
+        "Every vehicle movement"
+      ],
+      "correctAnswer": 2,
+      "explanation": "A left turn at the junction ahead is prohibited. Plan another permitted movement before reaching the junction."
+    },
+    {
+      "id": "sign-R240",
+      "category": "road_signs",
+      "signId": "R240",
+      "question": "Which vehicles are prohibited?",
+      "options": [
+        "All vehicles carrying a passenger",
+        "Only vehicles with a roof rack",
+        "Only vehicles with a manual gearbox",
+        "Vehicles towing another vehicle or trailer"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Vehicles towing another vehicle or trailer may not proceed. Choose a permitted route if towing. Do not enter and try to turn around in the restricted section."
+    },
+    {
+      "id": "sign-R302",
+      "category": "road_signs",
+      "signId": "R302",
+      "question": "Who may use the reserved lane under the applicable conditions?",
+      "options": [
+        "Buses",
+        "Any driver who is overtaking",
+        "Motorcycles only",
+        "Any vehicle with hazard lights on"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The left-hand traffic lane is reserved for buses under the displayed conditions. Keep out of the reserved lane unless your vehicle is eligible. Check supplementary times and any occupancy or authorisation conditions."
+    },
+    {
+      "id": "sign-R303",
+      "category": "road_signs",
+      "signId": "R303",
+      "question": "What does the curved lane boundary indicate?",
+      "options": [
+        "The end of all parking rules",
+        "The beginning of the reserved bus lane",
+        "A compulsory U-turn",
+        "A route reserved for cyclists"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The left-hand traffic lane becomes reserved for buses under the displayed conditions. Keep out of the reserved lane unless your vehicle is eligible. Check supplementary times and any occupancy or authorisation conditions."
+    },
+    {
+      "id": "sign-R306-P",
+      "category": "road_signs",
+      "signId": "R306-P",
+      "question": "What does the number under P specify?",
+      "options": [
+        "The minimum number of passengers",
+        "A minimum driving speed",
+        "The maximum parking stay shown",
+        "The distance to the next junction"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The sign limits how long a vehicle may remain; this example shows 60 minutes. Check all times and conditions, pay if required and leave before the allowed stay expires."
+    },
+    {
+      "id": "sign-R323-P",
+      "category": "road_signs",
+      "signId": "R323-P",
+      "question": "Who may use this parking space?",
+      "options": [
+        "Any vehicle waiting less than five minutes",
+        "Only bicycles",
+        "Any driver who leaves the engine running",
+        "Eligible vehicles serving people with disabilities"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Parking is reserved for vehicles for people with disabilities meeting the displayed conditions. Use the reserved space only if eligible. Check occupancy, permits, operator information and any time restrictions before entering."
+    },
+    {
+      "id": "sign-R348",
+      "category": "road_signs",
+      "signId": "R348",
+      "question": "Which lane reservation does this example show?",
+      "options": [
+        "A reserved bus lane on the right",
+        "A reserved bus lane on the left",
+        "A lane reserved only for cars",
+        "A lane closed to every vehicle"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The right-hand traffic lane is reserved for buses under the displayed conditions. Keep out of the reserved lane unless your vehicle is eligible. Check supplementary times and any occupancy or authorisation conditions."
+    },
+    {
+      "id": "sign-(R)511",
+      "category": "road_signs",
+      "signId": "(R)511",
+      "question": "How does this plate qualify the main sign?",
+      "options": [
+        "The main sign applies only during rain",
+        "The main sign applies during daytime",
+        "The main sign is cancelled",
+        "The main sign applies only to buses"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The primary regulatory sign applies during daytime. Read this plate together with the main sign. Follow the complete instruction, including any vehicle, time, direction or distance condition."
+    },
+    {
+      "id": "sign-(R)512",
+      "category": "road_signs",
+      "signId": "(R)512",
+      "question": "How does this plate qualify the main sign?",
+      "options": [
+        "The main sign applies only during daytime",
+        "The main sign is cancelled",
+        "The main sign applies during night-time",
+        "The main sign applies only to motorcycles"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The primary regulatory sign applies during night-time. Read this plate together with the main sign. Follow the complete instruction, including any vehicle, time, direction or distance condition."
+    },
+    {
+      "id": "sign-(R)535",
+      "category": "road_signs",
+      "signId": "(R)535",
+      "question": "What does the For-distance plate mean?",
+      "options": [
+        "The instruction begins that distance ahead",
+        "The route has no restrictions",
+        "The number is a minimum speed",
+        "The main instruction continues over the distance shown"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The main instruction applies for the length of road shown, rather than beginning that distance ahead. Read this plate together with the main sign. Follow the complete instruction, including any vehicle, time, direction or distance condition."
+    },
+    {
+      "id": "sign-(R)523",
+      "category": "road_signs",
+      "signId": "(R)523",
+      "question": "What parking requirement does this plate add?",
+      "options": [
+        "Pay and display the required proof",
+        "Parking is always free",
+        "Leave the engine running",
+        "Park outside the marked bays"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Parking requires payment and display of the required proof. Read this plate together with the main sign. Follow the complete instruction, including any vehicle, time, direction or distance condition."
+    },
+    {
+      "id": "sign-(R)401-600",
+      "category": "road_signs",
+      "signId": "(R)401-600",
+      "question": "What ends at this sign?",
+      "options": [
+        "Every speed limit everywhere",
+        "The dual-carriageway freeway designation",
+        "All traffic-control requirements",
+        "The need to keep left on every road"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The specific dual-carriageway freeway indicated by the crossed sign ends here. Apply the normal rules and any other signs still in force. Cancellation of one control does not cancel every restriction."
+    },
+    {
+      "id": "sign-W102",
+      "category": "road_signs",
+      "signId": "W102",
+      "question": "What does the thicker route in this diagram indicate?",
+      "options": [
+        "A compulsory parking area",
+        "A road closed to all vehicles",
+        "The priority route through the crossroad",
+        "A railway track"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The thicker route on the diagram has priority at the crossroad ahead. Approach cautiously and check that crossing traffic yields. Priority does not remove the need to avoid a collision."
+    },
+    {
+      "id": "sign-W103",
+      "category": "road_signs",
+      "signId": "W103",
+      "question": "How should you approach the crossroad indicated?",
+      "options": [
+        "Assume all cross traffic must stop for you",
+        "Accelerate through without checking",
+        "Stop only if a bus approaches",
+        "Prepare to yield to traffic on the priority cross-route"
+      ],
+      "correctAnswer": 3,
+      "explanation": "Your approach joins a priority road at the crossroad ahead. Slow down and prepare to yield to traffic on the thicker cross-route shown."
+    },
+    {
+      "id": "sign-W206",
+      "category": "road_signs",
+      "signId": "W206",
+      "question": "What road feature is ahead?",
+      "options": [
+        "A very sharp hairpin bend to the right",
+        "A compulsory U-turn at the sign",
+        "A straight road with no hazard",
+        "A hairpin bend to the left"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A very sharp U-shaped bend to the right is ahead. Reduce speed well before the bend and stay within your lane."
+    },
+    {
+      "id": "sign-W208",
+      "category": "road_signs",
+      "signId": "W208",
+      "question": "What sequence should you expect?",
+      "options": [
+        "A compulsory right turn at a junction",
+        "A winding road beginning with a right bend",
+        "A winding road beginning with a left bend",
+        "The end of all curves"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A series of bends begins with a bend to the right. Slow down before the first bend and expect further bends without another warning."
+    },
+    {
+      "id": "sign-W214",
+      "category": "road_signs",
+      "signId": "W214",
+      "question": "Which lane ends ahead?",
+      "options": [
+        "The left-hand lane",
+        "Both lanes at the same point",
+        "The right-hand lane",
+        "Only the oncoming lane"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The right-hand lane ends ahead. If in the ending lane, indicate and move into a safe gap in the continuing lane in good time."
+    },
+    {
+      "id": "sign-W322",
+      "category": "road_signs",
+      "signId": "W322",
+      "question": "What should you prepare for?",
+      "options": [
+        "A steep ascent only",
+        "A compulsory stop at the warning sign",
+        "A parking area for trucks",
+        "A steep descent requiring controlled speed and a suitable gear"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The road descends steeply ahead. Select a suitable gear before descending, control speed and allow extra stopping distance."
+    },
+    {
+      "id": "sign-W325",
+      "category": "road_signs",
+      "signId": "W325",
+      "question": "How is the surface changing ahead?",
+      "options": [
+        "The surfaced road becomes gravel",
+        "The gravel road becomes surfaced",
+        "The road becomes a pedestrian-only path",
+        "The road becomes a railway"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The surfaced road changes to gravel ahead. Reduce speed before the surface changes and allow for loose material and reduced grip."
+    },
+    {
+      "id": "sign-W403",
+      "category": "road_signs",
+      "signId": "W403",
+      "question": "What feature does this marker identify?",
+      "options": [
+        "A hospital entrance",
+        "A single-track railway crossing",
+        "A no-parking zone",
+        "A dual-carriageway freeway"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The marker identifies a railway crossing with one track. Look and listen for trains, obey lights, barriers and STOP controls, and cross only when the tracks and exit are clear."
+    },
+    {
+      "id": "sign-RTM3",
+      "category": "road_signs",
+      "signId": "RTM3",
+      "question": "Who must you look for and give priority to at this crossing?",
+      "options": [
+        "Only buses travelling behind you",
+        "Only vehicles that sound a horn",
+        "Pedestrians crossing or wanting to cross",
+        "No one if your vehicle is moving"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Parallel transverse lines define a pedestrian crossing. Look for people crossing or wanting to cross and yield by slowing or stopping. Do not block the crossing."
+    },
+    {
+      "id": "sign-RM3",
+      "category": "road_signs",
+      "signId": "RM3",
+      "question": "What does the continuous channelising line require?",
+      "options": [
+        "Change lanes across it whenever convenient",
+        "Use it as a parking bay",
+        "Treat it as an advisory speed",
+        "Remain on the correct side and choose a lane before it begins"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The continuous line separates traffic movements and limits lane changing across it. Remain on the correct side and choose your lane before the channelising line begins."
+    },
+    {
+      "id": "sign-RM8",
+      "category": "road_signs",
+      "signId": "RM8",
+      "question": "What do these lane arrows require?",
+      "options": [
+        "Follow the permitted direction or directions for your lane",
+        "Choose any direction at the last moment",
+        "Always turn right regardless of the arrow",
+        "Ignore them when the road is empty"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Traffic in each lane must follow the direction or directions shown by that lane's arrows. Select the correct lane in good time. Continue in its permitted direction if you cannot safely change lanes."
+    },
+    {
+      "id": "sign-RM12",
+      "category": "road_signs",
+      "signId": "RM12",
+      "question": "What restriction is indicated by this line?",
+      "options": [
+        "Unlimited parking",
+        "No stopping where the applicable restriction is in force",
+        "A minimum speed",
+        "Compulsory overtaking"
+      ],
+      "correctAnswer": 1,
+      "explanation": "Stopping beside the line is restricted; broken versions apply during signed periods. Do not make a voluntary stop where the restriction applies. Obey traffic controls and emergency requirements."
+    },
+    {
+      "id": "sign-RM14",
+      "category": "road_signs",
+      "signId": "RM14",
+      "question": "Which road users may not proceed beyond this marking?",
+      "options": [
+        "All pedestrians",
+        "Only buses",
+        "Motorcyclists",
+        "All cyclists and pedestrians"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Motorcycles may not proceed beyond this marking. If riding a motorcycle, use another permitted route. Do not confuse the crossed motorcycle with an uncrossed bicycle lane symbol."
+    },
+    {
+      "id": "sign-WM3",
+      "category": "road_signs",
+      "signId": "WM3",
+      "question": "What does this broken dividing line separate?",
+      "options": [
+        "Only parking spaces",
+        "A pavement from a garden",
+        "A railway platform from its track",
+        "Traffic moving in opposite directions"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The broken centre line separates opposing traffic. Keep left. Cross only when lawful, safe and with enough clear road; a broken line does not guarantee safe overtaking."
+    },
+    {
+      "id": "sign-WM5",
+      "category": "road_signs",
+      "signId": "WM5",
+      "question": "What control is ahead?",
+      "options": [
+        "A yield control",
+        "A toll plaza",
+        "A compulsory U-turn",
+        "A reserved motorcycle parking bay"
+      ],
+      "correctAnswer": 0,
+      "explanation": "A yield control is ahead. Slow down and prepare to give way or stop at the actual yield point."
+    },
+    {
+      "id": "sign-IN11.1",
+      "category": "road_signs",
+      "signId": "IN11.1",
+      "question": "What kind of speed information does this supplementary plate provide?",
+      "options": [
+        "A minimum speed for every vehicle",
+        "A recommended speed for the hazard on the main sign",
+        "Permission to exceed all other limits",
+        "A parking time limit"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The number recommends a speed for the hazard shown by the main sign; this example is 80 km/h. Choose a safe speed for the conditions and obey any separate maximum limit. This advisory plate is not a minimum-speed instruction."
+    },
+    {
+      "id": "sign-IN11.2",
+      "category": "road_signs",
+      "signId": "IN11.2",
+      "question": "What does this supplementary plate indicate?",
+      "options": [
+        "Only the distance before the feature begins",
+        "A minimum speed",
+        "The length over which the main message applies",
+        "A maximum vehicle mass"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The main sign's hazard or instruction continues for the distance shown; the example is 12 km. Apply the message over the stated length. Distinguish For from a plate showing how far ahead a hazard starts."
+    },
+    {
+      "id": "sign-IN11.3",
+      "category": "road_signs",
+      "signId": "IN11.3",
+      "question": "What does this supplementary plate indicate?",
+      "options": [
+        "How long a parking stay may last",
+        "A minimum speed",
+        "The number of lanes",
+        "The distance ahead to the feature on the main sign"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The main sign's hazard or feature starts the indicated distance ahead; this example is 200 metres. Prepare before reaching that point. A distance-ahead plate differs from a For-distance plate."
+    },
+    {
+      "id": "sign-IN15",
+      "category": "road_signs",
+      "signId": "IN15",
+      "question": "When may you move at the multi-phase intersection indicated?",
+      "options": [
+        "When the signal for your own movement permits it and it is safe",
+        "As soon as opposite traffic moves",
+        "Whenever cross traffic slows",
+        "Only when every signal is green"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Different traffic movements may receive green at different times. Wait for the signal applying to your movement. Do not move merely because the opposite approach moves."
+    },
+    {
+      "id": "sign-GDS-3",
+      "category": "road_signs",
+      "signId": "GDS-3",
+      "question": "What destination does this symbol identify on a direction board?",
+      "options": [
+        "A hospital",
+        "An airport",
+        "A railway station",
+        "A mine"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The symbol identifies airport on a guidance board. Read the symbol with its destination, arrow and distance. Choose the correct permitted route in good time."
+    },
+    {
+      "id": "sign-GFSB5-2",
+      "category": "road_signs",
+      "signId": "GFSB5-2",
+      "question": "What facility does this symbol identify?",
+      "options": [
+        "A filling station",
+        "A police station",
+        "Toilets",
+        "A campsite"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The symbol identifies toilets in tourism or facility guidance. Read the symbol with the direction arrow, destination and distance. Turn only where permitted and safe; a tourism symbol does not grant priority."
+    },
+    {
+      "id": "sign-GFSC1-4",
+      "category": "road_signs",
+      "signId": "GFSC1-4",
+      "question": "What type of accommodation or facility is indicated?",
+      "options": [
+        "A hospital",
+        "A bus terminus",
+        "A motorway entrance",
+        "A campsite"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The symbol identifies camp site in tourism or facility guidance. Read the symbol with the direction arrow, destination and distance. Turn only where permitted and safe; a tourism symbol does not grant priority."
+    },
+    {
+      "id": "sign-GS501",
+      "category": "road_signs",
+      "signId": "GS501",
+      "question": "What facility branches from the road ahead?",
+      "options": [
+        "An emergency arrestor bed",
+        "A normal parking bay",
+        "A pedestrian-only street",
+        "A fuel-station queue"
+      ],
+      "correctAnswer": 0,
+      "explanation": "An emergency arrestor bed branches from the road ahead; the distance is shown. Identify the escape route and keep it clear. Use the signed facility if needed in a braking emergency."
+    },
+    {
+      "id": "sign-TR101",
+      "category": "road_signs",
+      "signId": "TR101",
+      "question": "What does the yellow circular number sign specify?",
+      "options": [
+        "A temporary maximum parking stay",
+        "A temporary minimum speed",
+        "A distance to the next town",
+        "The maximum number of passengers"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The number specifies a minimum speed; this example shows 50 km/h. Use a suitable permitted route if your vehicle cannot meet the requirement. Always respond safely to actual traffic and conditions. Follow the temporary arrangement."
+    },
+    {
+      "id": "sign-TR217",
+      "category": "road_signs",
+      "signId": "TR217",
+      "question": "May you choose to wait here to collect a passenger?",
+      "options": [
+        "Yes, if hazard lights are on",
+        "Yes, if the engine remains running",
+        "No, the temporary no-stopping restriction prohibits that stop",
+        "Yes, if you wait less than one minute"
+      ],
+      "correctAnswer": 2,
+      "explanation": "Voluntary stopping is prohibited where this restriction applies. Do not stop for a pickup or to wait. Necessary stops to obey traffic controls or avoid a collision are different. Follow the temporary arrangement."
+    },
+    {
+      "id": "sign-TW305",
+      "category": "road_signs",
+      "signId": "TW305",
+      "question": "What should you be ready for ahead?",
+      "options": [
+        "A fuel station",
+        "A compulsory motorcycle lane",
+        "A toll payment point",
+        "A scholar patrol displaying STOP at a school crossing"
+      ],
+      "correctAnswer": 3,
+      "explanation": "A school crossing patrol is operating ahead. Reduce speed, watch for children and stop when the patrol displays STOP."
+    },
+    {
+      "id": "sign-TW338",
+      "category": "road_signs",
+      "signId": "TW338",
+      "question": "What hazard should you expect?",
+      "options": [
+        "Loose stones and reduced grip",
+        "A closed railway crossing only",
+        "A compulsory U-turn",
+        "A recommended picnic stop"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Loose stones may be thrown up by vehicles or reduce grip. Reduce speed, increase your gap and avoid abrupt braking or steering."
+    },
+    {
+      "id": "sign-TW412",
+      "category": "road_signs",
+      "signId": "TW412",
+      "question": "What does this temporary warning tell you?",
+      "options": [
+        "The signals will always show green",
+        "The traffic signals are out of order",
+        "Only the pedestrian lights must be obeyed",
+        "The junction has no priority rules"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The traffic lights are not operating normally. Approach cautiously and obey an officer or temporary controls. If no officer controls an out-of-order intersection, treat it as an all-way stop."
+    },
+    {
+      "id": "sign-TIN11.2",
+      "category": "road_signs",
+      "signId": "TIN11.2",
+      "question": "How should this temporary For-distance plate be read?",
+      "options": [
+        "The message begins that distance ahead",
+        "The number is a maximum speed",
+        "The temporary message applies over the length shown",
+        "The route is open only to buses"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The temporary hazard or instruction continues for the length shown; this example is 5 km. Apply the message over the stated length. Distinguish For from a plate showing how far ahead a hazard starts."
+    },
+    {
+      "id": "sign-S11",
+      "category": "road_signs",
+      "signId": "S11",
+      "question": "What does a steady red pedestrian figure require?",
+      "options": [
+        "Pedestrians must run across immediately",
+        "Every vehicle must park",
+        "Cyclists must use the opposite lane",
+        "Pedestrians must wait on the pavement"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The red figure tells pedestrians to wait; the green figure permits crossing within the marked crossing. Wait on the pavement for a permitted crossing phase. Drivers must yield to pedestrians lawfully crossing. If the red figure flashes, do not start a new crossing; those already crossing should finish promptly and safely."
+    },
+    {
+      "id": "sign-S16",
+      "category": "road_signs",
+      "signId": "S16",
+      "question": "What does the overhead green downward arrow permit?",
+      "options": [
+        "Use of the lane beneath it when safe and lawful",
+        "Driving against oncoming traffic in any lane",
+        "Ignoring speed limits",
+        "Parking under the signal"
+      ],
+      "correctAnswer": 0,
+      "explanation": "The lane beneath the steady green downward arrow is open to traffic travelling in your direction. Use the lane only when safe and continue to obey speed, lane and road controls."
+    },
+    {
+      "id": "sign-S18",
+      "category": "road_signs",
+      "signId": "S18",
+      "question": "What does this overhead amber arrow instruct?",
+      "options": [
+        "Move right regardless of other traffic",
+        "Leave the lane to the left when it is safe",
+        "Stop beneath the signal and park",
+        "Continue in the closing lane indefinitely"
+      ],
+      "correctAnswer": 1,
+      "explanation": "The lane is closing ahead and you must move out in the direction shown. Check mirrors and blind spots, indicate and move into a safe gap to the left before the lane closes."
+    },
+    {
+      "id": "sign-S20",
+      "category": "road_signs",
+      "signId": "S20",
+      "question": "For whom is this crossing signal intended?",
+      "options": [
+        "Only bus drivers",
+        "Only pedestrians walking dogs",
+        "Pedal cyclists",
+        "Only tram drivers"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The red bicycle tells cyclists to wait; the green bicycle permits crossing within the cycle crossing. Wait for a permitted cycle phase. Drivers must yield to cyclists lawfully using the crossing. Do not start crossing on a flashing red cycle symbol."
+    },
+    {
+      "id": "sign-R213-512",
+      "category": "road_signs",
+      "signId": "R213-512",
+      "question": "When does the combined no-U-turn restriction apply?",
+      "options": [
+        "Only when visibility is good",
+        "Only during daytime",
+        "Only to buses",
+        "During night-time"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The no-U-turn restriction applies during night-time. Do not make a U-turn while the night-time condition applies; other rules can also prohibit the manoeuvre."
+    },
+    {
+      "id": "sign-R306-P-523",
+      "category": "road_signs",
+      "signId": "R306-P-523",
+      "question": "Which conditions apply to parking here?",
+      "options": [
+        "Observe the maximum stay and pay and display",
+        "Parking is unlimited and free",
+        "Only the payment condition applies",
+        "Only motorcycles may park for any duration"
+      ],
+      "correctAnswer": 0,
+      "explanation": "Parking is time-limited and requires payment and display. Pay, display the required proof and leave before the allowed stay expires."
+    },
+    {
+      "id": "sign-W202+IN11.1",
+      "category": "road_signs",
+      "signId": "W202+IN11.1",
+      "question": "What does this combined sign tell you?",
+      "options": [
+        "A compulsory right turn with a minimum speed",
+        "A right curve is ahead with a recommended approach speed",
+        "A left curve with unlimited speed",
+        "A parking area is 80 km away"
+      ],
+      "correctAnswer": 1,
+      "explanation": "A gentle right curve is ahead and the lower plate recommends a speed. Choose a safe speed before the curve. The recommendation does not replace a separate legal maximum."
+    },
+    {
+      "id": "sign-TW336+TIN11.2",
+      "category": "road_signs",
+      "signId": "TW336+TIN11.2",
+      "question": "How should you interpret the lower plate?",
+      "options": [
+        "The roadworks begin that distance ahead",
+        "The roadworks are cancelled",
+        "The roadworks continue for the distance shown",
+        "Only vehicles of the displayed mass may enter"
+      ],
+      "correctAnswer": 2,
+      "explanation": "The work area continues for the length shown on the For plate. Maintain the appropriate reduced speed and follow temporary controls throughout that length."
+    },
+    {
+      "id": "sign-TR106-562",
+      "category": "road_signs",
+      "signId": "TR106-562",
+      "question": "To which class does the temporary right-direction instruction apply?",
+      "options": [
+        "Buses only",
+        "Pedestrians only",
+        "Every goods vehicle over ten tonnes",
+        "Motorcycles"
+      ],
+      "correctAnswer": 3,
+      "explanation": "The temporary compulsory right direction applies to motorcycles. If riding a motorcycle, follow the right direction where the instruction applies."
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { Question } from '@/store/useAppStore';
+import { QuestionIllustration } from '@/components/study/QuestionIllustration';
 
 type QuestionCardProps = {
   question: Question;
@@ -9,11 +10,12 @@ type QuestionCardProps = {
 };
 
 export function QuestionCard({ question, selectedAnswer, onSelect, showExplanation }: QuestionCardProps) {
-  const letters = ['A', 'B', 'C', 'D'];
+  const letters = 'ABCDEFGH';
 
   return (
     <View style={styles.card}>
       <Text style={styles.questionText}>{question.question}</Text>
+      <QuestionIllustration signId={question.signId} questionId={question.id} />
       {question.options.map((option, idx) => {
         const isSelected = selectedAnswer === idx;
         const isCorrect = idx === question.correctAnswer;
@@ -30,6 +32,11 @@ export function QuestionCard({ question, selectedAnswer, onSelect, showExplanati
           <TouchableOpacity
             key={`${question.id}-${idx}`}
             style={[styles.option, { backgroundColor }]}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: isSelected, disabled: selectedAnswer !== null && showExplanation }}
+            aria-checked={isSelected}
+            aria-disabled={selectedAnswer !== null && showExplanation}
+            accessibilityLabel={letters[idx] + '. ' + option + (showExplanation && isCorrect ? '. Correct answer' : '')}
             onPress={() => onSelect(idx)}
             disabled={selectedAnswer !== null && showExplanation}
           >
@@ -41,7 +48,7 @@ export function QuestionCard({ question, selectedAnswer, onSelect, showExplanati
       })}
 
       {showExplanation && (
-        <View style={styles.explanationContainer}>
+        <View style={styles.explanationContainer} accessibilityLiveRegion="polite">
           <Text style={styles.explanationTitle}>Explanation</Text>
           <Text style={styles.explanationText}>{question.explanation}</Text>
         </View>

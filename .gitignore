@@ -13,6 +13,7 @@ expo-env.d.ts
 .kotlin/
 *.orig.*
 *.jks
+*.keystore
 *.p8
 *.p12
 *.key
@@ -39,3 +40,16 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Verification artifacts and secrets
+coverage/
+dist-native/
+.env*
+!.env.example
+/credentials.json
+
+# Local source archives; the app and CI use the reviewed catalogue and data/101.
+/docs/_/
+/data/_/
+/data/sna-practice.json
+/data/101/README.md
