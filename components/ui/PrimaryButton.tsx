@@ -9,7 +9,7 @@ type PrimaryButtonProps = {
 
 export function PrimaryButton({ label, onPress }: PrimaryButtonProps) {
   return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
+    <Pressable accessibilityRole="button" onPress={onPress} style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
       <Text style={styles.label}>{label}</Text>
     </Pressable>
   );

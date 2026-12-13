@@ -1,18 +1,25 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Screen } from '@/components/ui/Screen';
+import { StyleSheet, Text } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import resourcesData from '@/data/resources.json';
 import learnerGuide from '@/data/learnerGuide.json';
 import topicMap from '@/data/topicMap.json';
+import { roadSigns } from '@/data/roadSigns';
 
 export default function ResourcesScreen() {
   const router = useRouter();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }}>
+    <Screen scroll>
       <Text style={styles.title}>📄 Study Resources</Text>
-      <Text style={styles.subtitle}>Preview the core K53 manual topics and open the downloaded material later.</Text>
+      <Text style={styles.subtitle}>Review K53 topic summaries. Official manuals and current requirements are linked in the app information page.</Text>
+      <Card style={styles.card}>
+        <Text style={styles.resourceTitle}>Illustrated road-sign library</Text>
+        <Text style={styles.summary}>{roadSigns.length} selected signs, signals and markings with meanings and driver actions.</Text>
+        <Button title="Explore road signs" onPress={() => router.push('/study/road_signs')} />
+      </Card>
 
       <Card style={styles.card}>
         <Text style={styles.resourceTitle}>Official Study Areas</Text>
@@ -47,8 +54,9 @@ export default function ResourcesScreen() {
       ))}
 
       <Button title="Open Learner Guide" onPress={() => router.push('/learners-guide')} style={styles.button} variant="outline" />
-      <Button title="Back to Study" onPress={() => router.back()} style={styles.button} />
-    </ScrollView>
+      <Button title="Privacy and official sources" onPress={() => router.push('/about')} style={styles.button} variant="outline" />
+      <Button title="Back to Study" onPress={() => router.replace('/(tabs)/study')} style={styles.button} />
+    </Screen>
   );
 }
 
@@ -61,6 +69,6 @@ const styles = StyleSheet.create({
   resourceTitle: { fontSize: 17, fontWeight: '700', marginBottom: 6 },
   summary: { fontSize: 14, color: '#444', marginBottom: 8 },
   highlight: { fontSize: 13, color: '#333', marginBottom: 4 },
-  source: { fontSize: 12, color: '#007AFF', marginTop: 6 },
+  source: { fontSize: 12, color: '#1d4ed8', marginTop: 6 },
   button: { marginTop: 8 },
 });

@@ -1,21 +1,25 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Screen } from '@/components/ui/Screen';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import motorcycleModules from '@/data/motorcycleModules.json';
+import { useAppStore } from '@/store/useAppStore';
 
 export default function MotorcycleScreen() {
   const router = useRouter();
+  const completedModules = useAppStore((state) => state.completedModules);
+  const completeModule = useAppStore((state) => state.completeModule);
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }}>
+    <Screen scroll>
       <Text style={styles.title}>🏍️ Motorcycle Practice Path</Text>
       <Text style={styles.subtitle}>A gamified way to work through the motorcycle test modules from the manuals.</Text>
 
       <Card style={styles.heroCard}>
-        <Text style={styles.heroTitle}>Current streak</Text>
-        <Text style={styles.heroValue}>3 modules completed</Text>
-        <Text style={styles.heroText}>Keep going to unlock the next challenge.</Text>
+        <Text style={styles.heroTitle}>Your learning path</Text>
+        <Text style={styles.heroValue}>{completedModules.length} of {motorcycleModules.modules.length} modules read</Text>
+        <Text style={styles.heroText}>Read the notes, then mark each module complete to save your learning progress.</Text>
       </Card>
 
       {motorcycleModules.modules.map((module, index) => (
@@ -28,11 +32,12 @@ export default function MotorcycleScreen() {
           {module.steps.map((step) => (
             <Text key={step} style={styles.step}>• {step}</Text>
           ))}
+          <Button title={completedModules.includes(module.id) ? 'Completed' : 'Mark as read: +' + module.xp + ' XP'} disabled={completedModules.includes(module.id)} onPress={() => completeModule(module.id)} style={styles.button} />
         </Card>
       ))}
 
-      <Button title="Back to Study" onPress={() => router.back()} style={styles.button} />
-    </ScrollView>
+      <Button title="Back to Study" onPress={() => router.dismissTo('/(tabs)/study')} style={styles.button} />
+    </Screen>
   );
 }
 
@@ -47,7 +52,7 @@ const styles = StyleSheet.create({
   moduleCard: { marginBottom: 12 },
   moduleHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
   moduleTitle: { fontSize: 16, fontWeight: '700', flex: 1 },
-  badge: { fontSize: 12, fontWeight: '700', color: '#007AFF' },
+  badge: { fontSize: 12, fontWeight: '700', color: '#1d4ed8' },
   moduleDescription: { fontSize: 13, color: '#444', marginBottom: 6 },
   step: { fontSize: 13, color: '#333', marginBottom: 3 },
   button: { marginTop: 8 },

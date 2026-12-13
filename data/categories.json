@@ -4,21 +4,21 @@
       "id": "road_rules",
       "name": "Rules of the Road",
       "icon": "🚦",
-      "questionCount": 100,
+      "questionCount": 3,
       "description": "Right-of-way, following distance, lanes, overtaking, parking and freeway behaviour."
     },
     {
       "id": "road_signs",
       "name": "Road Signs",
       "icon": "🛑",
-      "questionCount": 80,
-      "description": "Regulatory, warning, guidance, information and temporary signs."
+      "questionCount": 87,
+      "description": "Illustrated signs, signals and road markings, with meanings and safe driver actions."
     },
     {
       "id": "vehicle_controls",
       "name": "Vehicle Controls",
       "icon": "🚗",
-      "questionCount": 75,
+      "questionCount": 2,
       "description": "Mirror checks, indicators, steering, braking and safe vehicle movement."
     }
   ]

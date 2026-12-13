@@ -6,11 +6,11 @@ type ProgressBarProps = {
   color?: string;
 };
 
-export function ProgressBar({ progress, height = 8, color = '#007AFF' }: ProgressBarProps) {
-  const normalized = Math.max(0, Math.min(progress, 1));
+export function ProgressBar({ progress, height = 8, color = '#1d4ed8' }: ProgressBarProps) {
+  const normalized = Number.isFinite(progress) ? Math.max(0, Math.min(progress, 1)) : 0;
 
   return (
-    <View style={[styles.container, { height }]}>
+    <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(normalized * 100) }} style={[styles.container, { height }]}>
       <View style={[styles.fill, { width: `${normalized * 100}%`, backgroundColor: color }]} />
     </View>
   );

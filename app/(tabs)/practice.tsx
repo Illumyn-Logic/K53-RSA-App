@@ -1,83 +1,92 @@
-import { useState } from 'react';
+import { useCallback, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { Picker } from '@react-native-picker/picker';
-import { useRouter } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useAppStore } from '@/store/useAppStore';
 import { Button } from '@/components/ui/Button';
+import { Card } from '@/components/ui/Card';
+import { Screen } from '@/components/ui/Screen';
+import { categoryName, getQuestionPool, getQuestions } from '@/utils/testEngine';
+import type { VehicleType } from '@/types/models';
 import categoriesData from '@/data/categories.json';
 
 export default function PracticeScreen() {
   const router = useRouter();
-  const setVehicleType = useAppStore((state) => state.setVehicleType);
+  const { category: requestedCategory } = useLocalSearchParams<{ category?: string }>();
   const selectedVehicle = useAppStore((state) => state.selectedVehicleType);
-
-  const [category, setCategory] = useState(categoriesData.categories[0].id);
-  const [questionCount, setQuestionCount] = useState(20);
-  const [vehicleType, setVehicleTypeLocal] = useState<'code8' | 'code10' | 'code1'>(selectedVehicle);
-
-  const startTest = () => {
-    setVehicleType(vehicleType);
-    router.push({
-      pathname: '/test/[id]',
-      params: {
-        id: 'new',
-        category,
-        questionCount: String(questionCount),
-        vehicleType,
-      },
-    });
+  const setVehicleType = useAppStore((state) => state.setVehicleType);
+  const currentTest = useAppStore((state) => state.currentTest);
+  const startTest = useAppStore((state) => state.startTest);
+  const [category, setCategory] = useState('all');
+  const [requestedCount, setRequestedCount] = useState(10);
+  const [confirmReplace, setConfirmReplace] = useState(false);
+  useFocusEffect(useCallback(() => {
+    if (typeof requestedCategory === 'string' && categoriesData.categories.some((item) => item.id === requestedCategory)) {
+      setCategory(requestedCategory);
+      setConfirmReplace(false);
+    }
+  }, [requestedCategory]));
+  const available = getQuestionPool(category).length;
+  const questionCount = Math.min(requestedCount, available);
+  const counts = [...new Set([5, 10, 20, 30, 50, available].filter((count) => count > 0 && count <= available))].sort((a, b) => a - b);
+  const launch = () => {
+    const questions = getQuestions(category, questionCount);
+    if (!questions.length) return;
+    const id = startTest(category, questions, selectedVehicle);
+    setConfirmReplace(false);
+    router.push({ pathname: '/test/[id]', params: { id } });
   };
-
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>📝 Practice Test</Text>
-
+    <Screen scroll edges={['top', 'left', 'right']}>
+      <Text style={styles.title}>Practice</Text>
+      <Text style={styles.body}>Build confidence with immediate feedback and a 30-minute practice set.</Text>
+      {currentTest && (
+        <Card>
+          <Text style={styles.label}>Continue your saved practice</Text>
+          <Text style={styles.body}>{categoryName(currentTest.category)}: {currentTest.answers.filter((a) => a !== null).length} of {currentTest.questions.length} answered. The timer continues while you are away.</Text>
+          <Button title="Resume practice" onPress={() => router.push({ pathname: '/test/[id]', params: { id: currentTest.id } })} />
+        </Card>
+      )}
       <View style={styles.pickerContainer}>
         <Text style={styles.label}>Category</Text>
-        <Picker selectedValue={category} onValueChange={(value) => setCategory(String(value))} style={styles.picker}>
-          {categoriesData.categories.map((c) => (
-            <Picker.Item key={c.id} label={c.name} value={c.id} />
-          ))}
+        <Picker accessibilityLabel="Practice category" selectedValue={category} onValueChange={(value) => { setCategory(String(value)); setConfirmReplace(false); }}>
+          <Picker.Item label="Mixed practice" value="all" />
+          {categoriesData.categories.map((c) => <Picker.Item key={c.id} label={c.name} value={c.id} />)}
         </Picker>
       </View>
-
       <View style={styles.pickerContainer}>
         <Text style={styles.label}>Questions</Text>
-        <Picker
-          selectedValue={questionCount}
-          onValueChange={(value) => setQuestionCount(Number(value))}
-          style={styles.picker}
-        >
-          <Picker.Item label="10" value={10} />
-          <Picker.Item label="20" value={20} />
-          <Picker.Item label="30" value={30} />
-          <Picker.Item label="50" value={50} />
+        <Picker accessibilityLabel="Number of questions" selectedValue={questionCount} onValueChange={(value) => setRequestedCount(Number(value))}>
+          {counts.map((count) => <Picker.Item key={count} label={String(count)} value={count} />)}
         </Picker>
+        <Text style={styles.body}>{available} questions available in this category.</Text>
       </View>
-
       <View style={styles.pickerContainer}>
-        <Text style={styles.label}>Vehicle Type</Text>
-        <Picker
-          selectedValue={vehicleType}
-          onValueChange={(value) => setVehicleTypeLocal(value as 'code8' | 'code10' | 'code1')}
-          style={styles.picker}
-        >
-          <Picker.Item label="Code 8 (Car)" value="code8" />
-          <Picker.Item label="Code 10 (Heavy)" value="code10" />
-          <Picker.Item label="Code 1 (Motorcycle)" value="code1" />
+        <Text style={styles.label}>Learner vehicle category</Text>
+        <Picker accessibilityLabel="Learner vehicle category" selectedValue={selectedVehicle} onValueChange={(value) => setVehicleType(value as VehicleType)}>
+          <Picker.Item label="Code 2: Light motor vehicle (Code 8)" value="code8" />
+          <Picker.Item label="Code 3: Heavy motor vehicle (Code 10)" value="code10" />
+          <Picker.Item label="Code 1: Motorcycle" value="code1" />
         </Picker>
       </View>
-
-      <Button title="START TEST" onPress={startTest} style={styles.startButton} />
-    </View>
+      <Text style={styles.body}>This introductory question bank is shared across vehicle categories. The 80% practice target is a learning goal; it is not an official exam pass mark.</Text>
+      {confirmReplace ? (
+        <Card>
+          <Text style={styles.label}>Replace saved practice?</Text>
+          <Text style={styles.body}>Starting a new set discards the answers in your unfinished practice.</Text>
+          <Button title="Discard unfinished practice and start" onPress={launch} />
+          <Button title="Keep saved practice" variant="outline" onPress={() => setConfirmReplace(false)} style={styles.spaced} />
+        </Card>
+      ) : (
+        <Button title={currentTest ? 'Start a new practice set' : 'Start practice'} disabled={!available} onPress={() => currentTest ? setConfirmReplace(true) : launch()} />
+      )}
+    </Screen>
   );
 }
-
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5', padding: 20 },
-  title: { fontSize: 28, fontWeight: 'bold', marginBottom: 20 },
-  pickerContainer: { marginBottom: 16, backgroundColor: '#fff', borderRadius: 8, padding: 8 },
-  label: { fontSize: 14, fontWeight: '500', marginBottom: 4 },
-  picker: { height: 50, width: '100%' },
-  startButton: { marginTop: 20 },
+  title: { fontSize: 28, fontWeight: '700', color: '#111827' },
+  body: { fontSize: 14, color: '#475569', lineHeight: 21, marginBottom: 8 },
+  label: { fontSize: 16, fontWeight: '600', marginBottom: 8 },
+  pickerContainer: { backgroundColor: '#fff', borderRadius: 12, padding: 12 },
+  spaced: { marginTop: 8 },
 });

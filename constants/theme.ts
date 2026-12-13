@@ -1,7 +1,7 @@
 import React, { createContext, useContext, type ReactNode } from 'react';
 
 export const colors = {
-  primary: '#007AFF',
+  primary: '#1d4ed8',
   secondary: '#5856D6',
   success: '#34C759',
   danger: '#FF3B30',
@@ -9,7 +9,7 @@ export const colors = {
   background: '#f5f5f5',
   card: '#ffffff',
   text: '#1c1c1e',
-  subtext: '#8e8e93',
+  subtext: '#475569',
   border: '#e5e5ea',
 };
 
@@ -27,6 +27,12 @@ export const typography = {
   title: { fontSize: 22, fontWeight: '600' as const },
   body: { fontSize: 16, fontWeight: '400' as const },
   caption: { fontSize: 14, fontWeight: '400' as const },
+};
+
+export const theme = {
+  colors: { ...colors, bg: colors.background, muted: '#475569', primaryText: '#ffffff' },
+  spacing,
+  radius: { sm: 8, md: 12, lg: 18 },
 };
 
 const ThemeContext = createContext({ colors, spacing, typography });

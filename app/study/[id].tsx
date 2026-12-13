@@ -1,36 +1,53 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { Screen } from '@/components/ui/Screen';
+import { StyleSheet, Text, View } from 'react-native';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import categoriesData from '@/data/categories.json';
-import questionsData from '@/data/questions.json';
+import { getQuestionPool } from '@/utils/testEngine';
+import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { RoadRulesCourse } from '@/components/study/RoadRulesCourse';
+import { RoadSignsCourse } from '@/components/study/RoadSignsCourse';
 
 export default function StudyCategoryScreen() {
+  const router = useRouter();
   const { id } = useLocalSearchParams<{ id: string }>();
   const category = categoriesData.categories.find((c) => c.id === id);
-  const questions = questionsData.questions.filter((q) => q.category === id);
+  const questions = category ? getQuestionPool(category.id) : [];
+
+  if (category?.id === 'road_rules') return <RoadRulesCourse />;
+  if (category?.id === 'road_signs') return <RoadSignsCourse />;
 
   if (!category) {
     return (
-      <View style={styles.centered}>
+      <Screen contentStyle={styles.centered}>
         <Text style={styles.title}>Category not found</Text>
-      </View>
+        <Button title="Back to Study" onPress={() => router.dismissTo('/(tabs)/study')} />
+      </Screen>
     );
   }
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }}>
-      <Text style={styles.title}>
+    <Screen scroll>
+      <Button title="Back to Study" variant="outline" onPress={() => router.dismissTo('/(tabs)/study')} />
+      <Text accessibilityRole="header" style={styles.title}>
         {category.icon} {category.name}
       </Text>
-      <Text style={styles.subtitle}>Quick review notes</Text>
+      <Text style={styles.subtitle}>{questions.length} introductory review notes</Text>
+      <Text style={styles.explanation}>Read the key ideas below, then practise this topic. Use the official study resources for full coverage.</Text>
 
       {questions.map((q) => (
         <Card key={q.id} style={styles.card}>
           <Text style={styles.question}>{q.question}</Text>
+          <View style={styles.answerBox}>
+            <Text style={styles.answerLabel}>KEY POINT</Text>
+            <Text style={styles.answer}>{q.options[q.correctAnswer]}</Text>
+          </View>
           <Text style={styles.explanation}>{q.explanation}</Text>
         </Card>
       ))}
-    </ScrollView>
+      <Button title="Practise this topic" disabled={!questions.length} onPress={() => router.dismissTo({ pathname: '/(tabs)/practice', params: { category: category.id } })} />
+      <Button title="Official study resources" variant="outline" onPress={() => router.push('/resources')} />
+    </Screen>
   );
 }
 
@@ -41,5 +58,8 @@ const styles = StyleSheet.create({
   subtitle: { fontSize: 14, color: '#666', marginBottom: 16 },
   card: { marginBottom: 12 },
   question: { fontSize: 16, fontWeight: '600', marginBottom: 6 },
-  explanation: { fontSize: 14, color: '#444' },
+  explanation: { fontSize: 14, lineHeight: 22, color: '#475569' },
+  answerBox: { borderRadius: 12, backgroundColor: '#eff6ff', padding: 12, gap: 6, marginVertical: 10 },
+  answerLabel: { fontSize: 10, letterSpacing: 1, fontWeight: '700', color: '#1d4ed8' },
+  answer: { fontSize: 16, lineHeight: 23, fontWeight: '600', color: '#172554' },
 });

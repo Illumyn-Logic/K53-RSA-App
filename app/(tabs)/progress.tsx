@@ -1,115 +1,94 @@
+import { useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { useRouter } from 'expo-router';
 import { useAppStore } from '@/store/useAppStore';
 import { Card } from '@/components/ui/Card';
+import { Button } from '@/components/ui/Button';
+import { Screen } from '@/components/ui/Screen';
 import { ProgressBar } from '@/components/ui/ProgressBar';
+import { categoryName, PRACTICE_TARGET } from '@/utils/testEngine';
+import { categoryStats } from '@/utils/progress';
+import { calendarDayDifference } from '@/utils/dates';
+import { useToday } from '@/hooks/useToday';
 
 export default function ProgressScreen() {
-  const testHistory = useAppStore((state) => state.testHistory);
-  const gamification = useAppStore((state) => state.gamification);
-
-  const totalTests = testHistory.length;
-  const averageScore = totalTests > 0 ? Math.round(testHistory.reduce((sum, t) => sum + t.score, 0) / totalTests) : 0;
-  const passCount = testHistory.filter((t) => t.score >= 80).length;
-
-  const categoryStats: Record<string, { total: number; passed: number }> = {};
-  testHistory.forEach((test) => {
-    if (!categoryStats[test.category]) {
-      categoryStats[test.category] = { total: 0, passed: 0 };
-    }
-    categoryStats[test.category].total += 1;
-    if (test.score >= 80) categoryStats[test.category].passed += 1;
-  });
-
-  const weakAreas = Object.entries(categoryStats)
-    .filter(([, stats]) => stats.passed / stats.total < 0.7)
-    .map(([category]) => category);
-
+  const router = useRouter();
+  const history = useAppStore((state) => state.testHistory);
+  const game = useAppStore((state) => state.gamification);
+  const resetProgress = useAppStore((state) => state.resetProgress);
+  const [confirmReset, setConfirmReset] = useState(false);
+  const [resetting, setResetting] = useState(false);
+  const [resetMessage, setResetMessage] = useState<string | null>(null);
+  const today = useToday();
+  const streak = game.lastActiveDate && calendarDayDifference(today, game.lastActiveDate) <= 1 ? game.streak : 0;
+  const average = history.length ? Math.round(history.reduce((sum, result) => sum + result.score, 0) / history.length) : 0;
+  const reachedTarget = history.filter((result) => result.score >= PRACTICE_TARGET).length;
+  const weak = Object.entries(categoryStats(history)).filter(([, stats]) => stats.score < PRACTICE_TARGET);
+  async function deleteProgress() {
+    setResetting(true);
+    const saved = await resetProgress();
+    setResetting(false);
+    setConfirmReset(false);
+    setResetMessage(saved ? 'Learning progress has been reset.' :
+      'Progress was cleared for this session, but device storage could not be updated. Saved records may return when you reopen the app. Retry the reset or clear app data in your device or browser settings.');
+  }
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>📊 Progress</Text>
-
-      <Card style={styles.heroCard}>
-        <Text style={styles.heroTitle}>Level Up</Text>
-        <Text style={styles.heroValue}>{gamification.xp} XP</Text>
-        <Text style={styles.heroText}>Current streak: {gamification.streak} days</Text>
-        {gamification.badges.length > 0 ? (
-          <Text style={styles.heroText}>Badges: {gamification.badges.join(', ')}</Text>
-        ) : (
-          <Text style={styles.heroText}>Keep practicing to unlock badges.</Text>
-        )}
-      </Card>
-
-      <View style={styles.statsRow}>
-        <Card style={styles.statCard}>
-          <Text style={styles.statNumber}>{totalTests}</Text>
-          <Text style={styles.statLabel}>Tests</Text>
-        </Card>
-        <Card style={styles.statCard}>
-          <Text style={styles.statNumber}>{averageScore}%</Text>
-          <Text style={styles.statLabel}>Average</Text>
-        </Card>
-        <Card style={styles.statCard}>
-          <Text style={styles.statNumber}>{passCount}</Text>
-          <Text style={styles.statLabel}>Passed</Text>
-        </Card>
-      </View>
-
-      {weakAreas.length > 0 && (
-        <View style={styles.weakSection}>
-          <Text style={styles.sectionTitle}>⚠️ Weak Areas</Text>
-          {weakAreas.map((area) => (
-            <Text key={area} style={styles.weakItem}>
-              • {area}
-            </Text>
-          ))}
-          <Text style={styles.weakHint}>Focus more study on these topics.</Text>
-        </View>
-      )}
-
-      <Text style={styles.sectionTitle}>Test History</Text>
-      {testHistory.length === 0 ? (
-        <Text style={styles.emptyText}>No tests taken yet.</Text>
-      ) : (
-        <FlatList
-          data={testHistory}
-          keyExtractor={(item) => item.id}
-          renderItem={({ item }) => (
-            <Card style={styles.historyCard}>
-              <View style={styles.historyRow}>
-                <View>
-                  <Text style={styles.historyCategory}>{item.category}</Text>
-                  <Text style={styles.historyDate}>{new Date(item.date).toLocaleDateString()}</Text>
-                </View>
-                <Text style={[styles.historyScore, { color: item.score >= 80 ? 'green' : 'orange' }]}>{item.score}%</Text>
-              </View>
-              <ProgressBar progress={item.score / 100} height={6} />
-            </Card>
-          )}
-        />
-      )}
-    </View>
+    <Screen edges={['top', 'left', 'right']}>
+      <FlatList
+        data={history}
+        keyExtractor={(item) => item.id}
+        contentContainerStyle={styles.list}
+        ListHeaderComponent={<View style={styles.header}>
+          <Text style={styles.title}>Your progress</Text>
+          <Card>
+            <Text style={styles.value}>{game.xp} XP</Text>
+            <Text style={styles.body}>Current streak: {streak} days</Text>
+            <Text style={styles.body}>{game.badges.length ? 'Badges: ' + game.badges.join(', ') : 'Check in and keep learning to unlock badges.'}</Text>
+          </Card>
+          <View style={styles.stats}>
+            <Card style={styles.stat}><Text style={styles.value}>{history.length}</Text><Text>Sets</Text></Card>
+            <Card style={styles.stat}><Text style={styles.value}>{average}%</Text><Text>Average</Text></Card>
+            <Card style={styles.stat}><Text style={styles.value}>{reachedTarget}</Text><Text>On target</Text></Card>
+          </View>
+          {weak.length > 0 && <Card>
+            <Text style={styles.section}>Topics to strengthen</Text>
+            {weak.map(([category, stats]) => <Button key={category} title={categoryName(category) + ' (' + stats.score + '%)'} onPress={() => router.push({ pathname: '/study/[id]', params: { id: category } })} variant="outline" style={styles.spaced} />)}
+          </Card>}
+          <Text style={styles.section}>Practice history</Text>
+          <Text style={styles.body}>Your latest 100 sets are stored on this device. Select a result to review your answers.</Text>
+        </View>}
+        ListEmptyComponent={<View style={styles.header}><Text style={styles.body}>No practice completed yet.</Text><Button title="Start practicing" onPress={() => router.push('/(tabs)/practice')} /></View>}
+        renderItem={({ item }) => <Card style={styles.history}>
+          <View style={styles.row}><Text style={styles.category}>{categoryName(item.category)}</Text><Text style={styles.value}>{item.score}%</Text></View>
+          <Text style={styles.body}>{new Date(item.date).toLocaleDateString()} / {item.correctAnswers} of {item.totalQuestions} correct</Text>
+          <ProgressBar progress={item.score / 100} />
+          <Button title="Review answers" variant="outline" onPress={() => router.push({ pathname: '/test/results', params: { id: item.id } })} style={styles.spaced} />
+        </Card>}
+        ListFooterComponent={<View style={styles.header}>
+          <Text style={styles.body}>Progress stays on this device. Uninstalling the app or clearing browser data can remove it.</Text>
+          <Button title="Privacy and app information" variant="outline" onPress={() => router.push('/about')} />
+          {resetMessage && <Text accessibilityRole="alert" style={styles.body}>{resetMessage}</Text>}
+          {confirmReset ? <>
+            <Text style={styles.body}>Delete test history, saved practice, XP, streaks and module completion? This cannot be undone.</Text>
+            <Button title={resetting ? 'Deleting progress...' : 'Delete learning progress'} disabled={resetting} onPress={() => { void deleteProgress(); }} />
+            <Button title="Cancel" disabled={resetting} variant="outline" onPress={() => setConfirmReset(false)} />
+          </> : <Button title="Reset learning progress" variant="outline" onPress={() => setConfirmReset(true)} />}
+        </View>}
+      />
+    </Screen>
   );
 }
-
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#f5f5f5', padding: 20 },
-  title: { fontSize: 28, fontWeight: 'bold', marginBottom: 16 },
-  heroCard: { marginBottom: 16, backgroundColor: '#fef3c7' },
-  heroTitle: { fontSize: 14, fontWeight: '700', color: '#92400e' },
-  heroValue: { fontSize: 24, fontWeight: '800', marginTop: 4 },
-  heroText: { fontSize: 13, color: '#444', marginTop: 4 },
-  statsRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 },
-  statCard: { flex: 1, marginHorizontal: 4, alignItems: 'center', padding: 12 },
-  statNumber: { fontSize: 22, fontWeight: 'bold' },
-  statLabel: { fontSize: 12, color: '#666' },
-  weakSection: { backgroundColor: '#fff3cd', padding: 12, borderRadius: 8, marginBottom: 20 },
-  sectionTitle: { fontSize: 18, fontWeight: '600', marginBottom: 8 },
-  weakItem: { fontSize: 14, marginLeft: 8, marginVertical: 2 },
-  weakHint: { fontSize: 12, color: '#856404', marginTop: 4 },
-  emptyText: { color: '#999', textAlign: 'center', marginVertical: 10 },
-  historyCard: { padding: 12, marginBottom: 8 },
-  historyRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
-  historyCategory: { fontWeight: '500' },
-  historyDate: { fontSize: 12, color: '#999' },
-  historyScore: { fontSize: 18, fontWeight: 'bold' },
+  list: { paddingBottom: 20 },
+  header: { gap: 12, marginBottom: 20 },
+  title: { fontSize: 28, fontWeight: '700' },
+  section: { fontSize: 18, fontWeight: '600' },
+  body: { color: '#475569', fontSize: 14, lineHeight: 21, marginVertical: 4 },
+  stats: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
+  stat: { flexGrow: 1, alignItems: 'center' },
+  value: { fontSize: 22, fontWeight: '700' },
+  history: { marginBottom: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  category: { fontSize: 16, fontWeight: '600', flex: 1 },
+  spaced: { marginTop: 8 },
 });

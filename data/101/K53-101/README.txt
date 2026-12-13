@@ -1,0 +1,5 @@
+K53-101 | South African road traffic signs asset library
+963 individual PNG crops from RTSigns_charts.pdf, National Department of Transport, 2000, sheets 1–4. Sheet 5 is provided as extracted legend text.
+White background, original artwork, cropped at 1.8x PDF scale; native size varies by sign.
+JSON and CSV index: id, original code, name when reliably extracted, category, relative image path, source sheet and dimensions. Duplicate chart codes have unique ID suffixes. Some composite examples / road-marking variants are kept together when represented as a single chart entry. Hand and flag poses and exclusive parking symbols are split.
+All entries are marked review_required: automated/manual crop coordinates and code matching should be checked with contact sheets before publishing. Unidentified codes are explicitly flagged. Names missing or imperfect in the PDF text require verification. The 2000 chart is not proof of current regulatory compliance. Source copyright remains with the relevant rights holder; check reuse permission before commercial publication.

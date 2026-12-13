@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Screen } from '@/components/ui/Screen';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -8,7 +9,7 @@ export default function LearnersGuideScreen() {
   const router = useRouter();
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ padding: 20 }}>
+    <Screen scroll>
       <Text style={styles.title}>Learner&apos;s Licence Guide</Text>
       <Text style={styles.subtitle}>Official journey basics from the learner process and K53 preparation material.</Text>
 
@@ -77,7 +78,7 @@ export default function LearnersGuideScreen() {
 
       <Button title="Go to Study" onPress={() => router.push('/(tabs)/study')} style={styles.button} />
       <Button title="Go to Practice" onPress={() => router.push('/(tabs)/practice')} style={styles.button} variant="outline" />
-    </ScrollView>
+    </Screen>
   );
 }
 

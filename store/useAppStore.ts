@@ -1,200 +1,149 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { storage } from '@/utils/storage';
+import { storage, markStorageUnavailable, persistConfirmedReset } from '@/utils/storage';
+import { normalizeSavedState, type SavedState } from '@/utils/persistedState';
+import { calendarDayDifference, localDateKey } from '@/utils/dates';
+import { isQuestion, isVehicleType, MAX_HISTORY, PRACTICE_TARGET, remainingSeconds, scoreTest, TEST_DURATION_MS } from '@/utils/testEngine';
+import type { CurrentTest, GamificationState, Question, TestResult, UserProfile, VehicleType } from '@/types/models';
+import motorcycleModules from '@/data/motorcycleModules.json';
+export type { Question, TestResult, VehicleType, GamificationState, UserProfile } from '@/types/models';
 
-export type VehicleType = 'code8' | 'code10' | 'code1';
-
-export type Question = {
-  id: string;
-  category: string;
-  question: string;
-  options: string[];
-  correctAnswer: number;
-  explanation: string;
-};
-
-export type TestResult = {
-  id: string;
-  date: string;
-  category: string;
-  totalQuestions: number;
-  correctAnswers: number;
-  score: number;
-  vehicleType: VehicleType;
-  weakAreas?: string[];
-};
-
-export type GamificationState = {
-  xp: number;
-  streak: number;
-  badges: string[];
-  lastActiveDate: string | null;
-};
-
-type CurrentTest = {
-  questions: Question[];
-  answers: Array<number | null>;
-  category: string;
-};
+const STORAGE_KEY = 'k53-app-store';
+const STORAGE_VERSION = 1;
 
 type AppState = {
+  hasHydrated: boolean;
   onboardingCompleted: boolean;
+  userProfile: UserProfile | null;
   selectedVehicleType: VehicleType;
   testHistory: TestResult[];
   currentTest: CurrentTest | null;
   gamification: GamificationState;
-
+  completedModules: string[];
+  setHasHydrated: (ready: boolean) => void;
   setOnboardingCompleted: (completed: boolean) => void;
+  setUserProfile: (profile: UserProfile) => void;
   setVehicleType: (type: VehicleType) => void;
-  startTest: (category: string, questions: Question[]) => void;
+  startTest: (category: string, questions: Question[], vehicleType?: VehicleType) => string;
   answerQuestion: (questionIndex: number, answerIndex: number) => void;
-  submitTest: () => TestResult;
+  setQuestionIndex: (index: number) => void;
+  submitTest: (id?: string) => TestResult | null;
+  abandonTest: () => void;
   clearHistory: () => void;
-  addXp: (amount: number) => void;
+  resetProgress: () => Promise<boolean>;
+  completeModule: (id: string) => void;
   completeDailyCheckIn: () => void;
 };
 
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
-      onboardingCompleted: false,
-      selectedVehicleType: 'code8',
-      testHistory: [],
-      currentTest: null,
-      gamification: {
-        xp: 0,
-        streak: 0,
-        badges: [],
-        lastActiveDate: null,
-      },
-
+      ...normalizeSavedState(null),
+      hasHydrated: false,
+      setHasHydrated: (ready) => set({ hasHydrated: ready }),
       setOnboardingCompleted: (completed) => set({ onboardingCompleted: completed }),
-
+      setUserProfile: (profile) => set({ userProfile: profile }),
       setVehicleType: (type) => set({ selectedVehicleType: type }),
-
-      startTest: (category, questions) => {
+      startTest: (category, questions, vehicleType = get().selectedVehicleType) => {
+        if (!isVehicleType(vehicleType) || !questions.length || questions.length > 100 || !questions.every(isQuestion) ||
+          new Set(questions.map((q) => q.id)).size !== questions.length ||
+          questions.some((q) => category !== 'all' && q.category !== category)) {
+          throw new Error('Choose a category with available practice questions');
+        }
+        const now = Date.now();
+        const id = now.toString(36) + '-' + Math.random().toString(36).slice(2, 10);
         set({
+          selectedVehicleType: vehicleType,
           currentTest: {
-            questions,
+            id, questions, category, vehicleType,
             answers: new Array(questions.length).fill(null),
-            category,
+            startedAt: now, expiresAt: now + TEST_DURATION_MS, currentIndex: 0,
           },
         });
+        return id;
       },
-
       answerQuestion: (questionIndex, answerIndex) => {
-        const { currentTest } = get();
-        if (!currentTest) return;
-
-        const answers = [...currentTest.answers];
+        const test = get().currentTest;
+        if (!test || remainingSeconds(test.expiresAt) === 0 ||
+          !Number.isInteger(questionIndex) || !Number.isInteger(answerIndex)) return;
+        const question = test.questions[questionIndex];
+        if (!question || answerIndex < 0 || answerIndex >= question.options.length || test.answers[questionIndex] !== null) return;
+        const answers = [...test.answers];
         answers[questionIndex] = answerIndex;
-
-        set({
-          currentTest: {
-            ...currentTest,
-            answers,
-          },
-        });
+        set({ currentTest: { ...test, answers } });
       },
-
-      submitTest: () => {
-        const { currentTest, selectedVehicleType, testHistory, addXp } = get();
-        if (!currentTest) throw new Error('No active test');
-
-        const { questions, answers, category } = currentTest;
-        let correct = 0;
-        const weakAreas: string[] = [];
-
-        questions.forEach((question, idx) => {
-          if (answers[idx] === question.correctAnswer) {
-            correct += 1;
-            return;
-          }
-
-          if (!weakAreas.includes(question.category)) {
-            weakAreas.push(question.category);
-          }
-        });
-
-        const total = questions.length;
-        const score = Math.round((correct / total) * 100);
-
-        const result: TestResult = {
-          id: Date.now().toString(),
-          date: new Date().toISOString(),
-          category,
-          totalQuestions: total,
-          correctAnswers: correct,
-          score,
-          vehicleType: selectedVehicleType,
-          weakAreas,
-        };
-
-        const xpGain = score >= 80 ? 60 : 30;
-        addXp(xpGain);
-
-        set((state) => ({
-          testHistory: [result, ...state.testHistory],
+      setQuestionIndex: (index) => {
+        const test = get().currentTest;
+        if (!test || !Number.isInteger(index) || index < 0 || index >= test.questions.length) return;
+        set({ currentTest: { ...test, currentIndex: index } });
+      },
+      submitTest: (id) => {
+        const { currentTest, testHistory, gamification } = get();
+        // Timeout and button presses can arrive together; award each session once.
+        if (!currentTest || (id && currentTest.id !== id)) return testHistory.find((result) => result.id === id) ?? null;
+        const result = scoreTest(currentTest);
+        set({
+          testHistory: [result, ...testHistory].slice(0, MAX_HISTORY),
           currentTest: null,
-        }));
-
+          gamification: { ...gamification, xp: gamification.xp + (result.score >= PRACTICE_TARGET ? 60 : 30) },
+        });
         return result;
       },
-
-      addXp: (amount) =>
-        set((state) => ({
-          gamification: {
-            ...state.gamification,
-            xp: state.gamification.xp + amount,
-          },
-        })),
-
-      completeDailyCheckIn: () =>
-        set((state) => {
-          const today = new Date().toISOString().slice(0, 10);
-          const lastActive = state.gamification.lastActiveDate;
-          const currentStreak = state.gamification.streak;
-
-          let nextStreak = 1;
-          if (lastActive) {
-            const lastDate = new Date(lastActive);
-            const lastDateKey = lastDate.toISOString().slice(0, 10);
-            const diffDays = Math.floor((new Date(today).getTime() - new Date(lastDateKey).getTime()) / 86400000);
-
-            if (diffDays === 0) {
-              return state;
-            }
-
-            nextStreak = diffDays === 1 ? currentStreak + 1 : 1;
-          }
-
-          const xpGain = 25;
-          const badges = [...state.gamification.badges];
-          if (nextStreak >= 3 && !badges.includes('Streak 3')) badges.push('Streak 3');
-          if (nextStreak >= 7 && !badges.includes('Road Legend')) badges.push('Road Legend');
-
-          return {
-            gamification: {
-              ...state.gamification,
-              xp: state.gamification.xp + xpGain,
-              streak: nextStreak,
-              badges,
-              lastActiveDate: today,
-            },
-          };
-        }),
-
+      abandonTest: () => set({ currentTest: null }),
       clearHistory: () => set({ testHistory: [] }),
+      resetProgress: async () => {
+        set({
+          testHistory: [], currentTest: null, completedModules: [],
+          gamification: { xp: 0, streak: 0, badges: [], lastActiveDate: null },
+        });
+        return persistConfirmedReset(STORAGE_KEY, JSON.stringify({
+          state: normalizeSavedState(get()), version: STORAGE_VERSION,
+        }));
+      },
+      completeModule: (id) => {
+        const module = motorcycleModules.modules.find((item) => item.id === id);
+        const { completedModules, gamification } = get();
+        if (!module || completedModules.includes(id)) return;
+        set({
+          completedModules: [...completedModules, id],
+          gamification: { ...gamification, xp: gamification.xp + module.xp },
+        });
+      },
+      completeDailyCheckIn: () => {
+        const { gamification } = get();
+        const today = localDateKey();
+        const diff = gamification.lastActiveDate ? calendarDayDifference(today, gamification.lastActiveDate) : Infinity;
+        if (diff <= 0) return;
+        const streak = diff === 1 ? gamification.streak + 1 : 1;
+        const badges = [...gamification.badges];
+        if (streak >= 3 && !badges.includes('Streak 3')) badges.push('Streak 3');
+        if (streak >= 7 && !badges.includes('Road Legend')) badges.push('Road Legend');
+        set({ gamification: { xp: gamification.xp + 25, streak, badges, lastActiveDate: today } });
+      },
     }),
     {
-      name: 'k53-app-store',
-      storage: createJSONStorage(() => storage),
+      name: STORAGE_KEY,
+      version: STORAGE_VERSION,
+      storage: createJSONStorage<SavedState>(() => storage),
+      skipHydration: true,
+      migrate: (value) => normalizeSavedState(value),
+      merge: (value, state) => ({ ...state, ...normalizeSavedState(value) }),
+      onRehydrateStorage: (state) => (_saved, error) => {
+        if (error) markStorageUnavailable();
+        state.setHasHydrated(true);
+      },
       partialize: (state) => ({
-        onboardingCompleted: state.onboardingCompleted,
-        selectedVehicleType: state.selectedVehicleType,
-        testHistory: state.testHistory,
-        gamification: state.gamification,
+        onboardingCompleted: state.onboardingCompleted, userProfile: state.userProfile,
+        selectedVehicleType: state.selectedVehicleType, testHistory: state.testHistory,
+        currentTest: state.currentTest, gamification: state.gamification,
+        completedModules: state.completedModules,
       }),
-    }
-  )
+    },
+  ),
 );
+
+let hydration: Promise<void> | undefined;
+export function hydrateApp(): Promise<void> {
+  hydration ??= Promise.resolve(useAppStore.persist.rehydrate());
+  return hydration;
+}
