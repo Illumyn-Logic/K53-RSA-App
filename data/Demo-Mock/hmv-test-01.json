@@ -1,0 +1,2173 @@
+{
+  "schemaVersion": "1.0.0",
+  "source": {
+    "title": "TOP TEACH – Computerised Learner’s Licence HMV Test 1",
+    "filename": "downloadfile_test_1.pdf",
+    "answerSource": "K53_HMV_Mock_Test_Letters_Only.pdf (assistant-inferred, not official)",
+    "signLibrary": "K53-101.zip / K53-101/signs.json"
+  },
+  "exam": {
+    "vehicleClass": "HMV / Code 3",
+    "durationSeconds": 3600,
+    "questionCount": 64,
+    "passThresholds": {
+      "rules": 22,
+      "signs": 23,
+      "controls": 6
+    },
+    "categoryCounts": {
+      "rules": 28,
+      "signs": 28,
+      "controls": 8
+    },
+    "categoryAssignmentStatus": "provisional; individual categories not labeled in source",
+    "demoQuestionCount": 4
+  },
+  "questions": [
+    {
+      "id": "demo-01",
+      "number": 1,
+      "mode": "demo",
+      "category": "rules",
+      "question": "When may a driver disobey a rule of the road?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only when directed to do so by a traffic officer"
+        },
+        {
+          "id": "B",
+          "text": "Under no circumstances."
+        },
+        {
+          "id": "C",
+          "text": "If you are driving in an emergency."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 2,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "demo-02",
+      "number": 2,
+      "mode": "demo",
+      "category": "signs",
+      "question": "When travelling on a road with this sign, it indicates to the driver that",
+      "options": [
+        {
+          "id": "A",
+          "text": "Traffic from the other directions and roads have right of way"
+        },
+        {
+          "id": "B",
+          "text": "He /she has the right of way at the intersection ahead"
+        },
+        {
+          "id": "C",
+          "text": "He /she should yield to traffic from the right"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 2,
+      "illustrations": [
+        "mock-images/demo-02-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "IN7",
+          "code": "IN7",
+          "image": "images/information/IN7.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "demo-03",
+      "number": 3,
+      "mode": "demo",
+      "category": "rules",
+      "question": "When may a driver cross a public roadway?",
+      "options": [
+        {
+          "id": "A",
+          "text": "He/she may cross during peak hour traffic."
+        },
+        {
+          "id": "B",
+          "text": "The driver of a vehicle shall not cross a public road unless the road is clear of moving traffic for a sufficient distance to allow him or her to cross the road safely."
+        },
+        {
+          "id": "C",
+          "text": "He or she may only cross when no other vehicle is in sight."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 2,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "demo-04",
+      "number": 4,
+      "mode": "demo",
+      "category": "signs",
+      "question": "This sign can be found at the beginning of a……",
+      "options": [
+        {
+          "id": "A",
+          "text": "Single freeway"
+        },
+        {
+          "id": "B",
+          "text": "End of a freeway"
+        },
+        {
+          "id": "C",
+          "text": "Dual freeway"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 2,
+      "illustrations": [
+        "mock-images/demo-04-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "R401",
+          "code": "R401",
+          "image": "images/regulatory/comprehensive/R401.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-01",
+      "number": 1,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What are the requirements for a vehicle operated on a public road, with regard to excessive noise?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Excessive noise is acceptable during festive seasons"
+        },
+        {
+          "id": "B",
+          "text": "No person shall operate a vehicle on a public road in such a manner that it causes any excessive noise."
+        },
+        {
+          "id": "C",
+          "text": "There are no requirements with regard to excessive noise on a public road."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 2,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-02",
+      "number": 2,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign advises drivers of heavy vehicles ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "To engage the lower gear to keep to a lower constant speed and to prevent brake overheating."
+        },
+        {
+          "id": "B",
+          "text": "That learner drivers should not drive there as it is too dangerous"
+        },
+        {
+          "id": "C",
+          "text": "That they should be travelling at the lowest gear"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 2,
+      "illustrations": [
+        "mock-images/hmv-02-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GS505",
+          "code": "GS505",
+          "image": "images/guidance/diagrammatic/GS505.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-03",
+      "number": 3,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Which of the following statements is correct? A silencer ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "Must be fitted to a vehicle to restrict engine noise to acceptable levels"
+        },
+        {
+          "id": "B",
+          "text": "With a small hole is acceptable"
+        },
+        {
+          "id": "C",
+          "text": "Need to be fitted"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-04",
+      "number": 4,
+      "mode": "mock",
+      "category": "signs",
+      "question": "Where do you find this sign?",
+      "options": [
+        {
+          "id": "A",
+          "text": "On any public road indicating single exit lanes"
+        },
+        {
+          "id": "B",
+          "text": "On a freeway indicating dedicated exit lanes"
+        },
+        {
+          "id": "C",
+          "text": "Only in town or suburbs."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [
+        "mock-images/hmv-04-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GC3U",
+          "code": "GC3U",
+          "image": "images/guidance/direction/GC3U.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-05",
+      "number": 5,
+      "mode": "mock",
+      "category": "rules",
+      "question": "When flags have to be used to indicate projections …",
+      "options": [
+        {
+          "id": "A",
+          "text": "They must be any size red flag."
+        },
+        {
+          "id": "B",
+          "text": "The may be any colour as long they are visible"
+        },
+        {
+          "id": "C",
+          "text": "They must be red ,and at least 300mm x 300mm"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-06",
+      "number": 6,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign indicates to the driver of a vehicle that ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "The maximum speed limit in the right hand lane is 80km per hour."
+        },
+        {
+          "id": "B",
+          "text": "The minimum speed limit in the right hand lane is permanently 80km per hour."
+        },
+        {
+          "id": "C",
+          "text": "The minimum speed limit in the right hand lane is temporarily 80km per hour."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [
+        "mock-images/hmv-06-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "TGS303",
+          "code": "TGS303",
+          "image": "images/temporary/guidance/TGS303.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-07",
+      "number": 7,
+      "mode": "mock",
+      "category": "rules",
+      "question": "When overtaking is prohibited?",
+      "options": [
+        {
+          "id": "A",
+          "text": "When approaching any place when passing could create hazard to traffic approaching from the opposite direction"
+        },
+        {
+          "id": "B",
+          "text": "When passing a school"
+        },
+        {
+          "id": "C",
+          "text": "When driving at night"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-08",
+      "number": 8,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This signal indicates that …….",
+      "options": [
+        {
+          "id": "A",
+          "text": "There is no throughway there"
+        },
+        {
+          "id": "B",
+          "text": "It is a traffic lane that vehicles may not enter"
+        },
+        {
+          "id": "C",
+          "text": "there is an unguarded railway crossing ahead"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [
+        "mock-images/hmv-08-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "S17",
+          "code": "S17",
+          "image": "images/signals/S17.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-09",
+      "number": 9,
+      "mode": "mock",
+      "category": "rules",
+      "question": "If travelling in a goods vehicle towing a trailer how many emergency warning signs (triangles) must you carry?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only one"
+        },
+        {
+          "id": "B",
+          "text": "Warning triangles are not compulsory"
+        },
+        {
+          "id": "C",
+          "text": "A minimum of two warning sign(triangles)"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 3,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-10",
+      "number": 10,
+      "mode": "mock",
+      "category": "signs",
+      "question": "When seeing this this sign the driver knows that he/she must …",
+      "options": [
+        {
+          "id": "A",
+          "text": "May only pass the obstacle on the left-hand side"
+        },
+        {
+          "id": "B",
+          "text": "Must turn left"
+        },
+        {
+          "id": "C",
+          "text": "Must proceed to the left lane only"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 4,
+      "illustrations": [
+        "mock-images/hmv-10-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "R103",
+          "code": "R103",
+          "image": "images/regulatory/command/R103.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-11",
+      "number": 11,
+      "mode": "mock",
+      "category": "controls",
+      "question": "What must you use to shift from one gear to another gear?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Foot brake and gear lever"
+        },
+        {
+          "id": "B",
+          "text": "Parking brake and the clutch"
+        },
+        {
+          "id": "C",
+          "text": "Gear lever and the clutch"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 4,
+      "illustrations": [
+        "mock-images/hmv-11-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-12",
+      "number": 12,
+      "mode": "mock",
+      "category": "rules",
+      "question": "When driving a motor vehicle, what is a minimum safe following distance to maintain when following another vehicle?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A driver may drive as close as possible so that overtaking will be easier."
+        },
+        {
+          "id": "B",
+          "text": "Five meter at 100km/h."
+        },
+        {
+          "id": "C",
+          "text": "A distance determined by means of the two second rule."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 4,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-13",
+      "number": 13,
+      "mode": "mock",
+      "category": "signs",
+      "question": "When the driver sees this sign, he/she must …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Turn left at the next road if he /she drive a delivery vehicle."
+        },
+        {
+          "id": "B",
+          "text": "Turn left if he/she drives goods vehicle."
+        },
+        {
+          "id": "C",
+          "text": "Turn left at the stop sign."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 4,
+      "illustrations": [
+        "mock-images/hmv-13-2.png",
+        "mock-images/hmv-13-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "R108",
+          "code": "R108",
+          "image": "images/regulatory/command/R108.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        },
+        {
+          "id": "(R)568",
+          "code": "(R)568",
+          "image": "images/regulatory/selective-restriction/(R)568.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-14",
+      "number": 14,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What is the duty of a driver regarding pedestrians crossing a roadway within a pedestrian crossing?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A driver must yield to all pedestrians wishing to cross or enter a public roadway"
+        },
+        {
+          "id": "B",
+          "text": "A driver must yield right of way to a pedestrian crossing a roadway within a pedestrian crossing."
+        },
+        {
+          "id": "C",
+          "text": "A driver must only stop for a pedestrian wishing to enter the roadway at a pedestrian signal."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 4,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-15",
+      "number": 15,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign indicates to driver that a high speed exit is …ahead?",
+      "options": [
+        {
+          "id": "A",
+          "text": "300 meters."
+        },
+        {
+          "id": "B",
+          "text": "3 km."
+        },
+        {
+          "id": "C",
+          "text": "30 meters."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 4,
+      "illustrations": [
+        "mock-images/hmv-15-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "IN3",
+          "code": "IN3",
+          "image": "images/information/IN3.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-16",
+      "number": 16,
+      "mode": "mock",
+      "category": "rules",
+      "question": "The use of a temporary sign implies that for some reason …..",
+      "options": [
+        {
+          "id": "A",
+          "text": "Traffic has to move slowly."
+        },
+        {
+          "id": "B",
+          "text": "The rules of the do not apply."
+        },
+        {
+          "id": "C",
+          "text": "Circumstances on the road way are not normal."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 4,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-17",
+      "number": 17,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign indicates to the driver of a vehicle that…",
+      "options": [
+        {
+          "id": "A",
+          "text": "The roadway to the left is not a through road."
+        },
+        {
+          "id": "B",
+          "text": "You are not allowed to turn right there."
+        },
+        {
+          "id": "C",
+          "text": "Only residents may turn left"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 5,
+      "illustrations": [
+        "mock-images/hmv-17-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "IN5",
+          "code": "IN5",
+          "image": "images/information/IN5.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        },
+        {
+          "id": "IN6",
+          "code": "IN6",
+          "image": "images/information/IN6.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-18",
+      "number": 18,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What is the maximum period of time that a vehicle may be parked in one place on a road outside urban areas?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Seven days"
+        },
+        {
+          "id": "B",
+          "text": "24 hours"
+        },
+        {
+          "id": "C",
+          "text": "48 hours"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 5,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-19",
+      "number": 19,
+      "mode": "mock",
+      "category": "signs",
+      "question": "The appropriate reaction to this sign would be to …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Keep left"
+        },
+        {
+          "id": "B",
+          "text": "Turn right at the next intersection"
+        },
+        {
+          "id": "C",
+          "text": "Be on the lookout for vehicles doing lane changes ,especially from the left"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 5,
+      "illustrations": [
+        "mock-images/hmv-19-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GS103",
+          "code": "GS103",
+          "image": "images/guidance/diagrammatic/GS103.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-20",
+      "number": 20,
+      "mode": "mock",
+      "category": "rules",
+      "question": "The lights of your vehicle parked on a public road between sunset and sunrise need not kept lighted when the vehicle is parked…\n(i) 10m from a lighted street lamp.\n(ii) In a demarcated parking area.\n(iii) Next to the roadway of the road.\nSELECT THE CORRECT COMBINATION",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only (i) and (iii) are correct"
+        },
+        {
+          "id": "B",
+          "text": "Only (ii) and (iii) are correct"
+        },
+        {
+          "id": "C",
+          "text": "All of the above are correct"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "needs_verification",
+      "sourcePage": 5,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-21",
+      "number": 21,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This road marking …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Shows that overtaking is not allowed"
+        },
+        {
+          "id": "B",
+          "text": "Divides the road into two lanes"
+        },
+        {
+          "id": "C",
+          "text": "Is only found in a parking area"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 5,
+      "illustrations": [
+        "mock-images/hmv-21-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GM1",
+          "code": "GM1",
+          "image": "images/road-markings/guidance/GM1.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-22",
+      "number": 22,
+      "mode": "mock",
+      "category": "controls",
+      "question": "To select a gear, you must use numbers ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "5 and 8"
+        },
+        {
+          "id": "B",
+          "text": "7 and 9"
+        },
+        {
+          "id": "C",
+          "text": "6 and 8"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 5,
+      "illustrations": [
+        "mock-images/hmv-22-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-23",
+      "number": 23,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Which statement is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A heavy motor vehicle may not be used on a public road if it is fitted with a spot lamp which can emit a beam of light that can be deflected in any direction."
+        },
+        {
+          "id": "B",
+          "text": "A heavy vehicle may be fitted with a spot lamp to warn others of road works."
+        },
+        {
+          "id": "C",
+          "text": "A heavy motor vehicle may be fitted with a spot lamp to add an extra beam."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 6,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-24",
+      "number": 24,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign shows the driver of the vehicle that …",
+      "options": [
+        {
+          "id": "A",
+          "text": "The road turns to the right only."
+        },
+        {
+          "id": "B",
+          "text": "There is an alternate route at the next intersection to the right."
+        },
+        {
+          "id": "C",
+          "text": "At the next intersection the driver must turn right."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 6,
+      "illustrations": [
+        "mock-images/hmv-24-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GDS-10",
+          "code": "GDS-10",
+          "image": "images/guidance/direction-symbols/GDS-10.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-25",
+      "number": 25,
+      "mode": "mock",
+      "category": "controls",
+      "question": "Control no. 5 is the …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Steering wheel"
+        },
+        {
+          "id": "B",
+          "text": "Accelerator"
+        },
+        {
+          "id": "C",
+          "text": "Direction indicator"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 6,
+      "illustrations": [
+        "mock-images/hmv-25-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-26",
+      "number": 26,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Where may you legally stop with your vehicle?",
+      "options": [
+        {
+          "id": "A",
+          "text": "4 m from a tunnel"
+        },
+        {
+          "id": "B",
+          "text": "6 m from a railway crossing reserve"
+        },
+        {
+          "id": "C",
+          "text": "5 m from a pedestrian crossing"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "needs_verification",
+      "sourcePage": 6,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-27",
+      "number": 27,
+      "mode": "mock",
+      "category": "rules",
+      "question": "When are you allowed to drive in the section left of the yellow line, in the sketch below?\n(i) any time when you want to allow another vehicle to pass you\n(ii) in day time when you want to allow another vehicle another vehicle to pass you\n(iii) when on the freeway with 2 lanes in both directions, you want to drive slower than 120km/h\n(iv) when you have a flat tyre and you want to park to change it\nSELECT THE CORRECT COMBINATION",
+      "options": [
+        {
+          "id": "A",
+          "text": "(i), (iii) and (iv) only are correct"
+        },
+        {
+          "id": "B",
+          "text": "(ii) and (iv) only are correct"
+        },
+        {
+          "id": "C",
+          "text": "all of the above is correct"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 6,
+      "illustrations": [
+        "mock-images/hmv-27-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "RM4.1",
+          "code": "RM4.1",
+          "image": "images/road-markings/regulatory/RM4.1.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-28",
+      "number": 28,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Trailers of which the gross vehicle mass does not exceed 10000 kg …..",
+      "options": [
+        {
+          "id": "A",
+          "text": "Are not required to fit yellow reflective to the vehicle."
+        },
+        {
+          "id": "B",
+          "text": "Shall be fitted with yellow reflective material to the sides of the vehicle only."
+        },
+        {
+          "id": "C",
+          "text": "Shall be fitted with yellow reflective material to the sides and the rear of the vehicle."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "needs_verification",
+      "sourcePage": 6,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-29",
+      "number": 29,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This road marking warns the driver that …",
+      "options": [
+        {
+          "id": "A",
+          "text": "There is pedestrian crossing in the road"
+        },
+        {
+          "id": "B",
+          "text": "He/she should be on the lookout for a level crossing"
+        },
+        {
+          "id": "C",
+          "text": "There is speed hump in the road"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 7,
+      "illustrations": [
+        "mock-images/hmv-29-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "WM10",
+          "code": "WM10",
+          "image": "images/road-markings/warning/WM10.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-30",
+      "number": 30,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What is the requirement of a driver entering a public road?",
+      "options": [
+        {
+          "id": "A",
+          "text": "The driver must always stop before entering or crossing a public road"
+        },
+        {
+          "id": "B",
+          "text": "The driver shall not enter a public road unless it can be done safely for him/herself and other traffic."
+        },
+        {
+          "id": "C",
+          "text": "The driver does not always have to slow down before entering or crossing a public road."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 7,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-31",
+      "number": 31,
+      "mode": "mock",
+      "category": "signs",
+      "question": "The sign inform us that …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Buses may park there"
+        },
+        {
+          "id": "B",
+          "text": "Parking is restricted to 12 hours"
+        },
+        {
+          "id": "C",
+          "text": "Parking space may be used after 12 noon only."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 7,
+      "illustrations": [
+        "mock-images/hmv-31-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "R320-P",
+          "code": "R320-P",
+          "image": "images/regulatory/reservation/R320-P.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-32",
+      "number": 32,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What type of brakes must be fitted on a heavy motor vehicle?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Service brakes ,parking brakes and emergency brakes"
+        },
+        {
+          "id": "B",
+          "text": "Parking brake only"
+        },
+        {
+          "id": "C",
+          "text": "Service brakes only"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 7,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-33",
+      "number": 33,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This road marking warns the road user that …",
+      "options": [
+        {
+          "id": "A",
+          "text": "The right lane may be used by vehicles in opposite directions at different times"
+        },
+        {
+          "id": "B",
+          "text": "No overtaking is allowed"
+        },
+        {
+          "id": "C",
+          "text": "The road will split"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 7,
+      "illustrations": [
+        "mock-images/hmv-33-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "WM4",
+          "code": "WM4",
+          "image": "images/road-markings/warning/WM4.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-34",
+      "number": 34,
+      "mode": "mock",
+      "category": "signs",
+      "question": "In order to draw attention, the background of temporary signs is usually …",
+      "options": [
+        {
+          "id": "A",
+          "text": "White"
+        },
+        {
+          "id": "B",
+          "text": "Red"
+        },
+        {
+          "id": "C",
+          "text": "Yellow"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 7,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-35",
+      "number": 35,
+      "mode": "mock",
+      "category": "signs",
+      "question": "The flag signal that is being shown is instructing the driver to…",
+      "options": [
+        {
+          "id": "A",
+          "text": "Be careful of construction vehicles"
+        },
+        {
+          "id": "B",
+          "text": "Proceed"
+        },
+        {
+          "id": "C",
+          "text": "Stop and pass on the right side when it is safe to do."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 7,
+      "illustrations": [
+        "mock-images/hmv-35-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-36",
+      "number": 36,
+      "mode": "mock",
+      "category": "rules",
+      "question": "You may…",
+      "options": [
+        {
+          "id": "A",
+          "text": "Allow a passenger to give hand signals on behalf of the driver."
+        },
+        {
+          "id": "B",
+          "text": "Allow a child to sit on the passenger’s lap on the front seat"
+        },
+        {
+          "id": "C",
+          "text": "Put your arm out of the window only to give legal hand signals."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 8,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-37",
+      "number": 37,
+      "mode": "mock",
+      "category": "controls",
+      "question": "Number… is not found in an automatic vehicle.",
+      "options": [
+        {
+          "id": "A",
+          "text": "2"
+        },
+        {
+          "id": "B",
+          "text": "6"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "needs_verification",
+      "sourcePage": 8,
+      "illustrations": [
+        "mock-images/hmv-37-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-38",
+      "number": 38,
+      "mode": "mock",
+      "category": "signs",
+      "question": "Before this road marking one would usually find the following sign…",
+      "options": [
+        {
+          "id": "A",
+          "text": "A marked pedestrian crossing ahead"
+        },
+        {
+          "id": "B",
+          "text": "Level crossing ahead"
+        },
+        {
+          "id": "C",
+          "text": "You must be on the lookout for cyclists."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 8,
+      "illustrations": [
+        "mock-images/hmv-38-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "RTM4",
+          "code": "RTM4",
+          "image": "images/road-markings/regulatory/RTM4.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-39",
+      "number": 39,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Your vehicle’s headlights must be switched on…\n(i) At any time of the day when you cannot see persons and vehicles 150 m in front of you.\n(ii) From sunset to sunrise.\n(iii) When it rains and you cannot see vehicles 100 m in front of you.\nSELECT THE CORRECT COMBINATION",
+      "options": [
+        {
+          "id": "A",
+          "text": "(i) and (ii) only are correct"
+        },
+        {
+          "id": "B",
+          "text": "All of the above are correct"
+        },
+        {
+          "id": "C",
+          "text": "(ii) only is correct"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 8,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-40",
+      "number": 40,
+      "mode": "mock",
+      "category": "signs",
+      "question": "When may you stop in front of this sign?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Never"
+        },
+        {
+          "id": "B",
+          "text": "Only when you want to look at the scenery"
+        },
+        {
+          "id": "C",
+          "text": "Only when picking up passengers"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 8,
+      "illustrations": [
+        "mock-images/hmv-40-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GSS-1",
+          "code": "GSS-1",
+          "image": "images/guidance/diagrammatic/GSS-1.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        },
+        {
+          "id": "GS501",
+          "code": "GS501",
+          "image": "images/guidance/diagrammatic/GS501.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-41",
+      "number": 41,
+      "mode": "mock",
+      "category": "rules",
+      "question": "The following vehicles are not allowed on a freeway?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A tractor ,except when it is used in connection with the construction or maintenance of the freeway"
+        },
+        {
+          "id": "B",
+          "text": "A vehicle driven by a learner driver"
+        },
+        {
+          "id": "C",
+          "text": "A vehicle used for the conveyance of the school children."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 8,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-42",
+      "number": 42,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This road marking which is next to the black arrow tells you that you...",
+      "options": [
+        {
+          "id": "A",
+          "text": "You may stop on the red line"
+        },
+        {
+          "id": "B",
+          "text": "You may not stop there during selected periods indicated by another appropriate road sign."
+        },
+        {
+          "id": "C",
+          "text": "You may stop adjacent to a red line."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 8,
+      "illustrations": [
+        "mock-images/hmv-42-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "RM12",
+          "code": "RM12",
+          "image": "images/road-markings/regulatory/RM12.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-43",
+      "number": 43,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Which one of the following statements is true?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A heavy motor vehicle may not be used on a public road if the fuel tank is not fitted with a fuel cap."
+        },
+        {
+          "id": "B",
+          "text": "A heavy vehicle may be used on a public road with an ineffective fuel cap if the tank is no full and the opening is closed with a rag."
+        },
+        {
+          "id": "C",
+          "text": "A heavy vehicle maybe used on public road with an ineffective fuel cap ,as long as the driver will not be travelling fast"
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 9,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-44",
+      "number": 44,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This road marking indicates to drivers that …",
+      "options": [
+        {
+          "id": "A",
+          "text": "Drivers should proceed straight only if it is safe to do so."
+        },
+        {
+          "id": "B",
+          "text": "They may proceed only in the direction indicated by the arrow"
+        },
+        {
+          "id": "C",
+          "text": "They may proceed to the left only if the lane to the left is clear."
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 9,
+      "illustrations": [
+        "mock-images/hmv-44-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "RM8",
+          "code": "RM8",
+          "image": "images/road-markings/regulatory/RM8.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        },
+        {
+          "id": "WM6",
+          "code": "WM6",
+          "image": "images/road-markings/warning/WM6.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        },
+        {
+          "id": "WM7",
+          "code": "WM7",
+          "image": "images/road-markings/warning/WM7.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-45",
+      "number": 45,
+      "mode": "mock",
+      "category": "rules",
+      "question": "You may not…\n(i) Run the engine of your vehicle unattended.\n(ii) Use your vehicle without a cap on the fuel tank.\n(iii) Spin the wheels of your vehicle when pulling off.\nSELECT THE CORRECT COMBINATION",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only (i) and (ii) are not allowed."
+        },
+        {
+          "id": "B",
+          "text": "Only (ii) is not allowed."
+        },
+        {
+          "id": "C",
+          "text": "None of the above are allowed"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 9,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-46",
+      "number": 46,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This shows you that…..",
+      "options": [
+        {
+          "id": "A",
+          "text": "The taking of photographs is not permitted"
+        },
+        {
+          "id": "B",
+          "text": "There is a camera monitoring the intersection at the traffic light"
+        },
+        {
+          "id": "C",
+          "text": "There is a photographic studio"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 9,
+      "illustrations": [
+        "mock-images/hmv-46-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-47",
+      "number": 47,
+      "mode": "mock",
+      "category": "controls",
+      "question": "The following control assists the driver when changing gears:",
+      "options": [
+        {
+          "id": "A",
+          "text": "10"
+        },
+        {
+          "id": "B",
+          "text": "9"
+        },
+        {
+          "id": "C",
+          "text": "8"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 9,
+      "illustrations": [
+        "mock-images/hmv-47-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-48",
+      "number": 48,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What should the driver of a motor vehicle do when following another vehicle at night?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Flash the main beam occasionally"
+        },
+        {
+          "id": "B",
+          "text": "Dip the main beam"
+        },
+        {
+          "id": "C",
+          "text": "Make sure the main-beam is on"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 9,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-49",
+      "number": 49,
+      "mode": "mock",
+      "category": "signs",
+      "question": "When travelling on this secondary, you…",
+      "options": [
+        {
+          "id": "A",
+          "text": "Only have to stop if traffic from the left or right is approaching."
+        },
+        {
+          "id": "B",
+          "text": "Do not have the right of way and you have to stop"
+        },
+        {
+          "id": "C",
+          "text": "Have the right of way"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 10,
+      "illustrations": [
+        "mock-images/hmv-49-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "W103",
+          "code": "W103",
+          "image": "images/warning/road-layout/W103.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-50",
+      "number": 50,
+      "mode": "mock",
+      "category": "rules",
+      "question": "Which statement is correct?",
+      "options": [
+        {
+          "id": "A",
+          "text": "A driver is not allowed to drive a motor vehicle whilst under influence of alcohol"
+        },
+        {
+          "id": "B",
+          "text": "You may drive a vehicle if you have only drunk a bottle of wine"
+        },
+        {
+          "id": "C",
+          "text": "You may drive as long as you only drank beers."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 10,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-51",
+      "number": 51,
+      "mode": "mock",
+      "category": "signs",
+      "question": "The correct identification of this sign is……",
+      "options": [
+        {
+          "id": "A",
+          "text": "Bus and taxi lane reservation"
+        },
+        {
+          "id": "B",
+          "text": "Bus and minibus lane reservation"
+        },
+        {
+          "id": "C",
+          "text": "Midibus and minibus lane reservation"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 10,
+      "illustrations": [
+        "mock-images/hmv-51-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "R328",
+          "code": "R328",
+          "image": "images/regulatory/reservation/R328.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-52",
+      "number": 52,
+      "mode": "mock",
+      "category": "controls",
+      "question": "When you stop on a steep incline and want to prevent the vehicle from rolling backwards, you use control(s) no.",
+      "options": [
+        {
+          "id": "A",
+          "text": "6 + 9"
+        },
+        {
+          "id": "B",
+          "text": "7"
+        },
+        {
+          "id": "C",
+          "text": "6 + 7"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 10,
+      "illustrations": [
+        "mock-images/hmv-52-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-53",
+      "number": 53,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign shows you that there is a…",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sharp curve to the left ahead."
+        },
+        {
+          "id": "B",
+          "text": "Obstruction on the road."
+        },
+        {
+          "id": "C",
+          "text": "Detour to the left."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 10,
+      "illustrations": [
+        "mock-images/hmv-53-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "W204",
+          "code": "W204",
+          "image": "images/warning/direction-of-movement/W204.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        },
+        {
+          "id": "W205",
+          "code": "W205",
+          "image": "images/warning/direction-of-movement/W205.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-54",
+      "number": 54,
+      "mode": "mock",
+      "category": "rules",
+      "question": "A safe following distance is, when the vehicle in front of you suddenly stops, you could",
+      "options": [
+        {
+          "id": "A",
+          "text": "Swerve or stop next to it."
+        },
+        {
+          "id": "B",
+          "text": "Swerve and pass"
+        },
+        {
+          "id": "C",
+          "text": "Stop without swerving."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 10,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-55",
+      "number": 55,
+      "mode": "mock",
+      "category": "signs",
+      "question": "When the vehicle is travelling in the right hand lane, as shown in this sign, the drive must...",
+      "options": [
+        {
+          "id": "A",
+          "text": "Drive slower than 60 km/h"
+        },
+        {
+          "id": "B",
+          "text": "Driver faster than or drive 60 km/h"
+        },
+        {
+          "id": "C",
+          "text": "Overtake other in the right lane that are travelling slower than 60km/h"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 10,
+      "illustrations": [
+        "mock-images/hmv-55-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GS302",
+          "code": "GS302",
+          "image": "images/guidance/diagrammatic/GS302.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-56",
+      "number": 56,
+      "mode": "mock",
+      "category": "rules",
+      "question": "The driver of a motor vehicle shall not cross a public road unless…..",
+      "options": [
+        {
+          "id": "A",
+          "text": "He/she looks into the rear view mirror, engages gears and accelerates so that he/she can enter the road"
+        },
+        {
+          "id": "B",
+          "text": "He/she looks and signals his /her intentions and then moves onto the roadway"
+        },
+        {
+          "id": "C",
+          "text": "The road is clear of moving traffic for a sufficient distance to allow him/her to cross the road without obstructing or endangering any traffic."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 11,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-57",
+      "number": 57,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign indicates ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "How much toll you will have to pay"
+        },
+        {
+          "id": "B",
+          "text": "Which way will all vehicles have to go"
+        },
+        {
+          "id": "C",
+          "text": "A toll road and alternative for a toll road."
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 11,
+      "illustrations": [
+        "mock-images/hmv-57-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "GA7A",
+          "code": "GA7A",
+          "image": "images/guidance/direction/GA7A.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-58",
+      "number": 58,
+      "mode": "mock",
+      "category": "rules",
+      "question": "A temporary sign ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "Is of less consequence to the road users than permanent sign."
+        },
+        {
+          "id": "B",
+          "text": "Need not to be taken seriously at all times of the day."
+        },
+        {
+          "id": "C",
+          "text": "Has the same legal significance as a permanent sign"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 11,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-59",
+      "number": 59,
+      "mode": "mock",
+      "category": "controls",
+      "question": "When control number 9 is used, the distance it takes the driver of a motor vehicle to stop it is...\n(i) Longer on a wet road than on a dry road.\n(ii) Longer if you travelling at a higher speed.\n(iii) Longer if it is loaded.\nSELECT THE CORRECT COMBINATION",
+      "options": [
+        {
+          "id": "A",
+          "text": "(i) Only is correct"
+        },
+        {
+          "id": "B",
+          "text": "None of the above is correct"
+        },
+        {
+          "id": "C",
+          "text": "All of the above are correct"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 11,
+      "illustrations": [
+        "mock-images/hmv-59-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-60",
+      "number": 60,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This sign indicates to the driver that There ….",
+      "options": [
+        {
+          "id": "A",
+          "text": "Are obstructions to the road 1km ahead that affect the traffic movement."
+        },
+        {
+          "id": "B",
+          "text": "Are obstructions in the road for km."
+        },
+        {
+          "id": "C",
+          "text": "Are road works within 1 km."
+        }
+      ],
+      "suggestedAnswerId": "A",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 11,
+      "illustrations": [
+        "mock-images/hmv-60-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "TGS106+TIN11.3",
+          "code": "TGS106+TIN11.3",
+          "image": "images/temporary/guidance/TGS106+TIN11.3.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-61",
+      "number": 61,
+      "mode": "mock",
+      "category": "rules",
+      "question": "What type of heavy vehicle or combination of motor vehicles are restricted to travel at a maximum speed of 80km/h?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Any heavy motor vehicle carrying goods."
+        },
+        {
+          "id": "B",
+          "text": "An articulated motor vehicle of which the gross combination mass of truck tractor exceeds 9000 kg"
+        },
+        {
+          "id": "C",
+          "text": "Only vehicles carrying goods which belong to the government and traffic police"
+        }
+      ],
+      "suggestedAnswerId": "B",
+      "answerStatus": "needs_verification",
+      "sourcePage": 11,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-62",
+      "number": 62,
+      "mode": "mock",
+      "category": "signs",
+      "question": "This type of sign is known as …….",
+      "options": [
+        {
+          "id": "A",
+          "text": "A regulatory sign."
+        },
+        {
+          "id": "B",
+          "text": "A warning sign"
+        },
+        {
+          "id": "C",
+          "text": "An Information sign"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 12,
+      "illustrations": [
+        "mock-images/hmv-62-1.png"
+      ],
+      "signAssetCandidates": [
+        {
+          "id": "IN4",
+          "code": "IN4",
+          "image": "images/information/IN4.png",
+          "relationship": "candidate_related_sign_not_verified_equivalent"
+        }
+      ],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-63",
+      "number": 63,
+      "mode": "mock",
+      "category": "rules",
+      "question": "If you have a driving licence and you are driving a vehicle where should the licence document be?",
+      "options": [
+        {
+          "id": "A",
+          "text": "In a safe place at home and you should have a copy with you"
+        },
+        {
+          "id": "B",
+          "text": "In a safe place at home"
+        },
+        {
+          "id": "C",
+          "text": "With you in the vehicle"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "inferred_unverified",
+      "sourcePage": 12,
+      "illustrations": [],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    },
+    {
+      "id": "hmv-64",
+      "number": 64,
+      "mode": "mock",
+      "category": "controls",
+      "question": "Which controls must you use when there is a sharp turn in the road?",
+      "options": [
+        {
+          "id": "A",
+          "text": "3, 4, 5, 9 and 10 only"
+        },
+        {
+          "id": "B",
+          "text": "1, 3, 5, 6 and 8 only"
+        },
+        {
+          "id": "C",
+          "text": "1, 3, 4, 6, 8, 9 and 10 only"
+        }
+      ],
+      "suggestedAnswerId": "C",
+      "answerStatus": "needs_verification",
+      "sourcePage": 12,
+      "illustrations": [
+        "mock-images/hmv-64-1.png"
+      ],
+      "signAssetCandidates": [],
+      "reviewRequired": true
+    }
+  ]
+}
