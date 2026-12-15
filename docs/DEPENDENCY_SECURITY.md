@@ -2,18 +2,20 @@
 
 Checked on 19 November 2026 against the Expo SDK 58 lockfile.
 
+Documentation status reviewed **15 December 2026**, against `v1/dev` HEAD `2aa9f16` plus local UI/UX work: the advisory/Doctor results below remain a **19 November** snapshot. No new dependency audit, Doctor check, installation or security clearance is claimed. Recorded 13 December remote CI fails compatibility before its later gates; 15 December local test/web-export success does not establish compatibility or current security. Local full validation also stops at two existing generated-hook lint warnings. M2 / Issue #2 remains deferred; see ENG-001 and EAS/intake exclusion gap ENG-002 in [ROADMAP](ROADMAP.md). Dependency manifests, lockfile and build protections are unchanged by documentation alignment. Untracked `data/Demo-Mock/` intake remains unreviewed/unimported and needs protection before staging or upload.
+
 The npm registry's bulk advisory service returned **0 critical, 0 high and 4 moderate package/version advisory matches**. These represent two advisories affecting four installed package versions. The full `npm audit --audit-level=high` command passed (exit 0), reporting 27 moderate findings when inherited dependency chains are included. These are different counting methods, not conflicting results.
 
 Compatible fixes were applied to `shell-quote`, `source-map-js`, `postcss`, `node-forge`, `@xmldom/xmldom`, `brace-expansion`, `browserslist`, `compression` and `baseline-browser-mapping`. Supported Expo SDK upgrades cleared the earlier URI-decoding and image-parser advisory matches. Zod was updated to 4.6.7 within the lint plugin's declared `^3.25.0 || ^4.0.0` range, resolving the remaining high finding without a framework override.
 
-## Findings still requiring resolution
+## Findings recorded on 19 November; reassessment required
 
 | Package | Installed version | Severity | Advisory |
 | --- | --- | --- | --- |
 | glob | 10.5.0 and 13.0.7 | Moderate | [Cancellation bypass during filesystem traversal](https://github.com/advisories/GHSA-3g3m-2fjr-6pw4) |
 | minimatch | 9.0.9 and 10.2.6 | Moderate | [Glob pattern amplification](https://github.com/advisories/GHSA-g3hv-75wg-m249) |
 
-These are upstream build/tooling dependencies retained by supported Expo, Jest and ESLint ranges. Fixes require newer major versions outside those ranges. Broad overrides and `npm audit fix --force` have not been applied; npm's suggested forced Jest downgrade would replace the tested Jest 30 setup and needs a separate compatibility review.
+At that review, these upstream build/tooling dependencies were retained by the supported Expo, Jest and ESLint ranges, and fixes required newer major versions outside those ranges. Recheck current advisories and supported fixes before a dependency change. Broad overrides and `npm audit fix --force` have not been applied; the earlier suggested forced Jest downgrade would replace the tested Jest 30 setup and needs a separate compatibility review. None of these findings is declared resolved by the documentation update.
 
 ### Exposure assessment
 
@@ -23,10 +25,10 @@ Keep build inputs and dependency changes under review. Malicious repository/buil
 
 ## Hermes runtime
 
-The project was upgraded through SDK 57 to SDK 58 / React Native 0.88.1. Expo documents the original fix in [SDK 57 with React Native 0.86.2 or later](https://expo.dev/changelog/sdk-57#known-regressions). Doctor no longer reports the SDK 56 Hermes memory regression. No experimental engine workaround or Doctor exclusion is configured. Physical-device memory and lifecycle testing remains part of signed-build validation.
+The project was upgraded through SDK 57 to SDK 58 / React Native 0.88.1. Expo documents the original fix in [SDK 57 with React Native 0.86.2 or later](https://expo.dev/changelog/sdk-57#known-regressions). The 19 November Doctor snapshot did not report the SDK 56 Hermes memory regression. No experimental engine workaround or Doctor exclusion is configured. Physical-device memory and lifecycle testing remains part of signed-build validation.
 
-Doctor passed 19 of 20 checks. The only failed check could not establish a TLS connection to the Expo API to fetch the config schema. Repeat that online check before release; it was not disabled to obtain a green report.
+On 19 November, Doctor passed 19 of 20 checks. The only failed check could not establish a TLS connection to the Expo API to fetch the config schema. Repeat that online check before release; it was not disabled to obtain a green report. This historical connection failure is distinct from the seven compatibility expectations reported by CI on 13 December.
 
 ## Recheck
 
-Run `npm run audit:dependencies` and `npm run doctor` with registry and Expo API access. CI runs the same high/critical audit gate. After a dependency or runtime change, run `npm run validate`, `npm run export:web` and `npm run export:native`, followed by signed-device checks. Passing the audit threshold does not mean the moderate findings are resolved.
+After approval for network-dependent checks and M2 repairs, run `npm run audit:dependencies` and `npm run doctor` with registry and Expo API access. CI is configured for the same high/critical audit gate; verify that the compatibility fix allows it to run. After a dependency/runtime change, run the existing validation and export pipeline, followed by signed-device checks at the appropriate release stage. Passing the audit threshold does not mean moderate findings are resolved. Record exact commands, dates and actual outcomes in this review and [HANDOVER](HANDOVER.md).

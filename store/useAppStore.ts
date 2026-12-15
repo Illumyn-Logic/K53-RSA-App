@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import { storage, markStorageUnavailable, persistConfirmedReset } from '@/utils/storage';
 import { normalizeSavedState, type SavedState } from '@/utils/persistedState';
-import { calendarDayDifference, localDateKey } from '@/utils/dates';
+import { rewardDailyActivity } from '@/utils/dailyActivity';
 import { isQuestion, isVehicleType, MAX_HISTORY, PRACTICE_TARGET, remainingSeconds, scoreTest, TEST_DURATION_MS } from '@/utils/testEngine';
 import type { CurrentTest, GamificationState, Question, TestResult, UserProfile, VehicleType } from '@/types/models';
 import motorcycleModules from '@/data/motorcycleModules.json';
@@ -32,7 +32,6 @@ type AppState = {
   clearHistory: () => void;
   resetProgress: () => Promise<boolean>;
   completeModule: (id: string) => void;
-  completeDailyCheckIn: () => void;
 };
 
 export const useAppStore = create<AppState>()(
@@ -53,7 +52,6 @@ export const useAppStore = create<AppState>()(
         const now = Date.now();
         const id = now.toString(36) + '-' + Math.random().toString(36).slice(2, 10);
         set({
-          selectedVehicleType: vehicleType,
           currentTest: {
             id, questions, category, vehicleType,
             answers: new Array(questions.length).fill(null),
@@ -81,11 +79,16 @@ export const useAppStore = create<AppState>()(
         const { currentTest, testHistory, gamification } = get();
         // Timeout and button presses can arrive together; award each session once.
         if (!currentTest || (id && currentTest.id !== id)) return testHistory.find((result) => result.id === id) ?? null;
+        const alreadySubmitted = testHistory.find((result) => result.id === currentTest.id);
+        if (alreadySubmitted) {
+          set({ currentTest: null });
+          return alreadySubmitted;
+        }
         const result = scoreTest(currentTest);
         set({
           testHistory: [result, ...testHistory].slice(0, MAX_HISTORY),
           currentTest: null,
-          gamification: { ...gamification, xp: gamification.xp + (result.score >= PRACTICE_TARGET ? 60 : 30) },
+          gamification: rewardDailyActivity({ ...gamification, xp: gamification.xp + (result.score >= PRACTICE_TARGET ? 60 : 30) }, currentTest),
         });
         return result;
       },
@@ -108,17 +111,6 @@ export const useAppStore = create<AppState>()(
           completedModules: [...completedModules, id],
           gamification: { ...gamification, xp: gamification.xp + module.xp },
         });
-      },
-      completeDailyCheckIn: () => {
-        const { gamification } = get();
-        const today = localDateKey();
-        const diff = gamification.lastActiveDate ? calendarDayDifference(today, gamification.lastActiveDate) : Infinity;
-        if (diff <= 0) return;
-        const streak = diff === 1 ? gamification.streak + 1 : 1;
-        const badges = [...gamification.badges];
-        if (streak >= 3 && !badges.includes('Streak 3')) badges.push('Streak 3');
-        if (streak >= 7 && !badges.includes('Road Legend')) badges.push('Road Legend');
-        set({ gamification: { xp: gamification.xp + 25, streak, badges, lastActiveDate: today } });
       },
     }),
     {

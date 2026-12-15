@@ -13,8 +13,8 @@ export default function MotorcycleScreen() {
 
   return (
     <Screen scroll>
-      <Text style={styles.title}>🏍️ Motorcycle Practice Path</Text>
-      <Text style={styles.subtitle}>A gamified way to work through the motorcycle test modules from the manuals.</Text>
+      <Text style={styles.title}>Motorcycle Learning Path</Text>
+      <Text style={styles.subtitle}>Work through the motorcycle reading modules and save your progress.</Text>
 
       <Card style={styles.heroCard}>
         <Text style={styles.heroTitle}>Your learning path</Text>

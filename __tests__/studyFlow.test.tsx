@@ -39,7 +39,7 @@ test('Study defaults to light vehicles, orders the path and distinguishes untouc
   expect(screen.getByText('Learner Code 2 · Code 8 / B')).toBeTruthy();
   const topics = screen.getAllByRole('button', { name: /^Step [123]:/ });
   expect(topics.map((topic) => topic.props.accessibilityLabel)).toEqual([
-    expect.stringContaining('Step 1: Road Signs.'),
+    expect.stringContaining('Step 1: Road Signs, Signals & Markings.'),
     expect.stringContaining('Step 2: Rules of the Road.'),
     expect.stringContaining('Step 3: Vehicle Controls.'),
   ]);
@@ -48,7 +48,7 @@ test('Study defaults to light vehicles, orders the path and distinguishes untouc
   expect(screen.queryByText('Open motorcycle modules')).toBeNull();
 });
 
-test('Home recommends the saved vehicle route and shows motorcycle missions only for riders', async () => {
+test('Home reflects the saved vehicle route and pathways leave preferences intact', async () => {
   await render(<HomeScreen />);
   expect(screen.getByText('Light motor vehicle · Learner Code 2')).toBeTruthy();
   expect(screen.queryByText('Motorcycle path')).toBeNull();
@@ -56,7 +56,10 @@ test('Home recommends the saved vehicle route and shows motorcycle missions only
   expect(mockRouter.push).toHaveBeenCalledWith('/(tabs)/study');
   await act(() => { useAppStore.getState().setVehicleType('code1'); });
   expect(screen.getByText('Motorcycle · Learner Code 1')).toBeTruthy();
-  expect(screen.getByText('Motorcycle path')).toBeTruthy();
+  expect(screen.getByText('Drivers')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Explore Driver Preview'));
+  expect(mockRouter.push).toHaveBeenLastCalledWith('/drivers-preview');
+  expect(useAppStore.getState().selectedVehicleType).toBe('code1');
 });
 
 test('changing the study route persists the preference without replacing saved practice', async () => {
@@ -64,7 +67,7 @@ test('changing the study route persists the preference without replacing saved p
   await render(<StudyScreen />);
   await fireEvent.press(screen.getByRole('radio', { name: 'Heavy motor vehicle' }));
   expect(useAppStore.getState().selectedVehicleType).toBe('code10');
-  expect(screen.getByText('Learner Code 3 · Code 10 / C1')).toBeTruthy();
+  expect(screen.getByText('Learner Code 3 · Driving code depends on vehicle')).toBeTruthy();
   expect(useAppStore.getState().currentTest?.id).toBe(id);
   expect(useAppStore.getState().currentTest?.vehicleType).toBe('code8');
   await fireEvent.press(screen.getByRole('radio', { name: 'Motorcycle' }));
@@ -74,7 +77,7 @@ test('changing the study route persists the preference without replacing saved p
 
 test('the recommendation and topic cards open the matching study notes', async () => {
   await render(<StudyScreen />);
-  await fireEvent.press(screen.getByRole('button', { name: 'Study Road Signs' }));
+  await fireEvent.press(screen.getByRole('button', { name: 'Study Road Signs, Signals & Markings' }));
   expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/study/[id]', params: { id: 'road_signs' } });
   await fireEvent.press(screen.getByRole('button', { name: /^Step 2: Rules of the Road\./ }));
   expect(mockRouter.push).toHaveBeenLastCalledWith({ pathname: '/study/[id]', params: { id: 'road_rules' } });

@@ -78,10 +78,25 @@ test('only the final learning action completes setup and redirects home', async 
   await render(<OnboardingScreen />);
   await fireEvent.press(screen.getByText('Skip intro'));
   expect(screen.getByRole('radio', { disabled: true })).toBeTruthy();
+  expect(screen.getByRole('radio', { name: 'Light motor vehicle', checked: true })).toBeTruthy();
   await fireEvent.press(screen.getByText('Continue to learning'));
   expect(useAppStore.getState().userProfile).toBe('learner');
   expect(useAppStore.getState().onboardingCompleted).toBe(true);
   expect(screen.getByTestId('redirect')).toHaveTextContent('/(tabs)/home');
+});
+
+test('journey selection saves a chosen learner route and lets FAQ answers expand or collapse', async () => {
+  await render(<OnboardingScreen />);
+  await fireEvent.press(screen.getByText('Skip intro'));
+  await fireEvent.press(screen.getByRole('radio', { name: 'Motorcycle' }));
+  expect(useAppStore.getState().selectedVehicleType).toBe('code1');
+  expect(screen.getByRole('radio', { name: 'Motorcycle', checked: true })).toBeTruthy();
+
+  const categoryQuestion = screen.getByRole('button', { name: 'How many licence categories are available and what are the age requirements?' });
+  await fireEvent.press(categoryQuestion);
+  expect(screen.getByText(/Code 1: motorcycle\/tricycle\/quadrucycle/)).toBeTruthy();
+  await fireEvent.press(categoryQuestion);
+  expect(screen.queryByText(/Code 1: motorcycle\/tricycle\/quadrucycle/)).toBeNull();
 });
 
 test('returning learners bypass the introduction even when opening its route', async () => {

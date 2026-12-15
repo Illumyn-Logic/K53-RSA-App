@@ -32,7 +32,7 @@ export default function StudyScreen() {
             <View style={styles.pageHeading}>
               <View style={styles.headingCopy}>
                 <Text style={styles.eyebrow}>ONE TOPIC AT A TIME</Text>
-                <Text accessibilityRole="header" style={styles.title}>Study</Text>
+                <Text accessibilityRole="header" style={styles.title}>Learn</Text>
               </View>
               <View style={styles.bookIcon} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
                 <Ionicons name="book-outline" size={27} color={theme.colors.primary} />
@@ -82,7 +82,7 @@ export default function StudyScreen() {
               <Text accessibilityRole="header" style={styles.sectionTitle}>Your learning path</Text>
               <Text style={styles.pathCount}>{practisedCount} / {topics.length} topics practised</Text>
             </View>
-            <Text style={styles.pathHint}>Start with signs, rules of the road, then controls. Explore any topic at your own pace.</Text>
+            <Text style={styles.pathHint}>01 Road Signs, Signals &amp; Markings. 02 Rules of the Road. 03 Vehicle Controls. This is a recommended foundation, not a restriction. Explore any topic or vehicle class.</Text>
           </View>
         }
         renderItem={({ item }) => (

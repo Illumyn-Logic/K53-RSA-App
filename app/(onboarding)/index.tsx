@@ -5,12 +5,14 @@ import { useAppStore } from '@/store/useAppStore';
 
 import { INTRO_STEPS, WelcomeFlow } from '@/components/onboarding/WelcomeFlow';
 import { Screen } from '@/components/ui/Screen';
+import { learnerRoutes } from '@/utils/learningPath';
+import { AppIcon, type K53IconName } from '@/components/ui/AppIcon';
 
 const faqItems = [
   {
     question: "Why you need a learner's licence",
     answer:
-      'A learner’s licence proves that you have basic knowledge of a motor vehicle and the rules of the road. Learner car and heavy-vehicle drivers need a licensed supervisor. Code 1 motorcycle learners may ride without a supervisor, but may not carry passengers.',
+      'A learner’s licence proves that you have basic knowledge of a motor vehicle and the rules of the road. If you have a learner’s licence, you may only drive while supervised and accompanied by a licensed driver.',
   },
   {
     question: 'How long is a learner’s licence valid for in South Africa?',
@@ -55,11 +57,11 @@ const faqItems = [
 ];
 
 const learningCards = [
-  { title: 'Road Signs', subtitle: 'Understand sign shapes, colours and meanings.', icon: '🛑', accent: '#1d4ed8' },
-  { title: 'Rules of the road', subtitle: 'Build your knowledge of safe road use.', icon: '🚦', accent: '#0ea5e9' },
-  { title: 'Controls', subtitle: 'Get to know your vehicle’s key controls.', icon: '🛞', accent: '#2563eb' },
-  { title: 'Practice Test', subtitle: 'Start with a timed check.', icon: '📝', accent: '#0891b2' },
-];
+  { title: 'Road Signs', subtitle: 'Understand signs, signals and markings.', icon: 'road-signs', accent: '#1d4ed8', label: 'Step 1' },
+  { title: 'Rules of the road', subtitle: 'Build your knowledge of safe road use.', icon: 'road-rules', accent: '#1d4ed8', label: 'Step 2' },
+  { title: 'Controls', subtitle: 'Get to know your vehicle’s key controls.', icon: 'vehicle-controls', accent: '#1d4ed8', label: 'Step 3' },
+  { title: 'Quick Play', subtitle: 'Check what you remember and review your answers.', icon: 'quick-play', accent: '#1d4ed8', label: 'At any time' },
+] satisfies { title: string; subtitle: string; icon: K53IconName; accent: string; label: string }[];
 
 export default function OnboardingScreen() {
   const [introStep, setIntroStep] = useState<number | null>(0);
@@ -67,6 +69,9 @@ export default function OnboardingScreen() {
   const onboardingCompleted = useAppStore((state) => state.onboardingCompleted);
   const setUserProfile = useAppStore((state) => state.setUserProfile);
   const userProfile = useAppStore((state) => state.userProfile);
+  const selectedVehicle = useAppStore((state) => state.selectedVehicleType);
+  const setVehicleType = useAppStore((state) => state.setVehicleType);
+  const [expandedFaq, setExpandedFaq] = useState<number | null>(0);
 
   useEffect(() => {
     const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
@@ -135,37 +140,72 @@ export default function OnboardingScreen() {
         </TouchableOpacity>
       </View>
 
-      <TouchableOpacity accessibilityRole="button" style={styles.primaryButton} onPress={handleFinish} activeOpacity={0.9}>
-        <Text style={styles.primaryButtonText}>Continue to learning</Text>
-      </TouchableOpacity>
+      <View style={styles.routeSection}>
+        <Text style={styles.sectionTitle}>What are you preparing for?</Text>
+        <Text style={styles.sectionSubtitle}>Choose a route. You can explore another one later.</Text>
+        <View style={styles.routeOptions} accessibilityRole="radiogroup" accessibilityLabel="Learner vehicle route">
+          {learnerRoutes.map((route) => (
+            <TouchableOpacity
+              key={route.id}
+              accessibilityRole="radio"
+              accessibilityLabel={route.label}
+              accessibilityState={{ checked: selectedVehicle === route.id }}
+              aria-checked={selectedVehicle === route.id}
+              onPress={() => setVehicleType(route.id)}
+              style={[styles.routeOption, selectedVehicle === route.id && styles.routeOptionActive]}
+            >
+              <Text style={[styles.routeOptionText, selectedVehicle === route.id && styles.routeOptionTextActive]}>{route.shortLabel}</Text>
+              <Text style={[styles.routeOptionMeta, selectedVehicle === route.id && styles.routeOptionMetaActive]}>
+                Learner {route.learnerCode}
+              </Text>
+            </TouchableOpacity>
+          ))}
+        </View>
+      </View>
 
       <View style={styles.faqSection}>
         <Text style={styles.sectionTitle}>Frequently asked questions</Text>
         <Text style={styles.sectionSubtitle}>Learner’s licence FAQ</Text>
 
-        {faqItems.map((item) => (
-          <View key={item.question} style={styles.faqItem}>
-            <Text style={styles.faqQuestion}>{item.question}</Text>
-            <Text style={styles.faqAnswer}>{item.answer}</Text>
-          </View>
+        {faqItems.map((item, index) => (
+          <TouchableOpacity
+            key={item.question}
+            accessibilityRole="button"
+            accessibilityLabel={item.question}
+            accessibilityState={{ expanded: expandedFaq === index }}
+            onPress={() => setExpandedFaq(expandedFaq === index ? null : index)}
+            style={styles.faqItem}
+          >
+            <View style={styles.faqHeading}>
+              <Text style={styles.faqQuestion}>{item.question}</Text>
+              <Text style={styles.faqChevron}>{expandedFaq === index ? '−' : '+'}</Text>
+            </View>
+            {expandedFaq === index && <Text style={styles.faqAnswer}>{item.answer}</Text>}
+          </TouchableOpacity>
         ))}
       </View>
 
       <View style={styles.pathSection}>
         <Text style={styles.sectionTitle}>Suggested learning path</Text>
+        <Text style={styles.sectionSubtitle}>A recommendation, not a restriction. You can practise any topic at any time.</Text>
 
         <View style={styles.pathGrid}>
           {learningCards.map((card) => (
             <View key={card.title} style={[styles.pathCard, { borderColor: card.accent }]} >
               <View style={[styles.pathImage, { backgroundColor: card.accent }]}>
-                <Text style={styles.pathIcon}>{card.icon}</Text>
+                <AppIcon name={card.icon} size={46} color="#ffffff" />
               </View>
+              <Text style={[styles.pathStep, { color: card.accent }]}>{card.label}</Text>
               <Text style={styles.pathLabel}>{card.title}</Text>
               <Text style={styles.pathMeta}>{card.subtitle}</Text>
             </View>
           ))}
         </View>
       </View>
+
+      <TouchableOpacity accessibilityRole="button" style={styles.primaryButton} onPress={handleFinish} activeOpacity={0.9}>
+        <Text style={styles.primaryButtonText}>Continue to learning</Text>
+      </TouchableOpacity>
 
     </Screen>
   );
@@ -260,21 +300,84 @@ const styles = StyleSheet.create({
     marginBottom: 14,
   },
   faqItem: {
+    minHeight: 48,
     marginBottom: 14,
     paddingBottom: 10,
     borderBottomWidth: 1,
     borderBottomColor: '#eef2f7',
+  },
+  faqHeading: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 12,
   },
   faqQuestion: {
     fontSize: 14,
     fontWeight: '700',
     color: '#111827',
     marginBottom: 4,
+    flex: 1,
+  },
+  faqChevron: {
+    width: 24,
+    height: 24,
+    borderRadius: 12,
+    textAlign: 'center',
+    lineHeight: 22,
+    backgroundColor: '#eff6ff',
+    color: '#2563eb',
+    fontWeight: '800',
   },
   faqAnswer: {
     fontSize: 13,
     lineHeight: 18,
     color: '#374151',
+  },
+  routeSection: {
+    backgroundColor: '#fff',
+    borderRadius: 18,
+    padding: 18,
+    marginBottom: 20,
+    borderWidth: 1,
+    borderColor: '#e5e7eb',
+  },
+  routeOptions: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  routeOption: {
+    flex: 1,
+    minWidth: 96,
+    minHeight: 72,
+    borderWidth: 1,
+    borderColor: '#dbe2ed',
+    borderRadius: 12,
+    paddingHorizontal: 8,
+    paddingVertical: 12,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  routeOptionActive: {
+    backgroundColor: '#eff6ff',
+    borderColor: '#2563eb',
+  },
+  routeOptionText: {
+    fontSize: 13,
+    fontWeight: '700',
+    color: '#475569',
+    textAlign: 'center',
+  },
+  routeOptionTextActive: {
+    color: '#1d4ed8',
+  },
+  routeOptionMeta: {
+    fontSize: 11,
+    color: '#64748b',
+    marginTop: 4,
+  },
+  routeOptionMetaActive: {
+    color: '#1d4ed8',
   },
   pathSection: {
     marginBottom: 20,
@@ -305,6 +408,13 @@ const styles = StyleSheet.create({
   pathIcon: {
     fontSize: 46,
     color: '#fff',
+  },
+  pathStep: {
+    fontSize: 11,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    marginBottom: 4,
   },
   pathLabel: {
     fontSize: 17,

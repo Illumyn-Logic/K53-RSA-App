@@ -1,20 +1,19 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
+import { AppIcon, type K53IconName } from '@/components/ui/AppIcon';
+import { theme } from '@/constants/theme';
 import { Tabs } from 'expo-router';
 import { Platform } from 'react-native';
 
 const icons = {
-  home: ['home-outline', 'home'],
-  study: ['book-outline', 'book'],
-  practice: ['create-outline', 'create'],
-  progress: ['stats-chart-outline', 'stats-chart'],
-} as const;
+  home: 'home', study: 'learn', practice: 'practice', progress: 'progress', profile: 'profile',
+} satisfies Record<string, K53IconName>;
+
+export const unstable_settings = { initialRouteName: 'home' };
 
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={({ route }) => ({
       tabBarIcon: ({ focused, size }) => {
-        const names = icons[route.name as keyof typeof icons] ?? icons.home;
-        return <Ionicons name={names[focused ? 1 : 0]} size={size} color={focused ? '#1d4ed8' : '#64748b'} />;
+        return <AppIcon name={icons[route.name as keyof typeof icons] ?? 'home'} size={size} color={focused ? theme.colors.primary : theme.colors.muted} />;
       },
       tabBarActiveTintColor: '#1d4ed8',
       tabBarInactiveTintColor: '#64748b',
@@ -22,10 +21,11 @@ export default function TabsLayout() {
       tabBarLabelStyle: Platform.OS === 'web' ? { fontSize: 12, lineHeight: 16 } : undefined,
       headerShown: false,
     })}>
-      <Tabs.Screen name="home" options={{ title: 'Home' }} />
-      <Tabs.Screen name="study" options={{ title: 'Study' }} />
+      <Tabs.Screen name="study" options={{ title: 'Learn' }} />
       <Tabs.Screen name="practice" options={{ title: 'Practice' }} />
+      <Tabs.Screen name="home" options={{ title: 'Home' }} />
       <Tabs.Screen name="progress" options={{ title: 'Progress' }} />
+      <Tabs.Screen name="profile" options={{ title: 'Profile' }} />
     </Tabs>
   );
 }

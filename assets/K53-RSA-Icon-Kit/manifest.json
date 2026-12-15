@@ -1,0 +1,493 @@
+{
+  "version": "1.0.0",
+  "name": "K53 RSA Icon Kit",
+  "palette": {
+    "ink": "#19334A",
+    "accent": "#087F8C",
+    "achievementGold": "#AC7423",
+    "green": "#367D57",
+    "blue": "#396AA8"
+  },
+  "icons": [
+    {
+      "id": "home",
+      "category": "navigation",
+      "label": "Home",
+      "svg": "svg/navigation/home.svg",
+      "png": "png/navigation/home.png",
+      "monochrome": "mono/navigation/home.svg"
+    },
+    {
+      "id": "learn",
+      "category": "navigation",
+      "label": "Learn",
+      "svg": "svg/navigation/learn.svg",
+      "png": "png/navigation/learn.png",
+      "monochrome": "mono/navigation/learn.svg"
+    },
+    {
+      "id": "practice",
+      "category": "navigation",
+      "label": "Practice",
+      "svg": "svg/navigation/practice.svg",
+      "png": "png/navigation/practice.png",
+      "monochrome": "mono/navigation/practice.svg"
+    },
+    {
+      "id": "progress",
+      "category": "navigation",
+      "label": "Progress",
+      "svg": "svg/navigation/progress.svg",
+      "png": "png/navigation/progress.png",
+      "monochrome": "mono/navigation/progress.svg"
+    },
+    {
+      "id": "profile",
+      "category": "navigation",
+      "label": "Profile",
+      "svg": "svg/navigation/profile.svg",
+      "png": "png/navigation/profile.png",
+      "monochrome": "mono/navigation/profile.svg"
+    },
+    {
+      "id": "settings",
+      "category": "navigation",
+      "label": "Settings",
+      "svg": "svg/navigation/settings.svg",
+      "png": "png/navigation/settings.png",
+      "monochrome": "mono/navigation/settings.svg"
+    },
+    {
+      "id": "continue",
+      "category": "navigation",
+      "label": "Continue",
+      "svg": "svg/navigation/continue.svg",
+      "png": "png/navigation/continue.png",
+      "monochrome": "mono/navigation/continue.svg"
+    },
+    {
+      "id": "learners",
+      "category": "learning",
+      "label": "Learners",
+      "svg": "svg/learning/learners.svg",
+      "png": "png/learning/learners.png",
+      "monochrome": "mono/learning/learners.svg"
+    },
+    {
+      "id": "drivers",
+      "category": "learning",
+      "label": "Drivers",
+      "svg": "svg/learning/drivers.svg",
+      "png": "png/learning/drivers.png",
+      "monochrome": "mono/learning/drivers.svg"
+    },
+    {
+      "id": "road-signs",
+      "category": "learning",
+      "label": "Road signs",
+      "svg": "svg/learning/road-signs.svg",
+      "png": "png/learning/road-signs.png",
+      "monochrome": "mono/learning/road-signs.svg"
+    },
+    {
+      "id": "traffic-signals",
+      "category": "learning",
+      "label": "Traffic signals",
+      "svg": "svg/learning/traffic-signals.svg",
+      "png": "png/learning/traffic-signals.png",
+      "monochrome": "mono/learning/traffic-signals.svg"
+    },
+    {
+      "id": "road-markings",
+      "category": "learning",
+      "label": "Road markings",
+      "svg": "svg/learning/road-markings.svg",
+      "png": "png/learning/road-markings.png",
+      "monochrome": "mono/learning/road-markings.svg"
+    },
+    {
+      "id": "road-rules",
+      "category": "learning",
+      "label": "Road rules",
+      "svg": "svg/learning/road-rules.svg",
+      "png": "png/learning/road-rules.png",
+      "monochrome": "mono/learning/road-rules.svg"
+    },
+    {
+      "id": "vehicle-controls",
+      "category": "learning",
+      "label": "Vehicle controls",
+      "svg": "svg/learning/vehicle-controls.svg",
+      "png": "png/learning/vehicle-controls.png",
+      "monochrome": "mono/learning/vehicle-controls.svg"
+    },
+    {
+      "id": "tips",
+      "category": "learning",
+      "label": "Tips & guidance",
+      "svg": "svg/learning/tips.svg",
+      "png": "png/learning/tips.png",
+      "monochrome": "mono/learning/tips.svg"
+    },
+    {
+      "id": "resources",
+      "category": "learning",
+      "label": "Resources",
+      "svg": "svg/learning/resources.svg",
+      "png": "png/learning/resources.png",
+      "monochrome": "mono/learning/resources.svg"
+    },
+    {
+      "id": "explore",
+      "category": "learning",
+      "label": "Explore all classes",
+      "svg": "svg/learning/explore.svg",
+      "png": "png/learning/explore.png",
+      "monochrome": "mono/learning/explore.svg"
+    },
+    {
+      "id": "motorcycle",
+      "category": "vehicles",
+      "label": "Motorcycle",
+      "svg": "svg/vehicles/motorcycle.svg",
+      "png": "png/vehicles/motorcycle.png",
+      "monochrome": "mono/vehicles/motorcycle.svg"
+    },
+    {
+      "id": "light-vehicle",
+      "category": "vehicles",
+      "label": "Light vehicle",
+      "svg": "svg/vehicles/light-vehicle.svg",
+      "png": "png/vehicles/light-vehicle.png",
+      "monochrome": "mono/vehicles/light-vehicle.svg"
+    },
+    {
+      "id": "heavy-vehicle",
+      "category": "vehicles",
+      "label": "Heavy vehicle",
+      "svg": "svg/vehicles/heavy-vehicle.svg",
+      "png": "png/vehicles/heavy-vehicle.png",
+      "monochrome": "mono/vehicles/heavy-vehicle.svg"
+    },
+    {
+      "id": "vehicle-classes",
+      "category": "vehicles",
+      "label": "Vehicle classes",
+      "svg": "svg/vehicles/vehicle-classes.svg",
+      "png": "png/vehicles/vehicle-classes.png",
+      "monochrome": "mono/vehicles/vehicle-classes.svg"
+    },
+    {
+      "id": "quick-play",
+      "category": "assessment",
+      "label": "Quick Play",
+      "svg": "svg/assessment/quick-play.svg",
+      "png": "png/assessment/quick-play.png",
+      "monochrome": "mono/assessment/quick-play.svg"
+    },
+    {
+      "id": "mock-test",
+      "category": "assessment",
+      "label": "Mock test",
+      "svg": "svg/assessment/mock-test.svg",
+      "png": "png/assessment/mock-test.png",
+      "monochrome": "mono/assessment/mock-test.svg"
+    },
+    {
+      "id": "demo-test",
+      "category": "assessment",
+      "label": "Demo test",
+      "svg": "svg/assessment/demo-test.svg",
+      "png": "png/assessment/demo-test.png",
+      "monochrome": "mono/assessment/demo-test.svg"
+    },
+    {
+      "id": "daily-check-in",
+      "category": "assessment",
+      "label": "Daily check-in",
+      "svg": "svg/assessment/daily-check-in.svg",
+      "png": "png/assessment/daily-check-in.png",
+      "monochrome": "mono/assessment/daily-check-in.svg"
+    },
+    {
+      "id": "topic-practice",
+      "category": "assessment",
+      "label": "Topic practice",
+      "svg": "svg/assessment/topic-practice.svg",
+      "png": "png/assessment/topic-practice.png",
+      "monochrome": "mono/assessment/topic-practice.svg"
+    },
+    {
+      "id": "question-review",
+      "category": "assessment",
+      "label": "Answer review",
+      "svg": "svg/assessment/question-review.svg",
+      "png": "png/assessment/question-review.png",
+      "monochrome": "mono/assessment/question-review.svg"
+    },
+    {
+      "id": "timer",
+      "category": "assessment",
+      "label": "Timer",
+      "svg": "svg/assessment/timer.svg",
+      "png": "png/assessment/timer.png",
+      "monochrome": "mono/assessment/timer.svg"
+    },
+    {
+      "id": "results",
+      "category": "assessment",
+      "label": "Results",
+      "svg": "svg/assessment/results.svg",
+      "png": "png/assessment/results.png",
+      "monochrome": "mono/assessment/results.svg"
+    },
+    {
+      "id": "question",
+      "category": "assessment",
+      "label": "Question",
+      "svg": "svg/assessment/question.svg",
+      "png": "png/assessment/question.png",
+      "monochrome": "mono/assessment/question.svg"
+    },
+    {
+      "id": "pre-trip-inspection",
+      "category": "driver-skills",
+      "label": "Pre-trip inspection",
+      "svg": "svg/driver-skills/pre-trip-inspection.svg",
+      "png": "png/driver-skills/pre-trip-inspection.png",
+      "monochrome": "mono/driver-skills/pre-trip-inspection.svg"
+    },
+    {
+      "id": "alley-docking",
+      "category": "driver-skills",
+      "label": "Alley docking",
+      "svg": "svg/driver-skills/alley-docking.svg",
+      "png": "png/driver-skills/alley-docking.png",
+      "monochrome": "mono/driver-skills/alley-docking.svg"
+    },
+    {
+      "id": "parallel-parking",
+      "category": "driver-skills",
+      "label": "Parallel parking",
+      "svg": "svg/driver-skills/parallel-parking.svg",
+      "png": "png/driver-skills/parallel-parking.png",
+      "monochrome": "mono/driver-skills/parallel-parking.svg"
+    },
+    {
+      "id": "road-test",
+      "category": "driver-skills",
+      "label": "Road test",
+      "svg": "svg/driver-skills/road-test.svg",
+      "png": "png/driver-skills/road-test.png",
+      "monochrome": "mono/driver-skills/road-test.svg"
+    },
+    {
+      "id": "hill-start",
+      "category": "driver-skills",
+      "label": "Hill start",
+      "svg": "svg/driver-skills/hill-start.svg",
+      "png": "png/driver-skills/hill-start.png",
+      "monochrome": "mono/driver-skills/hill-start.svg"
+    },
+    {
+      "id": "turning",
+      "category": "driver-skills",
+      "label": "Turning manoeuvre",
+      "svg": "svg/driver-skills/turning.svg",
+      "png": "png/driver-skills/turning.png",
+      "monochrome": "mono/driver-skills/turning.svg"
+    },
+    {
+      "id": "reversing",
+      "category": "driver-skills",
+      "label": "Reversing",
+      "svg": "svg/driver-skills/reversing.svg",
+      "png": "png/driver-skills/reversing.png",
+      "monochrome": "mono/driver-skills/reversing.svg"
+    },
+    {
+      "id": "report",
+      "category": "driver-skills",
+      "label": "Assessment report",
+      "svg": "svg/driver-skills/report.svg",
+      "png": "png/driver-skills/report.png",
+      "monochrome": "mono/driver-skills/report.svg"
+    },
+    {
+      "id": "coming-soon",
+      "category": "driver-skills",
+      "label": "Coming soon",
+      "svg": "svg/driver-skills/coming-soon.svg",
+      "png": "png/driver-skills/coming-soon.png",
+      "monochrome": "mono/driver-skills/coming-soon.svg"
+    },
+    {
+      "id": "xp",
+      "category": "gamification",
+      "label": "Experience points",
+      "svg": "svg/gamification/xp.svg",
+      "png": "png/gamification/xp.png",
+      "monochrome": "mono/gamification/xp.svg"
+    },
+    {
+      "id": "streak",
+      "category": "gamification",
+      "label": "Streak",
+      "svg": "svg/gamification/streak.svg",
+      "png": "png/gamification/streak.png",
+      "monochrome": "mono/gamification/streak.svg"
+    },
+    {
+      "id": "achievement",
+      "category": "gamification",
+      "label": "Achievement",
+      "svg": "svg/gamification/achievement.svg",
+      "png": "png/gamification/achievement.png",
+      "monochrome": "mono/gamification/achievement.svg"
+    },
+    {
+      "id": "badges",
+      "category": "gamification",
+      "label": "Badges",
+      "svg": "svg/gamification/badges.svg",
+      "png": "png/gamification/badges.png",
+      "monochrome": "mono/gamification/badges.svg"
+    },
+    {
+      "id": "level",
+      "category": "gamification",
+      "label": "Level",
+      "svg": "svg/gamification/level.svg",
+      "png": "png/gamification/level.png",
+      "monochrome": "mono/gamification/level.svg"
+    },
+    {
+      "id": "goal",
+      "category": "gamification",
+      "label": "Goal",
+      "svg": "svg/gamification/goal.svg",
+      "png": "png/gamification/goal.png",
+      "monochrome": "mono/gamification/goal.svg"
+    },
+    {
+      "id": "locked",
+      "category": "utility",
+      "label": "Locked",
+      "svg": "svg/utility/locked.svg",
+      "png": "png/utility/locked.png",
+      "monochrome": "mono/utility/locked.svg"
+    },
+    {
+      "id": "completed",
+      "category": "utility",
+      "label": "Completed",
+      "svg": "svg/utility/completed.svg",
+      "png": "png/utility/completed.png",
+      "monochrome": "mono/utility/completed.svg"
+    },
+    {
+      "id": "information",
+      "category": "utility",
+      "label": "Information",
+      "svg": "svg/utility/information.svg",
+      "png": "png/utility/information.png",
+      "monochrome": "mono/utility/information.svg"
+    },
+    {
+      "id": "first-steps",
+      "category": "achievements",
+      "label": "First steps",
+      "svg": "svg/achievements/first-steps.svg",
+      "png": "png/achievements/first-steps.png",
+      "monochrome": null
+    },
+    {
+      "id": "sign-scholar",
+      "category": "achievements",
+      "label": "Sign scholar",
+      "svg": "svg/achievements/sign-scholar.svg",
+      "png": "png/achievements/sign-scholar.png",
+      "monochrome": null
+    },
+    {
+      "id": "rules-scholar",
+      "category": "achievements",
+      "label": "Rules scholar",
+      "svg": "svg/achievements/rules-scholar.svg",
+      "png": "png/achievements/rules-scholar.png",
+      "monochrome": null
+    },
+    {
+      "id": "controls-scholar",
+      "category": "achievements",
+      "label": "Controls scholar",
+      "svg": "svg/achievements/controls-scholar.svg",
+      "png": "png/achievements/controls-scholar.png",
+      "monochrome": null
+    },
+    {
+      "id": "daily-practice",
+      "category": "achievements",
+      "label": "Daily practice",
+      "svg": "svg/achievements/daily-practice.svg",
+      "png": "png/achievements/daily-practice.png",
+      "monochrome": null
+    },
+    {
+      "id": "consistent-learner",
+      "category": "achievements",
+      "label": "Consistent learner",
+      "svg": "svg/achievements/consistent-learner.svg",
+      "png": "png/achievements/consistent-learner.png",
+      "monochrome": null
+    },
+    {
+      "id": "mock-completed",
+      "category": "achievements",
+      "label": "Mock completed",
+      "svg": "svg/achievements/mock-completed.svg",
+      "png": "png/achievements/mock-completed.png",
+      "monochrome": null
+    },
+    {
+      "id": "mock-pass",
+      "category": "achievements",
+      "label": "Mock passed",
+      "svg": "svg/achievements/mock-pass.svg",
+      "png": "png/achievements/mock-pass.png",
+      "monochrome": null
+    },
+    {
+      "id": "motorcycle-knowledge",
+      "category": "achievements",
+      "label": "Motorcycle knowledge",
+      "svg": "svg/achievements/motorcycle-knowledge.svg",
+      "png": "png/achievements/motorcycle-knowledge.png",
+      "monochrome": null
+    },
+    {
+      "id": "light-vehicle-knowledge",
+      "category": "achievements",
+      "label": "Light vehicle knowledge",
+      "svg": "svg/achievements/light-vehicle-knowledge.svg",
+      "png": "png/achievements/light-vehicle-knowledge.png",
+      "monochrome": null
+    },
+    {
+      "id": "heavy-vehicle-knowledge",
+      "category": "achievements",
+      "label": "Heavy vehicle knowledge",
+      "svg": "svg/achievements/heavy-vehicle-knowledge.svg",
+      "png": "png/achievements/heavy-vehicle-knowledge.png",
+      "monochrome": null
+    },
+    {
+      "id": "road-ready",
+      "category": "achievements",
+      "label": "Road ready",
+      "svg": "svg/achievements/road-ready.svg",
+      "png": "png/achievements/road-ready.png",
+      "monochrome": null
+    }
+  ]
+}
