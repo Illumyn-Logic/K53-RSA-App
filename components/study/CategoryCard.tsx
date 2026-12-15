@@ -2,6 +2,7 @@ import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { ProgressBar } from '@/components/ui/ProgressBar';
 import { theme } from '@/constants/theme';
+import { AppIcon } from '@/components/ui/AppIcon';
 
 type CategoryCardProps = {
   category: { id: string; name: string; icon: string; description: string; questionCount: number; lessonCount?: number; signCount?: number };
@@ -23,7 +24,7 @@ export function CategoryCard({ category, score, step, recommended, onPress }: Ca
     >
       <View style={styles.heading}>
         <View style={styles.icon} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
-          <Text style={styles.emoji}>{category.icon}</Text>
+          <AppIcon name={category.id === 'road_signs' ? 'road-signs' : category.id === 'road_rules' ? 'road-rules' : 'vehicle-controls'} />
         </View>
         <View style={styles.titleWrap}>
           <Text style={styles.step}>STEP {String(step).padStart(2, '0')}{recommended ? ' · UP NEXT' : ''}</Text>

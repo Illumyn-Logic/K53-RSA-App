@@ -9,7 +9,7 @@ export default function AboutScreen() {
   const router = useRouter();
   return (
     <Screen scroll>
-      <Text style={styles.title}>About K53</Text>
+      <Text style={styles.title}>About K53 RSA</Text>
       <Text style={styles.body}>Version {Constants.expoConfig?.version ?? '1.0.0'}</Text>
       <Text style={styles.heading}>Your learning data</Text>
       <Text style={styles.body}>This version stores your vehicle preference, practice answers, results, XP and module completion on your device. It has no account, payment, advertising or analytics service. This app does not request location, contacts, camera or microphone access.</Text>

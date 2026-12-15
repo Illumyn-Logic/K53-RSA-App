@@ -43,7 +43,8 @@ export default function ProgressScreen() {
           <Card>
             <Text style={styles.value}>{game.xp} XP</Text>
             <Text style={styles.body}>Current streak: {streak} days</Text>
-            <Text style={styles.body}>{game.badges.length ? 'Badges: ' + game.badges.join(', ') : 'Check in and keep learning to unlock badges.'}</Text>
+            <Text style={styles.body}>{game.badges.length ? 'Badges: ' + game.badges.join(', ') : 'Complete daily Quick Play activities to build your streak.'}</Text>
+            <Button title="View badge collection" variant="outline" onPress={() => router.push('/(tabs)/profile')} />
           </Card>
           <View style={styles.stats}>
             <Card style={styles.stat}><Text style={styles.value}>{history.length}</Text><Text>Sets</Text></Card>

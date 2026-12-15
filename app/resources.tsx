@@ -13,7 +13,7 @@ export default function ResourcesScreen() {
 
   return (
     <Screen scroll>
-      <Text style={styles.title}>📄 Study Resources</Text>
+      <Text style={styles.title}>Study Resources</Text>
       <Text style={styles.subtitle}>Review K53 topic summaries. Official manuals and current requirements are linked in the app information page.</Text>
       <Card style={styles.card}>
         <Text style={styles.resourceTitle}>Illustrated road-sign library</Text>

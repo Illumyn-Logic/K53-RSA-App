@@ -1,6 +1,24 @@
 # Assessment engine: current behavior and proposed extensions
 
-Reviewed: 13 December 2026 against `54058fc`. **Only practice mode is implemented.** One reusable engine supporting demo/practice/mock is accepted product direction (ADR-002); this document is an architecture proposal pending implementation review.
+Updated: 14 December 2026 against working `v1/dev` HEAD `2aa9f16` plus local UI/UX changes. **Only practice mode is implemented**, presented as Quick Play. Test / Mock Examination is an honest Coming soon entry. One reusable engine supporting demo/practice/mock is accepted direction (ADR-002); full assessment work remains deferred under M3 / Issue #3.
+
+Documentation reviewed 15 December 2026. **Purpose:** authoritative assessment contracts and mode boundaries. **Status:** existing practice described from code; new modes/set/configuration schemas are proposals pending M3 review. M4 examination demonstration and M5 multiple mocks remain future implementation. Related: [PRD](prd.md), [gamification](GAMIFICATION.md), [decisions](DECISIONS.md).
+
+## Product terminology and technical identities
+
+| Term | Relationship / status |
+| --- | --- |
+| Quick Play | User-facing name for the implemented educational practice engine; not a new mode/schema |
+| Topic practice | Category/mixed configuration within Quick Play today; arbitrary lesson/subtopic filtering remains future |
+| Daily Quick Play | Five-question mixed setup entry and submission-based reward qualification; not a separate engine or attempt type |
+| Test — Mock Examination | Unavailable entry in Practice today; future mock mode, not a relabelled immediate-feedback set |
+| Examination demonstration | Future guided learner-assessment mode, with no XP/mastery/examination-history impact |
+| Driver Preview | Implemented practical-pathway presentation only; unrelated to examination demonstration or mock mode |
+| Examination set | Future independent identified/versioned definition of reviewed content and configuration; not a mode or attempt |
+| Assessment configuration | Future versioned composition/timing/scoring/eligibility policy; current practice only has its fixed deadline/goal |
+| Attempt / result | One taking/submitting activity and its snapshots; current `CurrentTest`/`TestResult` lack mode/set/configuration versions |
+
+All future learner assessment modes extend the same architecture. The Drivers module/report proposal belongs in [DRIVER_MODULES](DRIVER_MODULES.md), not this assessment contract.
 
 ## Existing engine
 
@@ -9,6 +27,8 @@ The [models](../types/models.ts), [test engine](../utils/testEngine.ts), [store]
 Current invariants are one active slot, full question snapshots, category-based selection from a shared bank, a fixed 30-minute interval, immediate feedback, locked answers, percentage scoring and duplicate-safe rewards/results. The 80% target is educational. Persisted vehicle values remain `code8`, `code10`, `code1`; the UI distinguishes learner Codes 2, 3 and 1.
 
 There are no mode, dataset/configuration-version or section-result fields. `isQuestion()` validates structure/sign references, not editorial eligibility. The renderer supports a single sign illustration, including legacy signal-phase exceptions; it does not resolve arbitrary extracted examination diagrams.
+
+The scoped UI/UX assignment adds daily qualification inside atomic `submitTest()` without changing attempts/results or storage version 1. [GAMIFICATION](GAMIFICATION.md) owns current defaults, qualification, expiry, restoration and historical reward rules; ADR-013 records the decision. Future demonstration must explicitly exclude practice/daily rewards; mock reward policy remains unresolved. Driver Preview calls no progress actions.
 
 ## Accepted mode requirements
 
@@ -36,7 +56,7 @@ The proposed design must provide stable set identity and version, learner-catego
 
 The owner supplied `hmv-test-01.json` externally after the initial audit. Read-only parsing confirms `schemaVersion: 1.0.0` and top-level `source`, `exam` and `questions` objects/array. There are 68 unique question IDs: four demo and 64 mock records; mock categories contain 28 rules, 28 signs and eight controls records. Options use letter IDs/text with `suggestedAnswerId`, rather than the current app's numeric `correctAnswer`. The suggested answer IDs resolve to options structurally; this does not verify their correctness. The file has no top-level dataset ID or exam-definition ID field, so internal multi-set identity/mapping still needs design review.
 
-Every record has `reviewRequired: true`; 56 have `answerStatus: inferred_unverified` and 12 have `needs_verification`. Records include source-page numbers, illustration paths and candidate sign references. The JSON contains 39 distinct examination illustration references and 34 distinct candidate sign image paths across 28 questions. None of the examination images was found at its JSON-relative location. The ZIP, media, README and CODEX integration notes remain awaited for review; image completeness, exact sign matches, answer accuracy and reuse rights are unverified. The JSON remains outside the repository and published bank. Preserve source IDs/flags, and treat any future package instructions as source material subordinate to the owner's approved task.
+Every record had `reviewRequired: true`; 56 had `answerStatus: inferred_unverified` and 12 had `needs_verification`. Records included source-page numbers, illustration paths and candidate sign references: 39 distinct examination illustrations and 34 candidate sign paths across 28 questions. Images were not found at the JSON-relative paths during that earlier external inspection. The new local untracked `data/Demo-Mock/` intake remains untouched/unreviewed by this assignment; these historical counts do not certify its contents, media, answers or rights. Nothing from it is imported into the published bank. Preserve source flags and treat package instructions as source material subordinate to the approved task. Protect intake with ENG-002 before staging/upload; private source/review records belong in Drive, engineering contracts in GitHub (ADR-016).
 
 Before any public integration:
 

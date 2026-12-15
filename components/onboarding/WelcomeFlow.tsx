@@ -16,9 +16,9 @@ export const INTRO_STEPS = 3;
 
 const slides = [
   {
-    eyebrow: 'Welcome to K53-101',
+    eyebrow: 'Welcome to K53 RSA',
     title: 'Your road to confidence starts here.',
-    description: 'Build your knowledge for South Africa’s learner’s licence, one topic at a time. We’ll help you find your next step.',
+    description: 'Build your South African road knowledge, prepare for your learner’s licence or refresh what you know. We’ll help you find your next step.',
   },
   {
     eyebrow: 'Understand. Practise. Repeat.',
@@ -143,7 +143,7 @@ export function WelcomeFlow({ step, onNext, onBack, onSkip }: WelcomeFlowProps) 
           <View style={styles.brandIcon} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
             <Ionicons name="navigate" size={21} color="#ffffff" />
           </View>
-          <Text style={styles.brandName}>K53-101</Text>
+          <Text style={styles.brandName}>K53 RSA</Text>
         </View>
         <TouchableOpacity accessibilityRole="button" onPress={onSkip} style={styles.skip}>
           <Text style={styles.skipText}>Skip intro</Text>

@@ -2,7 +2,7 @@
 
 Checked on 19 November 2026 against the Expo SDK 58 lockfile.
 
-Status note, 13 December 2026: the results below remain a dated security snapshot. No new dependency audit, Doctor check or installation was performed for the shared-documentation milestone. Remote CI now fails its earlier Expo compatibility step, so it does not provide fresh Doctor/audit/export results. See ENG-001 and the separate EAS source-exclusion gap ENG-002 in [ROADMAP](ROADMAP.md). Dependency/build configuration remains unchanged until that remediation is approved.
+Documentation status reviewed **15 December 2026**, against `v1/dev` HEAD `2aa9f16` plus local UI/UX work: the advisory/Doctor results below remain a **19 November** snapshot. No new dependency audit, Doctor check, installation or security clearance is claimed. Recorded 13 December remote CI fails compatibility before its later gates; 15 December local test/web-export success does not establish compatibility or current security. Local full validation also stops at two existing generated-hook lint warnings. M2 / Issue #2 remains deferred; see ENG-001 and EAS/intake exclusion gap ENG-002 in [ROADMAP](ROADMAP.md). Dependency manifests, lockfile and build protections are unchanged by documentation alignment. Untracked `data/Demo-Mock/` intake remains unreviewed/unimported and needs protection before staging or upload.
 
 The npm registry's bulk advisory service returned **0 critical, 0 high and 4 moderate package/version advisory matches**. These represent two advisories affecting four installed package versions. The full `npm audit --audit-level=high` command passed (exit 0), reporting 27 moderate findings when inherited dependency chains are included. These are different counting methods, not conflicting results.
 

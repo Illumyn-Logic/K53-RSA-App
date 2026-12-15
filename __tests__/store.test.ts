@@ -12,6 +12,13 @@ beforeEach(() => {
 afterEach(() => { jest.useRealTimers(); });
 
 const state = () => useAppStore.getState();
+const completeActivity = () => {
+  const questions = questionBank.slice(0, 5);
+  const id = state().startTest('all', questions);
+  questions.forEach((question, index) => state().answerQuestion(index, question.correctAnswer));
+  state().submitTest(id);
+  return id;
+};
 
 test('empty, duplicate or mismatched question sets are rejected', () => {
   expect(() => state().startTest('all', [])).toThrow();
@@ -46,7 +53,7 @@ test('submitting twice stores one result and awards XP once', () => {
   expect(second).toEqual(first);
   expect(first).toMatchObject({ score: 100, vehicleType: 'code1' });
   expect(state().testHistory).toHaveLength(1);
-  expect(state().gamification.xp).toBe(60);
+  expect(state().gamification.xp).toBe(85);
   expect(state().currentTest).toBeNull();
   expect(state().submitTest()).toBeNull();
 });
@@ -69,24 +76,24 @@ test('history stays bounded while lifetime XP remains', () => {
 });
 test('daily rewards follow local calendar days and cannot be claimed twice', () => {
   jest.setSystemTime(new Date(2026, 10, 15, 23, 59));
-  state().completeDailyCheckIn();
-  state().completeDailyCheckIn();
-  expect(state().gamification).toMatchObject({ xp: 25, streak: 1, lastActiveDate: localDateKey() });
+  const id = completeActivity();
+  state().submitTest(id);
+  expect(state().gamification).toMatchObject({ xp: 85, streak: 1, lastActiveDate: localDateKey() });
   jest.setSystemTime(new Date(2026, 10, 16, 0, 1));
-  state().completeDailyCheckIn();
-  expect(state().gamification).toMatchObject({ xp: 50, streak: 2 });
+  completeActivity();
+  expect(state().gamification).toMatchObject({ xp: 170, streak: 2 });
   jest.setSystemTime(new Date(2026, 10, 17, 12));
-  state().completeDailyCheckIn();
+  completeActivity();
   expect(state().gamification.badges).toContain('Streak 3');
   jest.setSystemTime(new Date(2026, 10, 20, 12));
-  state().completeDailyCheckIn();
+  completeActivity();
   expect(state().gamification.streak).toBe(1);
 });
 test('clock changes into the past do not award another check-in', () => {
-  state().completeDailyCheckIn();
+  completeActivity();
   jest.setSystemTime(new Date(2026, 10, 14, 12));
-  state().completeDailyCheckIn();
-  expect(state().gamification.xp).toBe(25);
+  completeActivity();
+  expect(state().gamification.xp).toBe(145);
 });
 test('module completion is validated and rewards each module once', () => {
   const module = modules.modules[0];
@@ -96,11 +103,86 @@ test('module completion is validated and rewards each module once', () => {
   expect(state().completedModules).toEqual([module.id]);
   expect(state().gamification.xp).toBe(module.xp);
 });
+test('abandoned, partially answered and short sets never earn the daily bonus', () => {
+  state().startTest('all', questionBank.slice(0, 5));
+  state().answerQuestion(0, 0);
+  state().abandonTest();
+  expect(state().gamification.xp).toBe(0);
+  state().startTest('all', questionBank.slice(0, 6));
+  questionBank.slice(0, 5).forEach((q, i) => state().answerQuestion(i, q.correctAnswer));
+  state().submitTest();
+  expect(state().gamification).toMatchObject({ xp: 60, lastActiveDate: null, streak: 0 });
+  state().startTest('all', questionBank.slice(0, 4));
+  questionBank.slice(0, 4).forEach((q, i) => state().answerQuestion(i, q.correctAnswer));
+  state().submitTest();
+  expect(state().gamification).toMatchObject({ xp: 120, lastActiveDate: null });
+});
+
+test('restored answers award only on submission; repeated sets earn no second daily bonus', () => {
+  state().startTest('all', questionBank.slice(0, 5));
+  questionBank.slice(0, 5).forEach((q, i) => state().answerQuestion(i, q.correctAnswer));
+  useAppStore.setState(normalizeSavedState(JSON.parse(JSON.stringify(state()))));
+  expect(state().gamification.xp).toBe(0);
+  const id = state().currentTest!.id;
+  state().submitTest(id);
+  useAppStore.setState(normalizeSavedState(JSON.parse(JSON.stringify(state()))));
+  state().submitTest(id);
+  expect(state().gamification.xp).toBe(85);
+  completeActivity();
+  expect(state().gamification).toMatchObject({ xp: 145, streak: 1 });
+  expect(state().testHistory).toHaveLength(2);
+});
+
+test('legacy same-day check-in and badges survive without an extra daily reward', () => {
+  const game = { xp: 500, streak: 7, badges: ['Streak 3', 'Road Legend'], lastActiveDate: localDateKey() };
+  useAppStore.setState(normalizeSavedState({ gamification: game, selectedVehicleType: 'code10' }));
+  completeActivity();
+  expect(state().gamification).toEqual({ ...game, xp: 560 });
+  expect(state().selectedVehicleType).toBe('code10');
+});
+
+test('a restored active snapshot whose ID is already in history cannot reward again', () => {
+  state().startTest('all', questionBank.slice(0, 5));
+  questionBank.slice(0, 5).forEach((q, i) => state().answerQuestion(i, q.correctAnswer));
+  const stale = state().currentTest;
+  const result = state().submitTest()!;
+  const xp = state().gamification.xp;
+  jest.setSystemTime(new Date(2026, 10, 16, 12));
+  useAppStore.setState(normalizeSavedState({ ...state(), currentTest: stale }));
+  expect(state().submitTest()).toEqual(result);
+  expect(state().gamification.xp).toBe(xp);
+  expect(state().testHistory).toHaveLength(1);
+  expect(state().currentTest).toBeNull();
+});
+
+test('a temporary practice vehicle never changes the primary learning objective', () => {
+  state().startTest('all', questionBank.slice(0, 5), 'code1');
+  expect(state().selectedVehicleType).toBe('code8');
+  expect(state().currentTest?.vehicleType).toBe('code1');
+});
+
+test('fully answered abandonment earns nothing, and correctness does not gate daily activity', () => {
+  state().startTest('all', questionBank.slice(0, 5));
+  questionBank.slice(0, 5).forEach((q, i) => state().answerQuestion(i, (q.correctAnswer + 1) % q.options.length));
+  state().abandonTest();
+  expect(state().gamification.xp).toBe(0);
+  state().startTest('all', questionBank.slice(0, 5));
+  questionBank.slice(0, 5).forEach((q, i) => state().answerQuestion(i, (q.correctAnswer + 1) % q.options.length));
+  state().submitTest();
+  expect(state().gamification).toMatchObject({ xp: 55, streak: 1, lastActiveDate: localDateKey() });
+});
+
+test('qualifying completion extends historical streaks and preserves seven-day badges', () => {
+  useAppStore.setState({ gamification: { xp: 200, streak: 6, badges: ['Streak 3'], lastActiveDate: '2026-11-14' } });
+  completeActivity();
+  expect(state().gamification).toMatchObject({ xp: 285, streak: 7, badges: ['Streak 3', 'Road Legend'] });
+});
+
 test('reset removes learning records and preserves onboarding and vehicle preference', async () => {
   state().setOnboardingCompleted(true);
   state().setUserProfile('learner');
   state().setVehicleType('code1');
-  state().completeDailyCheckIn();
+  completeActivity();
   state().completeModule(modules.modules[0].id);
   state().startTest('all', questionBank);
   await state().resetProgress();

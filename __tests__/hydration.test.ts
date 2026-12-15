@@ -41,3 +41,20 @@ test('corrupted JSON does not leave the app stuck at startup', async () => {
   expect(useAppStore.getState().hasHydrated).toBe(true);
   expect(useAppStore.getState().testHistory).toEqual([]);
 });
+
+test('version-one history and historical daily rewards hydrate without reward replay', async () => {
+  useAppStore.setState({ ...normalizeSavedState(null), hasHydrated: false });
+  const id = useAppStore.getState().startTest('all', questionBank.slice(0, 5));
+  questionBank.slice(0, 5).forEach((q, i) => useAppStore.getState().answerQuestion(i, q.correctAnswer));
+  const result = useAppStore.getState().submitTest(id)!;
+  const saved = normalizeSavedState({
+    onboardingCompleted: true, selectedVehicleType: 'code10', testHistory: [result],
+    gamification: { xp: 700, streak: 7, badges: ['Streak 3', 'Road Legend'], lastActiveDate: '2026-12-13' },
+  });
+  useAppStore.persist.setOptions({ storage: createJSONStorage<SavedState>(() => ({
+    getItem: async () => JSON.stringify({ state: saved, version: 1 }),
+    setItem: jest.fn(), removeItem: jest.fn(),
+  })) });
+  await useAppStore.persist.rehydrate();
+  expect(normalizeSavedState(useAppStore.getState())).toEqual(saved);
+});

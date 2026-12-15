@@ -1,14 +1,14 @@
 # Production readiness
 
-Status reviewed: 13 December 2026 against `54058fc`. Earlier check dates are retained below.
+Documentation reviewed: **15 December 2026** against `v1/dev` HEAD `2aa9f16` plus local UI/UX work. **Purpose:** authoritative release gates and dated evidence. **Status:** useful local implementation evidence exists; production release is not cleared. Earlier checks remain explicitly historical. Related: [PRD](prd.md), [roadmap](ROADMAP.md), [handover](HANDOVER.md).
 
-This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and React 19.3. Local application validation passed in the 13 December audit, but remote CI currently fails Expo dependency compatibility and skips its later gates. A local-source exclusion gap also needs repair before an EAS upload. Public release still needs content approval/rights, application identity/signing, device testing and refreshed security evidence. The proposed repairs are ENG-001/ENG-002 in [ROADMAP](ROADMAP.md); no dependency, runtime or build configuration changes are approved within the documentation milestone.
+This is an offline-first road-knowledge/learner education app with a future Drivers pathway, built with Expo SDK 58, React Native 0.88.1 and React 19.3. The 15 December local tests and web export pass, but full validation stops on two existing generated-hook lint warnings. Recorded remote CI still fails Expo compatibility before its later gates; no fresh remote/online result is claimed. EAS/intake exclusions, content rights/verification, identity/signing, devices/accessibility and current security evidence remain gates. M2 / Issue #2 and M3 / Issue #3 are not closed by UI or documentation work. No dependency/build repair, source publication or cloud operation is authorised by this documentation task.
 
 ## Implemented
 
 - Explicit asynchronous hydration before navigation; legacy onboarding and progress migrate to storage version 1.
-- Three illustrated introduction screens before journey selection, with skip, previous-step, Android back and screen-reader announcements. Setup completes only when the learner continues to learning; returning and migrated users bypass the introduction. The final action is above the optional FAQ.
-- A light-vehicle-first Study route with saved heavy-vehicle and motorcycle alternatives. Signs, rules and controls follow a numbered path; recommendations choose an untried topic, then the lowest practice score. Untouched topics show no invented score. Review notes include the key answer and open practice with the matching category, including when the Practice tab is already mounted. Changing vehicle preference preserves unfinished practice.
+- Three introduction screens before journey/vehicle selection, with skip, previous-step, Android back and announcements. Expandable FAQ and suggested path precede the final Continue action; only that action completes setup. Returning/migrated users bypass the introduction.
+- Five tabs with Home central and a local Profile. Learn keeps `study` routes and the shared signs/signals/markings → rules → controls foundation without locks. The light default is a compatibility fallback, not the former learning priority. Actual scores drive revision; controls/practice browsing can be temporary without overwriting primary preference. All preferences retain access to motorcycle reading. [Learning framework](LEARNING_FRAMEWORK.md) records scope and limits.
 - An 18-lesson road-rules guide across six searchable chapters, with deep links, number cards, selected-vehicle notes, common misunderstandings, revealable scenario explanations and official source references. Later infant-restraint, goods-vehicle speed and collision-reporting requirements correct older manual summaries. Self-checks do not award scores or XP. See [Road-rules content review](ROAD_RULES_CONTENT.md) for the exact material reviewed, source mapping and remaining coverage.
 - A 956-illustration sign library with eight family filters, subgroup filters, code/meaning search, detail deep links, driver actions and connections to relevant rule lessons. Eighty-four illustrated questions extend the bank to 92; saved questions and answer review retain sign images. Asset provenance is generated and checked against the supplied archive. Every archive entry has a recorded editorial disposition; three withdrawn signal faces and four uncaptioned regional emblems remain excluded. S2/S3/S4 now correctly explain directional signal faces, and older saved phase questions retain accurate phase illustrations. See [Sign-library content review](SIGN_LIBRARY_CONTENT.md).
 - Validation and safe defaults for saved state. Storage access, quota and corrupt JSON errors allow the app to continue with a visible warning. Failed storage is not overwritten automatically; an explicitly confirmed reset retries persistence and reports failure.
@@ -16,7 +16,8 @@ This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and 
 - Category-specific and mixed practice, unbiased question shuffling, truthful available counts and learner vehicle category names.
 - Locked answers after feedback, deadline enforcement, confirmation for unanswered submission and duplicate-safe result/XP recording.
 - Results identified by local record ID, answer review, actual time spent and topic scores including mixed sets.
-- Local calendar check-ins, duplicate-safe module completion, accurate dashboard activity, and confirmed learning-data reset that preserves onboarding and vehicle preferences.
+- Submitted-activity daily rewards, duplicate-safe authored-module reading rewards, actual dashboard activity and confirmed learning reset preserving setup/preferences. [Gamification](GAMIFICATION.md) owns exact current rules, late-expiry treatment, historical awards and open economy decisions.
+- Supplied PNG icons, truthful earned/locked/future badges and a class-selected Driver Preview with illustrative modules/report. Full Drivers and Test / Mock Examination remain unavailable; no provisional exam questions were imported. [Design system](DESIGN_SYSTEM.md) and [driver modules](DRIVER_MODULES.md) define their boundaries.
 - Native safe-area layouts and CSS safe-area insets on web, scrollable screens, accessible controls, higher-contrast buttons/labels and a consistent light interface.
 - No payment, maps, location, advertising or analytics integrations. Unused native dependencies have been removed.
 - Jest regression suites, strict TypeScript, Expo ESLint, CI checks and production JS exports for web, Android and iOS.
@@ -33,6 +34,22 @@ This is an offline learning app built with Expo SDK 58, React Native 0.88.1 and 
 6. **Operations:** Assign support and content review ownership. If remote services, analytics, crash reporting, accounts or payments are added, document their privacy and failure behavior and update store declarations. Reassess backups/export if progress needs to survive device loss.
 7. **Security and configuration:** Resolve the current compatibility and upload-exclusion issues in [ROADMAP](ROADMAP.md), then refresh [Dependency security review](DEPENDENCY_SECURITY.md). The 19 November Doctor attempt failed its online config-schema check during TLS setup. CI is configured for Doctor and a high/critical audit gate, but the 13 December run stopped before them; their current results remain unverified.
 
+### UI/UX release checks
+
+| Criterion | Existing 15 December evidence | Still required |
+| --- | --- | --- |
+| Navigation / dashboard | Unit/browser five-tab Home order, onboarding continuation and saved practice/configuration | Native back/deep links and dashboard usability on signed devices |
+| Cross-vehicle access | Controls/Practice/Profile tests preserve snapshots/preference; motorcycle access retained | Complete class-specific content/requirements review |
+| Daily reward integrity | Unit calendar/partial/short/abandoned/repeat/restore guards; browser qualifying submission/reload | Product decision on final defaults/economy and late-expiry/date policy |
+| Saved-state compatibility | Legacy version-1 hydration and result/snapshot preservation tests | Real upgrades, force-close, low-storage/reset failures on devices |
+| Accessibility | Semantics/source review, one browser Enter activation and clear text states | Full keyboard traversal, screen readers, native large fonts and contrast audit |
+| Responsive layouts | 320/390-pixel Practice without page overflow; 48-pixel web pickers; mobile/desktop captures | Physical Android/iOS, tablets, safe areas and orientation/scale review |
+| Icons / badges | Static PNG export, loaded browser images and earned/locked/future tests | Full asset/contrast review; approve future award eligibility before activation |
+| Driver Preview isolation | Unit/browser class display and unchanged saved state | Review practical class applicability/instruction before real training publication |
+| Content eligibility | Maintained catalogue/ledger preserved; provisional inputs not selected | Rights, current authority/instructor review and explicit new-content publication contract |
+
+The untracked `data/Demo-Mock/` intake has no current protected-upload assurance; resolve it alongside the SNA exclusion gap before staging or cloud packaging. A successful JavaScript export does not resolve source-upload protections.
+
 ## Runtime compatibility
 
 The installed baseline is Expo 58.0.26, React Native 0.88.1, React 19.3, Reanimated 4.7.1, Worklets 0.13.0 and Gesture Handler 3.3.x. The 19 November lockfile/compatibility snapshot passed, but this is no longer evidence of a passing current compatibility gate: [main CI on 13 December](https://github.com/Illumyn-Logic/K53-RSA-App/actions/runs/49081521283) requested updates for seven packages and exited 1. Exact observed expectations and the bounded remediation proposal are maintained under ENG-001 in [ROADMAP](ROADMAP.md). No packages or pins were changed for context alignment.
@@ -43,9 +60,24 @@ Restart Metro with `npm start -- --clear` after upgrading. Rebuild existing deve
 
 ## Validation
 
-### Latest recorded checks
+### Latest implementation evidence: 15 December 2026
 
-The 13 December audit ran `npm.cmd run validate` successfully on `f90e605`; `54058fc` has the identical application tree. That run checked assets, TypeScript, lint and all regression suites. This is audit evidence, not an application-test rerun during the documentation-only milestone. Export/browser results retain the 29 November snapshot; online Doctor/security results retain the 19 November snapshot. Current remote compatibility fails as recorded below.
+These commands were executed for the preceding UI/UX assignment, not rerun solely for this documentation-only alignment. Working source is unchanged by the documentation task.
+
+| Check | Actual result |
+| --- | --- |
+| `npm.cmd run validate` | Sign assets (956/963) and TypeScript passed; lint exited 1 on existing `crypto` / `serializedToolInput` warnings in the generated modernize hook; chained Jest skipped |
+| `npm.cmd run test:coverage` | **108 tests / 12 suites passed**; statements 90.79%, branches 93.60%, functions 87.36%, lines 94.76%; daily helper 100%; thresholds unchanged |
+| `npm.cmd run typecheck` | Passed after final UI adjustments |
+| `npm.cmd exec --offline -- eslint app components store utils __tests__ jest.config.cjs --max-warnings=0` | Passed; separate scoped check, not a full-repository lint pass |
+| `$env:EXPO_OFFLINE='1'; npm.cmd run export:web` | Final plain-output run passed with explicit native exit 0; 1,917 modules / 1,035 assets, 2.3 MB entry. An intermediate redirected run had ambiguous shell exit 1 and is not counted as a pass |
+| Isolated browser | Onboarding → Home → five-question set → all answers/submission → reload; 40% synthetic result earned 55 XP; saved reward/result retained; preview class switching left storage unchanged; Profile rendered |
+| Browser layout / input | Practice at 320/390 pixels had no page-level overflow; three pickers measured 48 pixels; Enter activated Daily Quick Play; actual after screenshots in [UI/UX report](UI_UX_IMPLEMENTATION.md) |
+| Native export / signed devices / online compatibility/security | Not rerun under this scope; earlier dates below remain historical; M2/release gates open |
+
+### Earlier evidence, retained with original dates
+
+The 13 December audit ran `npm.cmd run validate` successfully on `f90e605`; `54058fc` has the identical application tree. The table below is preserved historical evidence, superseded for current local UI tests/web export by the 15 December table. Native exports retain 29 November dates; Doctor/security retain 19 November dates. Remote compatibility remains the recorded 13 December failure, not a fresh remote check.
 
 | Check | Result |
 | --- | --- |

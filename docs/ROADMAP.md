@@ -1,18 +1,21 @@
 # Roadmap and current work
 
-Updated: 13 December 2026. Baseline: `54058fc` on `v1/dev`. This is the canonical task list; [HANDOVER](HANDOVER.md) records the working checkpoint. Status labels distinguish implementation authorisation from accepted product direction.
+Reviewed: 15 December 2026. Working HEAD/upstream: `2aa9f16` on `v1/dev`, with local UI/UX and documentation changes awaiting review; reviewed main baseline: `54058fc`. This is the canonical milestone/task list; [IMPLEMENTATION_PLAN](IMPLEMENTATION_PLAN.md) owns sequence and [HANDOVER](HANDOVER.md) owns actual evidence and approval boundaries.
 
 ## Milestone status
 
 | Milestone | Status | Scope / exit condition |
 | --- | --- | --- |
-| Initial audit | Complete; findings accepted by owner | Existing code, content, Git state and documentation inspected; no feature implementation |
-| M1: shared documentation and context alignment | Approved scope; documentation prepared for owner review | Safe fast-forward completed; current facts, accepted directions, issues and handover recorded; no commit/push approved |
-| M2: engineering stabilisation | Proposed; implementation approval required | Repair ENG-001 and ENG-002 without bypassing validation gates |
-| Content/package review and assessment design | JSON structurally inspected; media/rights review pending; implementation not approved | Review the complete provisional inputs, establish rights/eligibility and approve compatible multi-set contracts |
-| Demonstration mode | Accepted direction; implementation not approved | Shared-engine integration with approved content and no effect on XP/mastery/examination history |
-| Mock examination mode and multiple sets | Accepted direction; implementation not approved | Shared engine for multiple identified exam sets, possibly two initially; editable answers, deferred feedback, reviewed configuration and distinguishable statistics |
-| Broader preparation and release | Proposed / gated | Verified category coverage, signed-device testing, publisher identity/privacy and content rights |
+| M0: application audit | Complete; accepted | Code/content/Git/documentation inspected; findings accepted |
+| M1: shared context | Accepted and pushed, `2aa9f16` | Shared context and assessment roadmap established; this checkpoint is no longer uncommitted |
+| Scoped UI/UX and learning journey | Owner approved; locally implemented/tested, owner/device review pending | Five tabs, dashboard/pathways, Profile, common foundation and unrestricted browsing, Quick Play / unavailable Test, daily activity, icons/badges and isolated Drivers preview; see [report](UI_UX_IMPLEMENTATION.md) |
+| Documentation alignment/governance | Current approved documentation-only assignment | Current PRD, focused authorities, amended decisions, truthful evidence/status and handover; no runtime/M2/M3 changes |
+| M2: engineering stabilisation | Deferred, Issue #2 | Repair ENG-001 and ENG-002 without bypassing validation gates |
+| M3: examination architecture and content review | Tracked under Issue #3; design/content gates open, implementation deferred | Complete private package review, rights/eligibility, approved multi-set/mode/configuration and compatible migration contracts |
+| M4: examination demonstration | Accepted direction; future implementation | Approved examples, no XP/mastery/history pollution, preserve unfinished practice |
+| M5: multiple mock examinations | Accepted direction; future implementation | Independent set/version identity, editable answers, deferred feedback, reviewed sections and separate statistics; no fixed one/two-set limit |
+| M6: comprehensive content expansion | Future; verification/rights/instructor gates | Balanced signs/rules/controls, class-specific material and reviewed practical/refresher content |
+| M7: production readiness and release | Future / blocked on release gates | Engineering/security/content evidence, signed-device/accessibility checks, identity/signing and publication approval |
 
 ## High-priority engineering issues
 
@@ -36,11 +39,11 @@ The following are **recorded CI expectations**, not an approved install list or 
 
 **Status:** Open; M2 proposal. `.gitignore` protects `data/sna-practice.json`, but `.easignore` lacks that rule. Expo uses `.easignore` instead of repository `.gitignore` files when preparing uploads. This creates a potential cloud-upload exposure despite the file being ignored by Git; there is no runtime import of the local SNA JSON.
 
-Other raw `docs/_`, `data/_`, manuals, source sign archives and local tooling are already excluded from EAS uploads. Keep those protections and signing/environment exclusions intact. The owner-supplied examination JSON was inspected outside the repository and remains there. Agree a protected intake location before copying it or extracting the remaining package.
+Other raw `docs/_`, `data/_`, manuals, source sign archives and local tooling are already excluded from EAS uploads. Keep those protections and signing/environment exclusions intact. The earlier examination JSON inspection was external. An untracked `data/Demo-Mock/` directory now exists locally and is not covered by the existing Git/EAS intake exclusions; it remains untouched, unreviewed and unimported. Resolve its protected intake location and exclusions in M2 before any staging or upload. No cloud operation is authorised here.
 
 ## Proposed Milestone 2 remediation plan
 
-Implementation requires owner approval; M1 changes documentation only.
+Implementation requires separate owner approval. M1's documentation-only boundary is historical; M1 is now pushed. The current documentation alignment does not approve M2 execution. Existing full-repository lint also fails on two generated modernize-hook warnings; preserve the zero-warning gate and investigate under separately approved engineering scope. Local test/web-export success does not close compatibility or this lint failure.
 
 1. Recheck branch/worktree, the latest CI evidence and matching SDK 58 documentation. Record the exact dependency/lockfile baseline. Obtain approval for network-dependent checks/installations as part of M2 scope.
 2. Protect local source inputs before any build/upload. Mirror the SNA exclusion into `.easignore`; use the already Git/EAS-ignored `data/_/` hierarchy as the proposed provisional-package intake area, with no private links or source payload committed. If a different location is chosen, protect it in both ignore files before intake. Verify archive files, extracted media, integration notes and answer-review data are covered.
@@ -51,7 +54,7 @@ Implementation requires owner approval; M1 changes documentation only.
 
 **Expected affected files:** `package.json`, `package-lock.json`, `.easignore`; `.gitignore` only if a new intake location needs protection; affected readiness/security/handover documentation. App functionality and exam features remain outside the proposed M2 repair. Workflow edits require an identified problem and review, not gate removal.
 
-**Acceptance criteria:** supported compatibility check passes; existing 92 tests and coverage gates pass; Doctor and high/critical audit pass with actual online results; web/Android/iOS JavaScript exports pass; local archive inspection excludes source material/secrets and includes app assets; no saved-data reset or publication-status change; remote pipeline is green after an approved push. These checks still do not replace signed-device validation.
+**Acceptance criteria:** supported compatibility check passes; current regressions (108 tests / 12 suites at 15 December) and coverage gates pass; full zero-warning lint passes; Doctor and high/critical audit pass with actual online results; web/Android/iOS JavaScript exports pass; local archive inspection excludes source material/secrets and includes app assets; no saved-data reset or publication-status change; remote pipeline is green after an approved push. These checks still do not replace signed-device validation.
 
 ## Content gaps and dependencies
 
@@ -76,4 +79,4 @@ Then implement an approved demonstration set with restart/exit guidance and no X
 
 The release checklist remains in [PRODUCTION_READINESS](PRODUCTION_READINESS.md): current content approval/rights, signed devices, native identity/signing, publisher/store/privacy details, dependency maintenance and operational ownership. Do not duplicate that checklist here or equate JavaScript exports with a release-ready binary.
 
-Broader topic mastery, incorrect-answer drills, category-specific readiness, controls illustrations and practical driving preparation remain proposals. Multiple examination sets are accepted product direction; actual sets require content and implementation approval. Cloud synchronisation, APIs and backend services are not approved at this stage. No GitHub issue was open during the initial audit; these IDs are local tracking labels, not claims that issues have been created.
+Broader topic mastery, incorrect-answer drills, category-specific readiness, controls illustrations and practical driving preparation remain proposals. The Driver Preview is a presentation-only demonstration, not practical training. Multiple examination sets are accepted direction; actual sets require content and implementation approval. Cloud synchronisation, APIs and backend services remain unapproved. ENG/CONTENT labels are local tracking IDs; the owner identifies the deferred engineering and assessment work as GitHub Issues #2 and #3 respectively.
