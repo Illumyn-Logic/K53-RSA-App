@@ -1,6 +1,6 @@
 # Development decisions
 
-Reviewed: 15 December 2026 against `v1/dev` HEAD `2aa9f16` plus local UI/UX work. **Purpose:** stable product/architecture decision register, preserving original decisions and explicit amendments. **Status:** owner-approved directions are distinguished from implementation; no demo/mock completion is implied. [ROADMAP](ROADMAP.md) owns task status; focused documents own current detailed policies. New ADR-008 through ADR-016 record the comprehensive design/governance brief.
+Reviewed: 16 December 2026 against `v1/dev` HEAD `8980ac8` plus pending refinements, ADR-016 clarification and ADR-017/018. Earlier decisions retain their dated evidence. **Purpose:** stable product/architecture decision register, preserving original decisions and explicit amendments. **Status:** owner-approved directions are distinguished from proposed examination architecture; no demo/mock completion is implied. [ROADMAP](ROADMAP.md) owns task status; focused documents own current detailed policies.
 
 ## ADR-001: extend the existing offline application
 
@@ -80,13 +80,15 @@ Reviewed: 15 December 2026 against `v1/dev` HEAD `2aa9f16` plus local UI/UX work
 
 ## Open implementation choices
 
+Current refinement note (16 December): ADR-017 now resolves full-set practice reward eligibility and guided progression; ADR-018 prepares a concrete M3 proposal. Earlier implementation snapshots below retain their dates. The local package is now structurally reviewed; visual/answer/rights and release review remain open.
+
 These are proposals/questions, not accepted technical designs:
 
 - How active attempts coexist by mode while preserving unfinished practice and its deadline.
 - The schema and migration version for dataset/configuration/illustration snapshots and mode-specific results.
 - How separate mock statistics and retention interact with existing practice recommendations; whether any mock rewards are appropriate.
 - The exact editorial states, required evidence and person responsible for publication approval.
-- Verified examination configurations, multi-set identity/versioning and source-to-app mapping; the newly present local provisional intake remains unreviewed and its protection unresolved.
+- Verified examination configurations, multi-set identity/versioning and source-to-app mapping; the local supplied package has structural review, while visual/answer/rights review and build-upload scope remain unresolved.
 
 Milestone 1's documentation-only boundary is historical. The scoped UI/UX assignment below authorises the described runtime changes; M2/M3, dependencies, cloud operations, commits and pushes remain outside its approval.
 
@@ -254,18 +256,106 @@ Milestone 1's documentation-only boundary is historical. The scoped UI/UX assign
 
 ## ADR-016: Google Drive and GitHub responsibilities
 
-**Date:** 15 December 2026. **Status:** accepted owner direction; implementation status below.
+**Date:** 15 December 2026; clarified by the owner on 16 December 2026. **Status:** accepted owner direction, amended in place; implementation status below.
 
 **Context:** Private research, separate conversations and public engineering records can drift.
 
-**Decision:** Drive is canonical private source/research/review/master-asset storage; GitHub is canonical engineering code, approved bundled assets, specifications, tests, decisions, issues and history. Keep one authority per technical subject.
+**Decision:** Drive is the master collection for documentation, research and original resources; GitHub is the source of truth for application implementation and maintained engineering records. The owner manually selects and transfers resources into the workspace and repository. Inspect supplied datasets, assets and documents as deliberate development inputs; preserve originals/provenance and record application uses and verification/licensing/publication requirements. Distinguish reference inputs from published learning content. Do not automatically delete or relocate supplied resources or establish automatic Drive synchronisation. Keep one authority per technical subject.
 
 **Rationale:** Explicit handover and public-safe engineering documents let collaborators share reliable context.
 
-**Alternatives considered:** Duplicate active technical specifications across services; paste private links/transcripts into the public repo.
+**Alternatives considered:** Duplicate active technical specifications across services; automatically synchronise Drive; classify new source inputs as accidental or automatically relocate them; paste private links/transcripts into the public repo.
 
-**Consequences:** No private Drive links or uncleared material in commits. Record dates/baselines/statuses, update handover and use relative links. M1 is pushed; later local work is not automatically shared.
+**Consequences:** Source receipt, repository tracking, runtime integration and learner publication have distinct review states. Tracking does not establish answer or rights approval. Record dates/baselines/statuses and retain source flags; keep private links, credentials and material without reuse clearance out of new distributions. Continue excluding dependency modules, generated builds and caches. Resolve upload scope in place with the owner rather than prescribing a relocation. Unpublished local work is not automatically shared.
 
-**Implementation status:** Governance documented; no Drive/GitHub writes or new integration performed by this assignment.
+**Implementation status:** Manual workflow documented and the owner-transferred Demo-Mock package structurally inspected at `8980ac8`. No runtime integration or Drive synchronisation implemented; no source files moved/deleted. Earlier privacy, answer-review and content-release gates remain open.
 
 **Related:** [PROJECT_CONTEXT](PROJECT_CONTEXT.md), [current PRD](prd.md), [roadmap](ROADMAP.md).
+
+## ADR-017: Completion-based points and a guided Quick Play starter path
+
+**Date:** 16 December 2026. **Status:** historical accepted direction, implemented locally; catalogue amended by ADR-019 and guided rewards/timing/daily policy superseded by ADR-020. This amended ordinary practice rewards in the dated ADR-007 snapshot; historical XP is retained.
+
+**Context:** Empty/partial submissions could earn ordinary XP, while newcomers had no progressively sized path. The owner requested short introductory levels that grow with progress, points only on full-set completion and delegated the advancement recommendation.
+
+**Decision:** Advance after a full submitted guided set; use score to guide revision rather than gate content or require 80% to unlock the next stage. The initial local implementation included 1–5-question foundation configurations and longer mixed reviews; ADR-019 supersedes that catalogue with a short curated path while preserving historical state. Centralise full-set eligibility and provisional 30/60 completion XP; incomplete/empty submissions save results with 0 XP. First guided completion earns completion XP once per stable level ID; replay can still satisfy independent daily rules. The daily minimum remains five and bonus 25; early guided levels earn completion XP without a daily bonus.
+
+**Rationale:** Reward actual completion and reduce introductory workload without advertising activity/XP as knowledge mastery. Counts represent experience progression; reviewed content difficulty and balanced coverage need further work.
+
+**Alternatives considered:** Require 80% to advance; derive guided progress from historical XP; award points for partial submissions; replace free practice; permanently fix a currency/economy now.
+
+**Consequences:** Additive v1 completion IDs and optional attempt/result level metadata require backward-compatible normalization. Existing XP/badges/results are never recomputed. Home's XP level and the guided level index are distinct. Retain current 30-minute and late-finalization semantics; the brief's formal expiry policy still needs explicit review. No point-redemption purpose or permanent new achievement thresholds are approved.
+
+**Implementation:** Existing runner/store/persistence reused; no mock/demo mode or provisional question import. Exact policy in [GAMIFICATION](GAMIFICATION.md), educational sequence in [LEARNING_FRAMEWORK](LEARNING_FRAMEWORK.md), actual state changes in [ARCHITECTURE](ARCHITECTURE.md).
+
+## ADR-019: Curated Quick Play foundation and legacy progression
+
+**Date:** 16 December 2026. **Status:** catalogue/history decision remains accepted and implemented locally; timer/reward/performance/daily deferrals below are superseded by ADR-020. This originally amended ADR-017's catalogue; dated validation is retained in HANDOVER.
+
+**Context:** The supplied Quick Play proposal asks for purposeful, fixed-question levels, a learning-stage presentation and a continuous path rather than progression driven only by larger question counts. The current published bank contains 92 questions, including only three road-rules and two controls questions; its six longer guided sets were random mixed samples and could not evidence curated progression or calibrated difficulty.
+
+**Decision:** Make a five-level fixed-question foundation the primary Practice-tab experience. Each level exposes stable identity/version, objective, knowledge areas, challenge intent, applicability and prerequisites; repeated items are labelled as reinforcement. Do not call question count a difficulty measure. Keep the existing daily five-question mixed route and short topic practice from Learn, but remove the generic category/count/temporary-class form from the primary Practice route. Keep the shared 30-minute deadline, existing 30/60 completion XP and daily reward qualification. Archive the former random extended-review IDs; preserve saved completions, snapshots, XP and in-flight attempts without mapping those legacy completions to another curated level.
+
+Stars, persistent personal bests, a new per-level attempt ledger, the proposed question-count/accuracy XP formula, daily question accumulation/cross-day replay changes and generated insights are deferred. Do not fabricate balanced later stages from the sign-heavy bank. Add future fixed, reviewed stages without a permanent maximum only when rules/control coverage and content evidence support their learning objectives.
+
+**Rationale:** The primary journey is clearer and honest about actual coverage, while topic exploration, daily activity and saved historical data remain available. Archived identifiers prevent accidental loss or reinterpretation of progress; the fixed active path avoids presenting random compositions as curated levels.
+
+**Alternatives considered:** Keep random extended sets as active guided levels; claim larger sets are harder; transfer old completion IDs to new definitions; remove access to Learn-topic practice; add stars/reward formula without explicit policy approval.
+
+**Consequences:** No storage version change is required. Existing first-five level IDs/question sets remain stable; the previous extended IDs remain recognized for normalization and saved results. A legacy completion is shown separately and is replayable only from a retained question snapshot. The current five-level path is an introductory foundation, not a complete syllabus. Content gaps and the next authoring sequence belong in [LEARNING_FRAMEWORK](LEARNING_FRAMEWORK.md); current rewards remain authoritative in [GAMIFICATION](GAMIFICATION.md).
+
+**Implementation:** Curated metadata and Practice-tab behavior are implemented locally. No new question content, star/personal-best schema, dependency, service or examination mode was added.
+
+**Related:** ADR-017, [current PRD](prd.md), [architecture](ARCHITECTURE.md), [roadmap](ROADMAP.md).
+
+## ADR-018: Proposed multi-mode assessment contracts and migration
+
+**Date:** 16 December 2026. **Status:** proposed architecture for owner review; preparation authorised, runtime implementation not approved by this decision.
+
+**Context:** The owner-supplied HMV source is structurally usable but lacks approved answers, explicit dataset/set identity, typed eligibility and reuse evidence. One active practice slot cannot represent independent mock sets safely.
+
+**Proposal:** One policy-driven engine with legacy practice adapter, isolated ephemeral demo, versioned set/dataset/configuration identities, ordered general media references, fail-closed publication evidence, mock edit/deferred-feedback/section policies and mode-specific active/history ownership. Preserve v1 practice/guided state, IDs/deadlines and snapshots through a reviewed future v2 migration. Use two distinct synthetic set fixtures before real examination integration.
+
+**Alternatives considered:** Separate runners/stores per mode; overwrite practice on mock entry; import raw JSON directly; force examination diagrams into sign IDs; apply 80% globally.
+
+**Consequences:** Rights, authoritative configuration, exact retention/finalization ledger and mock reward policies remain review gates. Proposed initial mock XP is zero. Raw inputs stay in the owner-selected location and outside runtime manifests. Targeted EAS exclusions are proposed separately from deferred dependency stabilisation.
+
+**Implementation status:** Contracts, migration, file-level sequence and acceptance design prepared in [EXAM_ENGINE](EXAM_ENGINE.md); no M4/M5 feature code, storage-v2 migration or source publication added. M3 / Issue #3 remains open.
+
+## ADR-020: Continuous Quick Play, performance and first-completion daily activity
+
+**Date:** 16 December 2026. **Status:** explicitly approved by the owner in three policy replies; implemented locally, validation in HANDOVER. Supersedes ADR-019's timer/reward/performance/daily deferrals, retaining its catalogue and legacy integrity decisions.
+
+**Context:** Quick Play must support continuous road learning for learners and existing drivers. The bank cannot yet justify balanced advanced stages, and new reward/timing policy needed explicit confirmation.
+
+**Decision:** Keep five immutable version-1 fixed foundation sets and archive old random review IDs. New guided attempts are untimed; save the level/objective/version and 5+5 reward-policy snapshot. First full submission earns `5 × questions + 5 × correct` once per stable level ID and unlocks irrespective of score. Track first/latest/best complete results, recorded attempt count, stars (<60%: 1; 60–79%: 2; 80%+: 3), latest correctness and the first mistake snapshot. Replays can improve best/stars but award no XP or daily credit.
+
+Daily +25 XP requires five questions accumulated only across first-time full guided completions; free practice and replays on any day do not count. Do not reconstruct daily credit or XP during migration. Preserve earned XP/badges, legacy timed attempts/deadlines/policies, preferences and snapshots. Keep bounded ordinary history, but retain performance and completed-attempt IDs separately. New or edited question content needs exact evidence eligibility; reviewed insight framework remains empty and after-level only.
+
+**Rationale:** Short learning sessions and correction-focused replay reward participation/performance without introducing an exam countdown, repeated reward farming or invented content. Explicit first-completion policy makes daily eligibility finite with today's small catalogue; communicate that honestly.
+
+**Alternatives considered:** Keep 30-minute/30–60 guided policy; award daily credit for later-day replays; infer all-time performance from missing history; replace existing levels with newly mixed definitions; populate advanced stages with random or provisional questions.
+
+**Consequences:** Additive normalized v1 fields and nullable guided deadlines preserve existing saves; old binaries are not guaranteed compatible with new saves on downgrade. Retained history seeds known performance only, not XP/completion/daily activity. Material content revisions need an identity/version review; completed IDs never earn another first-completion award. New ordinary full attempts still use 30/60 XP; insight-only rewards, points currency, new badges and mock rewards remain separate decisions.
+
+**Boundary:** No dependencies, backend, Drive sync, source moves/deletions, sign-catalogue changes, HMV publication or M2 fixes. The separate Test 1 assignment is retained; no actual exam runner is present in this checkout. No commit/push until owner review.
+
+**Related:** [learning](LEARNING_FRAMEWORK.md), [rewards](GAMIFICATION.md), [architecture](ARCHITECTURE.md), [assessment handoff](EXAM_ENGINE.md), [handover](HANDOVER.md).
+
+## ADR-021: Examination demo and provisional Test 1
+
+**Date:** 17 December 2026. **Status:** owner authorized a demo app with review before deployment; implemented locally, validation and remaining gates in HANDOVER. This supersedes ADR-018's runtime deferral and nested migration sketch, not its integrity/content-review principles. Earlier dated no-runtime statements describe their earlier checkpoints.
+
+**Same-day owner refinement:** preserve Test 1 as supplied and offer a demonstration before each available paper starts. Implement an optional preparation step, explicit paper/demo association, validated route context and return/start handoff. Do not start a new exam timer during preparation/demo; an existing paper's original deadline keeps running. All 34 supplied candidate sign images were confirmed byte-identical to archive counterparts; retain original inputs and use existing runtime assets rather than deleting source copies. This does not change storage v2, rewards or content-publication gates.
+
+**Context:** The requested Mock_Exam folder was absent; the owner confirmed the preserved Demo-Mock HMV source, requested Tests 1–6 per motorcycle/B/C objective, and clarified that examinations are available whenever learners feel ready. All 68 source answers remain unverified.
+
+**Decision:** Reuse a single AssessmentRunner, QuestionCard and answer/scoring primitives for practice/demo/mock with explicit mode policy. Prompt the examination code without changing the learning preference. Provide independent set/version mock saves, deferred feedback, editable answers until submission/expiry, section results and separate history. Demo is untimed and volatile. Both exam modes earn zero learning rewards and preserve unfinished Quick Play. Only the supplied 64-question HMV Test 1 and four-question source demo enter the development preview; other papers remain source-pending. A narrow four-question legacy interface demo supports the other codes without claiming class-specific coverage.
+
+Use additive storage v2 while retaining top-level practice ownership, original IDs/snapshots/deadlines and awards. Pin dataset/set/configuration/media identities, original illustration order and review flags. Keep a submitted-mock ID ledger beyond bounded history for stale-submission protection. Publication requires evidence; preview results always remain provisional. Review-before-deployment includes answer/category/applicability, current authoritative timing/targets, diagram/alt quality, reuse/attribution/privacy and bundle/upload scope. A development selection flag is not proof that statically imported assets are absent from production packaging.
+
+**Alternatives considered:** Gate papers by practice progress; duplicate Test 1 across codes; invent later sets; inherit Quick Play rewards; overwrite current practice; present inferred keys as verified; relocate source inputs; perform deferred dependency repairs.
+
+**Consequences:** Runtime behavior is reviewable locally without falsely clearing content or release gates. Planned six/code entries do not limit the registry or establish supplied datasets. Downgrade compatibility and long-term ledger retention are not guaranteed; current tooling/device/release gates remain open. No dependencies, backend, automatic Drive sync, original-source changes, ignore changes, Git writes or upload/deployment were performed.
+
+**Related:** [EXAM_ENGINE](EXAM_ENGINE.md), [architecture](ARCHITECTURE.md), [rewards](GAMIFICATION.md), [roadmap](ROADMAP.md), [handover](HANDOVER.md).

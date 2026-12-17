@@ -1,8 +1,12 @@
 import modules from '@/data/motorcycleModules.json';
-import type { CurrentTest, GamificationState, TestResult, UserProfile, VehicleType } from '@/types/models';
+import type { CurrentTest, DailyLearningActivity, GamificationState, QuickPlayPerformance, TestResult, UserProfile, VehicleType } from '@/types/models';
+import { normalizeQuickPlayPerformance } from '@/utils/quickPlayPerformance';
 import { isQuestion, isVehicleType, MAX_HISTORY, TEST_DURATION_MS } from '@/utils/testEngine';
+import { guidedLevelForAttempt, isGuidedLevelSnapshot } from '@/utils/quickPlayPath';
+import type { ExamState } from '@/types/assessments';
+import { normalizeExamState } from '@/utils/examPersistence';
 
-export type SavedState = {
+export type SavedState = ExamState & {
   onboardingCompleted: boolean;
   userProfile: UserProfile | null;
   selectedVehicleType: VehicleType;
@@ -10,6 +14,9 @@ export type SavedState = {
   currentTest: CurrentTest | null;
   gamification: GamificationState;
   completedModules: string[];
+  completedQuickPlayLevels: string[];
+  dailyLearningActivity: DailyLearningActivity;
+  quickPlayPerformance: Record<string, QuickPlayPerformance>;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -40,21 +47,41 @@ export function normalizeCurrentTest(value: unknown): CurrentTest | null {
       !value.answers.every((answer, index) => answer === null ||
         (Number.isInteger(answer) && answer >= 0 && answer < questions[index].options.length)) ||
       typeof value.category !== 'string' || !isVehicleType(value.vehicleType) ||
-      !Number.isFinite(value.startedAt) || !Number.isFinite(value.expiresAt) ||
-      (value.expiresAt as number) - (value.startedAt as number) !== TEST_DURATION_MS) return null;
-  return {
+      !Number.isFinite(value.startedAt) || !(
+        (Number.isFinite(value.expiresAt) && (value.expiresAt as number) - (value.startedAt as number) === TEST_DURATION_MS) ||
+        (value.expiresAt === null && value.guidedRewardPolicy === 'guided-performance-v1' &&
+          typeof value.guidedLevelId === 'string' && isGuidedLevelSnapshot(value.guidedLevelSnapshot, value.guidedLevelId, questions))
+      )) return null;
+  const test: CurrentTest = {
     id: value.id, category: value.category, vehicleType: value.vehicleType,
     questions: questions, answers: value.answers,
-    startedAt: value.startedAt as number, expiresAt: value.expiresAt as number,
+    startedAt: value.startedAt as number, expiresAt: value.expiresAt as number | null,
     currentIndex: Math.min(nonnegativeInteger(value.currentIndex), questions.length - 1),
   };
+  if (typeof value.guidedLevelId === 'string' && isGuidedLevelSnapshot(value.guidedLevelSnapshot, value.guidedLevelId, questions)) {
+    // A newer catalogue must not invalidate or relabel an older version's saved attempt.
+    test.guidedLevelId = value.guidedLevelId;
+    test.guidedLevelSnapshot = value.guidedLevelSnapshot;
+  } else if (typeof value.guidedLevelId === 'string' && guidedLevelForAttempt({ ...test, guidedLevelId: value.guidedLevelId })) {
+    test.guidedLevelId = value.guidedLevelId;
+  }
+  if (test.guidedLevelId && value.guidedRewardPolicy === 'guided-performance-v1') test.guidedRewardPolicy = value.guidedRewardPolicy;
+  return test;
 }
 
 export function normalizeSavedState(value: unknown): SavedState {
   const state = isRecord(value) ? value : {};
   const game = isRecord(state.gamification) ? state.gamification : {};
   const history = Array.isArray(state.testHistory) ? state.testHistory.filter(validResult) : [];
+  const activity = isRecord(state.dailyLearningActivity) ? state.dailyLearningActivity : {};
+  const completedQuickPlayLevels = Array.isArray(state.completedQuickPlayLevels)
+    ? [...new Set(state.completedQuickPlayLevels.filter((id): id is string => typeof id === 'string' && /^qp-[a-zA-Z0-9_-]+$/.test(id)))] : [];
+  const quickPlayPerformance = normalizeQuickPlayPerformance(state.quickPlayPerformance, history.slice(0, MAX_HISTORY));
+  const levelIds = Array.isArray(activity.levelIds) ? [...new Set(activity.levelIds.filter((id): id is string =>
+    typeof id === 'string' && completedQuickPlayLevels.includes(id) &&
+    Object.values(quickPlayPerformance).some(level => level.levelId === id)))] : [];
   return {
+    ...normalizeExamState(state),
     onboardingCompleted: state.onboardingCompleted === true,
     // Older installations completed onboarding before profile selection existed.
     userProfile: state.userProfile === 'driver' ? 'driver' :
@@ -65,10 +92,21 @@ export function normalizeSavedState(value: unknown): SavedState {
         result.questions.length === result.totalQuestions && result.questions.every(isQuestion) ? result.questions : undefined;
       const answers = questions && Array.isArray(result.answers) && result.answers.length === questions.length &&
         result.answers.every((a, i) => a === null || (Number.isInteger(a) && a >= 0 && a < questions[i].options.length)) ? result.answers : undefined;
-      return { ...result, weakAreas: strings(result.weakAreas), durationSeconds: Number.isSafeInteger(result.durationSeconds) && result.durationSeconds! >= 0 ? result.durationSeconds : undefined, questions: answers ? questions : undefined, answers };
+      const guidedLevelSnapshot = answers && isGuidedLevelSnapshot(result.guidedLevelSnapshot, result.guidedLevelId, questions!)
+        ? result.guidedLevelSnapshot : undefined;
+      return { ...result, guidedLevelSnapshot, weakAreas: strings(result.weakAreas), durationSeconds: Number.isSafeInteger(result.durationSeconds) && result.durationSeconds! >= 0 ? result.durationSeconds : undefined, questions: answers ? questions : undefined, answers };
     }),
     currentTest: normalizeCurrentTest(state.currentTest),
+    dailyLearningActivity: {
+      date: typeof activity.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(activity.date) && Number.isFinite(Date.parse(activity.date)) ? activity.date : null,
+      levelIds,
+      questionCount: levelIds.reduce((count, id) => count + Object.values(quickPlayPerformance).find(level => level.levelId === id)!.firstResult.totalQuestions, 0),
+    },
+    quickPlayPerformance,
     completedModules: strings(state.completedModules).filter((id) => modules.modules.some((module) => module.id === id)),
+    // Keep future/archived stable IDs even if this app version lacks their catalogue.
+    // No 100-result cap: a growing learning path must not forget earlier awards.
+    completedQuickPlayLevels,
     gamification: {
       xp: nonnegativeInteger(game.xp), streak: nonnegativeInteger(game.streak),
       badges: strings(game.badges),

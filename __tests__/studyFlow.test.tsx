@@ -5,7 +5,7 @@ import StudyCategoryScreen from '@/app/study/[id]';
 import PracticeScreen from '@/app/(tabs)/practice';
 import { useAppStore } from '@/store/useAppStore';
 import { normalizeSavedState } from '@/utils/persistedState';
-import { getQuestionPool, questionBank } from '@/utils/testEngine';
+import { questionBank } from '@/utils/testEngine';
 
 const mockRouter = { push: jest.fn(), replace: jest.fn(), dismissTo: jest.fn() };
 let mockParams: { id?: string; category?: string } = {};
@@ -56,7 +56,7 @@ test('Home reflects the saved vehicle route and pathways leave preferences intac
   expect(mockRouter.push).toHaveBeenCalledWith('/(tabs)/study');
   await act(() => { useAppStore.getState().setVehicleType('code1'); });
   expect(screen.getByText('Motorcycle · Learner Code 1')).toBeTruthy();
-  expect(screen.getByText('Drivers')).toBeTruthy();
+  expect(screen.getByText('Drivers Preview')).toBeTruthy();
   await fireEvent.press(screen.getByText('Explore Driver Preview'));
   expect(mockRouter.push).toHaveBeenLastCalledWith('/drivers-preview');
   expect(useAppStore.getState().selectedVehicleType).toBe('code1');
@@ -96,9 +96,10 @@ test('the sign library shows illustrated entries and hands off the same topic to
 test('practice opened from a study topic starts with that topic’s questions', async () => {
   mockParams = { category: 'road_signs' };
   await render(<PracticeScreen />);
-  expect(screen.getByText(`${getQuestionPool('road_signs').length} questions available in this category.`)).toBeTruthy();
-  await fireEvent.press(screen.getByText('Start practice'));
+  expect(screen.getByText('10 questions available for this set. Every set keeps the same 30-minute deadline, including time away.')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Start Road Signs practice'));
   expect(useAppStore.getState().currentTest?.category).toBe('road_signs');
+  expect(useAppStore.getState().currentTest?.questions).toHaveLength(10);
   expect(useAppStore.getState().currentTest?.questions.every((question) => question.category === 'road_signs')).toBe(true);
 });
 
@@ -107,10 +108,10 @@ test('an already-mounted practice screen accepts a new topic and ignores unknown
   const view = await render(<PracticeScreen />);
   mockParams = { category: 'vehicle_controls' };
   await view.rerender(<PracticeScreen />);
-  expect(screen.getByText('2 questions available in this category.')).toBeTruthy();
+  expect(screen.getByText('2 questions available for this set. Every set keeps the same 30-minute deadline, including time away.')).toBeTruthy();
   expect(useAppStore.getState().currentTest?.id).toBe(id);
   mockParams = { category: 'unknown-topic' };
   await view.rerender(<PracticeScreen />);
-  expect(screen.getByText('2 questions available in this category.')).toBeTruthy();
+  expect(screen.getByText('Guided Quick Play')).toBeTruthy();
   expect(useAppStore.getState().currentTest?.id).toBe(id);
 });

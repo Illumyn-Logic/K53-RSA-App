@@ -41,6 +41,11 @@ export default function ProgressScreen() {
         ListHeaderComponent={<View style={styles.header}>
           <Text style={styles.title}>Your progress</Text>
           <Card>
+            <Text style={styles.section}>Mock examinations</Text>
+            <Text style={styles.body}>Paper results are kept separately from Quick Play scores, XP and learning recommendations.</Text>
+            <Button title="Open examination history" variant="outline" onPress={() => router.push('/exams')} />
+          </Card>
+          <Card>
             <Text style={styles.value}>{game.xp} XP</Text>
             <Text style={styles.body}>Current streak: {streak} days</Text>
             <Text style={styles.body}>{game.badges.length ? 'Badges: ' + game.badges.join(', ') : 'Complete daily Quick Play activities to build your streak.'}</Text>
@@ -70,7 +75,7 @@ export default function ProgressScreen() {
           <Button title="Privacy and app information" variant="outline" onPress={() => router.push('/about')} />
           {resetMessage && <Text accessibilityRole="alert" style={styles.body}>{resetMessage}</Text>}
           {confirmReset ? <>
-            <Text style={styles.body}>Delete test history, saved practice, XP, streaks and module completion? This cannot be undone.</Text>
+            <Text style={styles.body}>Delete practice and examination history, saved attempts, XP, streaks and module completion? This cannot be undone.</Text>
             <Button title={resetting ? 'Deleting progress...' : 'Delete learning progress'} disabled={resetting} onPress={() => { void deleteProgress(); }} />
             <Button title="Cancel" disabled={resetting} variant="outline" onPress={() => setConfirmReset(false)} />
           </> : <Button title="Reset learning progress" variant="outline" onPress={() => setConfirmReset(true)} />}

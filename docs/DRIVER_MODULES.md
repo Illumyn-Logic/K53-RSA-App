@@ -1,10 +1,10 @@
 # Drivers pathway and module framework
 
-**Purpose:** authoritative practical-learning direction and preview boundary. **Reviewed:** 15 December 2026. **Baseline:** `v1/dev` HEAD `2aa9f16` plus local UI/UX implementation. **Status:** preview implemented/tested locally; real practical training, assessments and reports are future functionality. Related: [PRD](prd.md), ADR-010/015 in [decisions](DECISIONS.md), [learning framework](LEARNING_FRAMEWORK.md).
+**Purpose:** authoritative practical-learning direction and preview boundary. **Reviewed:** 16 December 2026. **Baseline:** `v1/dev` HEAD `8980ac8` plus pending refinements. **Status:** existing preview preserved and regression-tested; real practical training, assessments and reports are future functionality. Related: [PRD](prd.md), ADR-010/015 in [decisions](DECISIONS.md), [learning framework](LEARNING_FRAMEWORK.md).
 
 ## Implemented preview versus future journey
 
-Home's full Drivers action is disabled Coming soon. A separate **Explore Driver Preview** link opens [app/drivers-preview.tsx](../app/drivers-preview.tsx). Users must choose motorcycle, light motor vehicle or heavy motor vehicle before previews appear. The selection is local component state, does not overwrite the primary preference and resets on remount.
+Home labels full practical driver learning Coming soon and offers **Explore Driver Preview**, opening [app/drivers-preview.tsx](../app/drivers-preview.tsx). The 16 December refinement removes a redundant disabled Home button while preserving that unavailable full-product status. Users must choose motorcycle, light motor vehicle or heavy motor vehicle before previews appear. The selection is local component state, does not overwrite the primary preference and resets on remount.
 
 The page provides descriptive placeholders and an illustrative sample report only. It has no practical module-completion state, scored observations, instructor identity, certification, readiness result or rewards. It never calls progress/assessment store actions and preserves saved Quick Play. Existing [motorcycle reading modules](../app/motorcycle.tsx) remain authored learning content with their separate historical reading rewards; they are not this isolated preview.
 
@@ -48,6 +48,6 @@ A proposed real report should eventually include vehicle class/configuration, mo
 
 Before publishing practical instructions, manoeuvre diagrams or assessment criteria, verify current authoritative South African sources, establish reuse rights and obtain appropriate instructor review. Define safe instructional boundaries and vehicle-specific exceptions. No official procedure is asserted by the present placeholders.
 
-Driver Preview isolation was checked in unit/browser review on 15 December, including class-specific display and unchanged persisted state. Physical-device/accessibility review remains pending. This is distinct from **examination demonstration**, the future learner assessment mode governed by [EXAM_ENGINE](EXAM_ENGINE.md), and from M5 mock tests.
+Driver Preview isolation was checked in unit/browser review on 15 December, including class-specific display and unchanged persisted state. Physical-device/accessibility review remains pending. This is distinct from **examination demonstration**, the implemented learner assessment demonstration governed by [EXAM_ENGINE](EXAM_ENGINE.md), and from M5 mock tests.
 
 Open decisions: verified class/configuration applicability; learning objectives and safety review; evidence/completion criteria; instructor workflow, report ownership and privacy; integration with educational rewards; migration/versioning; and release scope. No backend, accounts, real practical assessment or new reward policy is authorised by this documentation assignment. Status belongs in [ROADMAP](ROADMAP.md).

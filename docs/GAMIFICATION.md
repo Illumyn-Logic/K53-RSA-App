@@ -1,59 +1,62 @@
 # Educational engagement and rewards
 
-**Purpose:** authoritative current reward rules, integrity boundaries and unresolved economy. **Reviewed:** 15 December 2026. **Baseline:** `v1/dev` HEAD `2aa9f16` plus local UI/UX implementation. **Status:** current activity-based daily behaviour is implemented/tested locally; the long-term economy remains open. Related: ADR-013/014 in [decisions](DECISIONS.md), [PRD](prd.md), [assessment engine](EXAM_ENGINE.md).
+Examination boundary updated **17 December 2026** (ADR-021): demo/mock start, answers, submission and replay earn **zero** XP, stars, daily questions, streak or badge credit. Their separate state never alters Quick Play awards/performance; the rules below remain unchanged.
 
-## Objectives and actual state
+**Authority:** current reward policy. **Reviewed:** 16 December 2026, `v1/dev` HEAD `8980ac8` plus local changes. **Status:** owner-approved continuous-learning policy implemented locally; validation in [HANDOVER](HANDOVER.md). ADR-020 supersedes ADR-019's timer/reward/performance deferrals. The wider economy remains provisional.
 
-Encourage consistent participation, revision and learning without replacing educational evidence with game mechanics. XP, reading completion and badges are not official pass results, practical assessment or competence certification.
+## Purpose and distinctions
 
-[GamificationState](../types/models.ts) contains `xp`, `streak`, `badges: string[]` and `lastActiveDate: string | null`. Module IDs are stored separately in `completedModules`. There is no persistent level, per-award date, award/activity relation or typed future-achievement registry. Home derives level as `floor(xp / 250) + 1`, in-level XP as `xp % 250` and the next-level distance as `250 - xp % 250`.
+Quick Play supports continuous road learning and refreshers for learners and existing drivers. Guided progression levels, accumulated XP, Home's derived XP level (`floor(xp / 250) + 1`), performance stars, achievement badges and daily streaks are distinct. No separate spendable points, shop, purchases, lives, XP deductions, leaderboard or forced check-in is implemented. Scores are educational, not official examination pass rules or certification.
 
-## Practice and module rewards
+## Completion XP and timing
 
-[submitTest()](../store/useAppStore.ts) awards **60 XP** at/above the 80% practice goal and **30 XP** below it, once per submitted attempt. This existing practice-submission reward is separate from daily eligibility: a short or partially answered submission can still receive normal practice XP. Abandonment creates no result or reward. Practice history is capped at 100; lifetime XP is retained until a confirmed reset.
+[practiceRewards.ts](../utils/practiceRewards.ts) owns named configurable constants; the [store](../store/useAppStore.ts) applies them atomically at submission.
 
-[completeModule(id)](../store/useAppStore.ts) validates an existing authored motorcycle module and rewards each ID once. The UI action is “Mark as read”; it is not a verified practical completion.
-
-| Existing module ID | XP |
+| Activity | XP and progression |
 | --- | --- |
-| `pretrip` | 100 |
-| `starting` | 120 |
-| `lane-change` | 140 |
-| `turning-left` | 150 |
-| `turning-right` | 150 |
-| `traffic-signals` | 130 |
-| `emergency-stop` | 180 |
+| New guided first full submission | `5 × question count + 5 × correct answers`; next level unlocks regardless of score |
+| Empty/partial submission or abandonment | 0 completion XP, no unlock, no stars/daily credit; submitted partial results remain reviewable |
+| Completed-level replay, including a later day | 0 completion/accuracy XP and 0 daily credit; personal best and correction records may improve |
+| Free topic practice from Learn | Existing 30 XP below / 60 XP at the 80% practice target for a fully answered submission; no daily credit or guided advancement |
+| Historical timed guided attempt without the new reward policy | Original 30/60 completion policy on its first full completion; deadline preserved; replay remains 0 |
+| Daily target | Separate +25 XP, once per eligible local submission day |
+| Driver Preview / examination demonstration / mock examination | No XP, progression or examination-history effect |
 
-Values come from [motorcycleModules.json](../data/motorcycleModules.json). Do not delete authored learning modules while cleaning dependencies.
+Examples: 1/1 correct = 10 XP; 1/2 = 15; 2/3 = 25; 3/5 = 40; 5/5 = 50; 8/10 = 90. Both completion and accuracy components are paid once per stable level ID. Replays cannot earn retroactive accuracy XP. A changed content version cannot repay an already completed ID.
 
-## Daily Quick Play: implemented defaults, provisional economy
+New curated guided attempts persist `guidedRewardPolicy: guided-performance-v1` and `expiresAt: null`; they have no countdown or automatic expiry. Free topic practice, archived random replays and already-saved timed attempts retain their exact 30-minute deadlines. Late answers are rejected for timed attempts; a fully answered historical timed attempt can still finalize later under its original completion policy. No background finalization worker is added. Existing XP, awards and historical results are never recalculated or reduced.
 
-[dailyActivity.ts](../utils/dailyActivity.ts) owns named starting defaults: **`DAILY_MIN_ANSWERS = 5`** and **`DAILY_BONUS_XP = 25`**. They are implemented configuration constants, not permanently approved product values. The new documentation brief's “proposed daily Quick Play” describes a policy already implemented locally under the preceding UI/UX assignment; no second reward mechanism is proposed here.
+## Personal best, stars and corrections
 
-1. Home opens mixed Quick Play configured for five questions; any qualifying Quick Play category/mixed set can satisfy the daily activity.
-2. The set must have at least five selected questions, **every selected question answered**, and be submitted. Five answers in a six-question incomplete submission do not qualify. Correctness is not required for activity credit.
-3. The first qualifying submission on a new local calendar day adds 25 XP alongside normal practice XP: 55 or 85 total. Further same-day sets keep normal practice XP only.
-4. [localDateKey / calendarDayDifference](../utils/dates.ts) compare calendar dates, not rolling 24-hour intervals. The submission day is used, including an attempt started the previous day. Dates at/before the previous reward cannot receive another daily bonus.
-5. Consecutive rewarded days increment the stored streak; a gap resets the next qualifying streak to one. Home/Progress display zero active days when the last rewarded day is older than yesterday, without deleting the historical stored counter immediately.
-6. Existing streak thresholds award stored `Streak 3` at three days and `Road Legend` at seven, once each. Historical awards remain valid after gaps.
+A fully answered curated guided submission earns 1 performance star below 60%, 2 at 60–79%, or 3 at 80–100%. Stars do not gate advancement. The persisted best score determines best stars; a lower replay does not reduce them. Partial submissions receive no stars or performance completion count. Archived random reviews remain historical records, without curated performance stars or new daily credit.
 
-Opening the app, pressing the setup button, revealing a lesson or reading without submission grants no daily reward. Short/partial sets, saved-but-unsubmitted attempts and abandonment grant none. Rules/controls sets remain available even though their current small pools cannot reach five; setup explicitly explains that limitation.
+[quickPlayPerformance.ts](../utils/quickPlayPerformance.ts) maintains a per-level/version record: first/latest/best full result snapshots, distinct completed-attempt IDs, recorded completion count, latest question answers/correctness and the first incorrect-answer snapshot. A later correct answer preserves the original mistake. Ordinary history retains the latest 100 results; performance summaries and first-mistake snapshots survive history clearing/eviction until confirmed progress reset. This is not unlimited full attempt-history retention or a mastery measure.
 
-## Expiry, duplication and restoration
+Existing complete guided snapshots can seed performance records from retained history without awarding XP or inferring new level completions. `historyBasis` distinguishes retained-history evidence from tracking started now; missing older attempts are never invented. Replays retain the same fixed level questions/objective. Original level IDs/versions are immutable; material changes require a reviewed identity/version strategy.
 
-The runner retains the absolute 30-minute deadline, rejects late answers and finalizes on focused/foreground expiry or when an expired attempt is reopened. There is no background finalization worker. **The current daily helper has no additional submission-before-expiry test:** a fully answered qualifying attempt may earn the bonus when finalized after expiry, on that submission's local day. An expired incomplete attempt does not qualify. Whether to require same-day answering or stricter completion timing is an unresolved product decision, not behaviour to silently change in documentation.
+## Daily first-completion activity
 
-Submission updates result history, active clearing and rewards in one Zustand update. No active/stale attempt can submit another active attempt; repeated submissions return the retained result without new reward. A restored active ID already in retained history is cleared without another reward. Daily date guards prevent a second bonus even across repeat activities. This is local integrity logic, not server-attested or cryptographic progress validation.
+The owner explicitly approved **five questions accumulated only across first-time guided completions**. For example, levels of 1 + 2 + 3 questions produce six qualifying questions and one 25 XP bonus. Every selected question must be answered and submitted; correctness is not required. Each stable level contributes once on its first-completion local day.
 
-Persistence stays at storage version 1; no fields were added for this feature. [normalizeSavedState](../utils/persistedState.ts) preserves valid historical XP, badge strings, streak/date, saved attempts and snapshots. Hydration does not replay history. A same-day historical tap check-in still blocks another daily bonus; a valid old unfinished attempt can qualify when completed/submitted under the new rule. No historical reward is retroactively converted into a new assessment record.
+`dailyLearningActivity` stores the local date, credited level IDs and actual question total. Submission updates completion IDs, performance, daily credit and rewards together. Same-day duplicates, replays on any day, free practice, partial/abandoned attempts and opening the app contribute nothing. Hydration does not rebuild daily credit from old history. Normalization checks credited IDs against saved completion/performance evidence and derives their count rather than trusting a malformed total.
 
-Confirmed reset clears learning records/rewards/modules while preserving onboarding/profile/primary vehicle. Storage reset failures are reported; see [architecture](ARCHITECTURE.md). Device-clock policy beyond current no-backdated-bonus protection remains a review item.
+A previous same-day reward blocks another bonus, including legacy tap rewards. Backdated activity cannot issue another bonus. Consecutive rewarded calendar days increase the streak; a gap resets the next qualifying streak to one. Existing `Streak 3` and `Road Legend` badges remain at three/seven rewarded days, preserving historical awards. Home/Progress show zero active streak after a gap without deleting stored history.
+
+Home's daily action now opens the curated path; the earlier `daily=1` link no longer creates a random daily set. Topic practice remains open from Learn. With only five available levels, first-completion daily eligibility is finite; after catalogue completion the app states that reviewed additions are needed for further daily credit. Replay/learning remains open, with no penalty or promise of endlessly renewable daily rewards.
+
+## Persistence, duplication and reset
+
+Storage remains `k53-app-store`, version 2, with additive examination fields and explicit normalization of additive fields and nullable guided deadlines. Valid older numeric deadlines, stable question IDs, saved answers, legacy random review IDs, XP, badges, streaks and vehicle preferences survive. New untimed saves require the new policy and a valid level snapshot; arbitrary untimed free attempts are rejected. Older binaries are not guaranteed to retain new fields/untimed attempts on downgrade.
+
+Retained-result checks and the guided completed-attempt ledger prevent duplicate/stale/restored submissions from repeating awards or performance counts, including after ordinary history clearing. Unknown saved level versions retain valid snapshots but cannot turn into free-practice completion XP or new curated achievements. Completion IDs have no former 100-entry cap and retain unavailable/future stable IDs. Confirmed reset clears learning/reward/performance/daily data while preserving setup/profile/vehicle; storage failures remain visible.
+
+Motorcycle reading modules retain their existing once-only authored rewards. New insight-only activity/rewards, new badge conditions, mock reward policy and any future separate points purpose require separate decisions.
 
 ## Achievement registry: artwork versus eligibility
 
 Artwork IDs below resolve through the [kit registry](../assets/K53-RSA-Icon-Kit/iconAssets.ts); they do not invent new persisted award IDs. [BadgeGallery](../components/BadgeGallery.tsx) uses these display names and explicit status labels.
 
-Presentation distinguishes four states: earned, locked, proposed and unavailable. Mock badge concepts use unavailable until reviewed mock modes exist. Proposed concepts do not imply an award rule.
+The gallery groups earned achievements first, implemented available-to-earn awards second, and ten upcoming concepts behind an explicit show/hide button. Individual badges retain earned/locked/proposed/unavailable text and accessibility states. Only earned awards use full-colour earned styling. Mock concepts remain unavailable and proposed concepts do not imply an award rule.
 
 | Concept | Artwork ID | Persisted award / eligibility | Availability |
 | --- | --- | --- | --- |
@@ -72,7 +75,7 @@ Presentation distinguishes four states: earned, locked, proposed and unavailable
 
 The two art mappings preserve original stored names and meanings; unknown existing badge strings remain visible. Do not infer an award from module counts, percentages or the existence of artwork.
 
-A future approved registry should define stable award ID, display name, description, asset, eligibility, availability and related activity, with an award date/activity reference when the schema supports them. Those fields are not current persisted data. Do not manufacture dates or criteria for old awards.
+A future approved registry should define stable award ID, display name, description, asset, eligibility, availability and related activity, with an award date/activity reference when the schema supports them. Those fields are not current persisted data. Do not manufacture dates or criteria for old awards. Proposed review framework: knowledge awards need objective coverage and reviewed evidence; mock awards need eligible finalized mock results/configuration; class awards need reviewed class-specific coverage. Keep Road Ready non-certifying and withheld until its meaning and evidence are approved. No permanent question/score thresholds or new award IDs are assigned by this proposal.
 
 ## Integrity, evidence and open decisions
 
@@ -80,4 +83,4 @@ Examination demonstration and Driver Preview must never award XP/mastery, alter 
 
 The 15 December implementation run passed 108 tests across 12 suites, with 100% daily-helper coverage, including insufficient/partial/abandoned activity, repeated/restored submissions, historical dates/badges, hydration and calendar transitions. Browser submission/reload also confirmed 55 XP for a synthetic below-target qualifying attempt. A fully answered late-expiry finalization is described from code inspection, not claimed as a separately exercised browser scenario. See [readiness](PRODUCTION_READINESS.md) and [handover](HANDOVER.md) for dated limits.
 
-Open decisions: final XP/level/streak economy, configurable values exposed to users or retained in code, timing/date qualification, future achievement thresholds and identity, evidence needed for knowledge badges, mock reward policy and compatible award metadata. No new thresholds or backend are approved by this document.
+Open decisions: final economy/point purpose, new achievement evidence and thresholds, mock rewards, and insight-only activity/rewards. The owner approved untimed new guided attempts, the 5+5 formula, personal best/stars and first-completion-only daily accumulation on 16 December; cross-day replay credit was rejected. The dated validation paragraph above describes its original policy, not current behavior.

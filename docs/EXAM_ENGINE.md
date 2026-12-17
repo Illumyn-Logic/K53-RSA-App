@@ -1,113 +1,79 @@
-# Assessment engine: current behavior and proposed extensions
+# Assessment engine and mock examinations
 
-Updated: 14 December 2026 against working `v1/dev` HEAD `2aa9f16` plus local UI/UX changes. **Only practice mode is implemented**, presented as Quick Play. Test / Mock Examination is an honest Coming soon entry. One reusable engine supporting demo/practice/mock is accepted direction (ADR-002); full assessment work remains deferred under M3 / Issue #3.
+Updated: **17 December 2026**, `v1/dev` HEAD `8980ac8` plus preserved local changes. **Status:** shared practice/demo/mock behavior implemented locally; deployment and learner publication remain blocked on review. [HANDOVER](HANDOVER.md) records actual validation; [ADR-021](DECISIONS.md#adr-021-examination-demo-and-provisional-test-1) records owner authorization. Earlier contracts and the nested migration sketch are retained as a [historical proposal](review/refinement-2026-12-16/assessment-architecture-proposal.md), not a second active specification.
 
-Documentation reviewed 15 December 2026. **Purpose:** authoritative assessment contracts and mode boundaries. **Status:** existing practice described from code; new modes/set/configuration schemas are proposals pending M3 review. M4 examination demonstration and M5 multiple mocks remain future implementation. Related: [PRD](prd.md), [gamification](GAMIFICATION.md), [decisions](DECISIONS.md).
+## Owner decisions and availability
 
-## Product terminology and technical identities
+The owner confirmed `data/Demo-Mock/` as the intended Test 1 input, requested target-code selection and Tests 1–6 for each motorcycle/light/heavy objective, and clarified that papers are available whenever learners feel ready. Exams have no progression lock, XP, stars, streak credit or game requirements. The owner authorized a demo app with content review **before deployment**; this does not verify provisional answers or grant reuse rights.
 
-| Term | Relationship / status |
-| --- | --- |
-| Quick Play | User-facing name for the implemented educational practice engine; not a new mode/schema |
-| Topic practice | Category/mixed configuration within Quick Play today; arbitrary lesson/subtopic filtering remains future |
-| Daily Quick Play | Five-question mixed setup entry and submission-based reward qualification; not a separate engine or attempt type |
-| Test — Mock Examination | Unavailable entry in Practice today; future mock mode, not a relabelled immediate-feedback set |
-| Examination demonstration | Future guided learner-assessment mode, with no XP/mastery/examination-history impact |
-| Driver Preview | Implemented practical-pathway presentation only; unrelated to examination demonstration or mock mode |
-| Examination set | Future independent identified/versioned definition of reviewed content and configuration; not a mode or attempt |
-| Assessment configuration | Future versioned composition/timing/scoring/eligibility policy; current practice only has its fixed deadline/goal |
-| Attempt / result | One taking/submitting activity and its snapshots; current `CurrentTest`/`TestResult` lack mode/set/configuration versions |
+Only HMV Test 1 is supplied. The 18 selector entries represent the owner's planned six papers per code; they are not 18 datasets. Other papers remain disabled as Not yet added. Six is not an engine limit. The interface demonstration uses four existing published practice questions for Codes 1/2; heavy development sessions use the source's four demonstration questions. No second real paper or class-specific content was invented.
 
-All future learner assessment modes extend the same architecture. The Drivers module/report proposal belongs in [DRIVER_MODULES](DRIVER_MODULES.md), not this assessment contract.
+Learner Code 1 is motorcycle, Code 2 is light and Code 3 is heavy; driving Code B/C objectives are separate terminology. Existing `code1/code8/code10` storage IDs remain unchanged; not all heavy learners are pursuing Code 10. See [official learner categories](https://www.gov.za/services/driving-licence/apply-learners-licence) and [driving categories](https://www.gov.za/services/driving-licence/apply-driving-licence). Class claims in this particular source still require review.
 
-## Existing engine
+## Routes and shared runner
 
-The [models](../types/models.ts), [test engine](../utils/testEngine.ts), [store](../store/useAppStore.ts), [normalizer](../utils/persistedState.ts), [runner](<../app/test/[id].tsx>), [QuestionCard](../components/ui/QuestionCard.tsx) and [results](../app/test/results.tsx) form the current practice flow. [ARCHITECTURE](ARCHITECTURE.md) describes its data flow in detail.
+Practice opens [the examination selector](../app/exams/index.tsx) at `/exams`. Every fresh visit prompts a code; this choice does not change the saved learning preference. The selected code lists its papers, demonstration and separate examination history. Starting needs no practice completion. Resume retains answers, position and the original deadline; explicit restart discards only that paper's saved attempt.
 
-Current invariants are one active slot, full question snapshots, category-based selection from a shared bank, a fixed 30-minute interval, immediate feedback, locked answers, percentage scoring and duplicate-safe rewards/results. The 80% target is educational. Persisted vehicle values remain `code8`, `code10`, `code1`; the UI distinguishes learner Codes 2, 3 and 1.
+**17 December follow-up:** opening an available paper now shows a preparation step with its question count/timing and an optional demonstration. Learners can skip the demonstration and start the full paper directly. HMV Test 1 uses its four source demonstration questions; future supplied papers can name their own versioned demonstration, otherwise using the existing interface demo. Missing papers stay unavailable. No timed attempt exists until the full-paper Start action. Demo completion offers Start/Resume for that same paper; demo exit returns to its preparation. A saved paper's deadline continues during demonstration, and resume never replaces its answers or deadline.
 
-There are no mode, dataset/configuration-version or section-result fields. `isQuestion()` validates structure/sign references, not editorial eligibility. The renderer supports a single sign illustration, including legacy signal-phase exceptions; it does not resolve arbitrary extracted examination diagrams.
+Paper/version navigation context is validated against the catalogue, selected learner code and actual demonstration identity before offering a return/start action. It is route context only, not persisted examination state or a storage migration. Invalid/unavailable/mismatched return links cannot create a paper or enable pending content. A normal fresh examination visit still prompts for a code; a validated demonstration return restores its explicit paper/code without changing the learning preference.
 
-The scoped UI/UX assignment adds daily qualification inside atomic `submitTest()` without changing attempts/results or storage version 1. [GAMIFICATION](GAMIFICATION.md) owns current defaults, qualification, expiry, restoration and historical reward rules; ADR-013 records the decision. Future demonstration must explicitly exclude practice/daily rewards; mock reward policy remains unresolved. Driver Preview calls no progress actions.
+[The examination route](<../app/exams/[id].tsx>) and [practice route](<../app/test/[id].tsx>) both use [AssessmentRunner](../components/assessment/AssessmentRunner.tsx), shared [QuestionCard](../components/ui/QuestionCard.tsx) and [answer transition/scoring helpers](../utils/assessmentCore.ts). Mode policy controls editing, feedback, timing and finalization. This extends the existing architecture without adding another package, backend or reward engine.
 
-## Accepted mode requirements
-
-| Policy | Demonstration: proposed | Practice: implemented, preserve | Mock: proposed |
+| Policy | Practice | Demonstration | Mock examination |
 | --- | --- | --- | --- |
-| Purpose | Explain interface and navigation with approved examples | Learn with immediate explanations | Timed assessment with deferred review |
-| Correctness disclosure | Guided behavior to be agreed in design | Immediate explanation and correct-answer state | Hidden until submission, including accessibility labels and colors |
-| Answer editing | Guided behavior to be agreed | Answer locks after feedback | Editable before submission, blocked after expiry/submission |
-| Timing | No official exam-time claim; design pending | Absolute 30-minute deadline | Approved configuration and absolute deadline |
-| Statistics/rewards | No XP, mastery or examination-history effect | Existing progress and reward behavior | Statistics distinguishable from practice; reward policy unresolved |
-| Entering mode | Preserve unfinished practice | Confirm replacement of unfinished practice | Preserve unfinished practice |
-| Exit/results | Finish, restart or move on without polluting learning records | Saved result snapshots and answer review | Submission, section results and subsequent answer review |
+| Answers | Lock after immediate feedback | Editable; feedback after submission | Editable until deadline/submission; deferred feedback |
+| Timing | New guided untimed; free/legacy retain 30 minutes | Untimed | Versioned configuration, absolute deadline |
+| Exit | Saves active practice | Discards volatile demonstration | Saves independent paper; deadline continues |
+| History | Existing practice/performance records | None; result exists only in memory | Separate bounded mock history |
+| Rewards | [GAMIFICATION](GAMIFICATION.md) | Zero | Zero |
 
-The state model must preserve practice when entering another mode. A mode switch cannot simply overwrite today's `currentTest`. Separate active slots versus another preservation mechanism remains an architecture decision; no storage schema is approved here.
+The active examination view is masked: correct answer, explanation and review keys are omitted before passing it to answer controls. A client-only offline bundle necessarily contains source keys; this is presentation isolation, not proctoring or a secure examination service. Answer-status review shows answered/unanswered states only. Mock submission always asks for confirmation; unanswered questions count as zero. Focus/foreground expiry finalizes the original saved paper without extending time. No background task or trusted clock service is claimed.
 
-## Multiple mock tests and exam sets
+[Results](../app/exams/results.tsx) show section totals, targets and saved answer comparisons. An overall percentage cannot override a failed required section. Preview outcomes always say Provisional, even with all source suggestions matched. Review is paged one question at a time with an unanswered/mismatched filter, source IDs/pages, original illustrations and supplemental sign links. Demonstration results never become mock statistics.
 
-The owner clarified that the shared engine must support **multiple mock tests/exam sets**, with two possible initial sets and no fixed limit of one or two. A mode identifies behavior (demo/practice/mock), an exam-set definition identifies reviewed questions and configuration, and an attempt records a learner taking that set. All sets use the reusable engine.
+## Actual contracts, identity and validation
 
-The proposed design must provide stable set identity and version, learner-category eligibility, content/review status and configuration per set. Learners must be able to select an eligible set and resume the correct saved attempt. Question identity must remain unambiguous across source datasets; answers and results must retain the selected set/version and snapshots so adding or revising another set cannot alter them. Mock statistics should support identifying the set while remaining distinguishable from practice statistics. Registry/schema/UI details require architecture review.
+[types/assessments.ts](../types/assessments.ts) owns the runtime contracts. [examEngine](../utils/examEngine.ts) validates definitions, snapshots, publication evidence, option bounds, categories, eligibility, timing, section counts, required targets and registered media before starting.
 
-`hmv-test-01.json` is one provisional source set. A second set has not been supplied; support for multiple sets does not authorise fabrication or duplication of content to meet a numeric target.
+- Question identity is the JSON tuple `[datasetId, datasetVersion, questionId]`; set identity is `[setId, version]`. Option IDs and source IDs are retained alongside the existing numeric answer-control index.
+- Each attempt deep-copies its set, configuration and full question/media snapshots. Version changes require a new immutable identity. Saved scoring uses the snapshot, not current catalogue wording/keys.
+- Approved new sets require dated review evidence for the set, configuration and each question's answer, category, applicability, media and rights. Empty evidence, invalid keys/options/counts, missing assets and unsupported codes fail closed.
+- A narrow legacy demonstration adapter uses pinned existing practice signatures, explicitly labelled legacy-published. It does not fabricate certification or approve new content.
+- Development previews require the explicit preview policy. Production selectors and active/result views reject the provisional package. All preview questions/configuration retain pending review checks.
+- Static image references include ID, version, SHA-256 and alt text. Registered bytes are pinned and checked in tests. A missing or mismatched retained asset blocks the active paper rather than substituting a candidate sign. Retain historical asset versions when revising content.
 
-## Provisional package intake
+## Persistence and mode isolation
 
-The owner supplied `hmv-test-01.json` externally after the initial audit. Read-only parsing confirms `schemaVersion: 1.0.0` and top-level `source`, `exam` and `questions` objects/array. There are 68 unique question IDs: four demo and 64 mock records; mock categories contain 28 rules, 28 signs and eight controls records. Options use letter IDs/text with `suggestedAnswerId`, rather than the current app's numeric `correctAnswer`. The suggested answer IDs resolve to options structurally; this does not verify their correctness. The file has no top-level dataset ID or exam-definition ID field, so internal multi-set identity/mapping still needs design review.
+The same `k53-app-store` key now uses **version 2**. Migration is additive: preserve top-level `currentTest/testHistory`, completed levels/modules, first/latest/best snapshots, XP, badges, daily activity, preferences, IDs and exact practice deadlines. The earlier proposal to relocate practice under a nested assessments object was not adopted; keeping its ownership avoids a destructive rewrite. Old envelopes lacking examination fields gain empty defaults. Downgrades to older binaries are not guaranteed.
 
-Every record had `reviewRequired: true`; 56 had `answerStatus: inferred_unverified` and 12 had `needs_verification`. Records included source-page numbers, illustration paths and candidate sign references: 39 distinct examination illustrations and 34 candidate sign paths across 28 questions. Images were not found at the JSON-relative paths during that earlier external inspection. The new local untracked `data/Demo-Mock/` intake remains untouched/unreviewed by this assignment; these historical counts do not certify its contents, media, answers or rights. Nothing from it is imported into the published bank. Preserve source flags and treat package instructions as source material subordinate to the approved task. Protect intake with ENG-002 before staging/upload; private source/review records belong in Drive, engineering contracts in GitHub (ADR-016).
+`mockAttempts` is keyed by set/version, allowing independently saved papers without consuming practice. `mockHistory` retains at most 100 immutable results; `submittedMockIds` survives history eviction to reject stale duplicate finalization. [examPersistence](../utils/examPersistence.ts) validates restored snapshots/results, removes stale active IDs already submitted and retains unknown-but-valid historical sets without consulting the current catalogue. Long-term ledger growth needs a separate retention policy.
 
-Before any public integration:
+`demoAttempt/demoResult` are volatile and excluded from persistence/hydration. Starting, answering, submitting, abandoning and replaying examinations do not call practice reward/progression actions. Practice statistics remain based solely on `testHistory`; examination history is reached separately from Practice/Progress. Confirmed learning reset clears both histories/active slots and retains setup/profile/vehicle as before. Driver Preview remains entirely separate.
 
-1. Receive the package into an agreed private, Git/EAS-excluded location after ENG-002 protection is verified.
-2. Inspect actual JSON/schema, IDs, option bounds, counts, review flags, media references and extraction completeness.
-3. Compare each candidate sign reference with the actual examination illustration. Use the question's own approved diagram where interpretation depends on it; related signs are supplemental links.
-4. Establish question/image reuse permissions and verify answers with authoritative sources and a qualified South African K53 instructor.
-5. Record explicit question/dataset publication eligibility. Structurally valid provisional content must stay outside production selection.
+## Test 1 adapter and provenance
 
-## Proposed data contract and integration points
+[hmvTest1Preview](../data/hmvTest1Preview.ts) derives from the preserved original `data/Demo-Mock/hmv-test-01.json`. Dataset `owner-hmv-test-01@1.0.0`, mock set `hmv-test-01@1` and separate demonstration set identify that mapping without editing raw source IDs, wording, options, suggested answers or review flags. The adapter maps source rules/signs/controls to existing category IDs; this mapping remains unverified.
 
-These are proposed app capabilities for review, distinct from the observed source JSON schema:
+| Source property | Preserved preview behavior / outstanding review |
+| --- | --- |
+| 68 questions | Four demo; 64 mock in fixed source order |
+| Mock sections | 28 rules, 28 signs, eight controls |
+| Source configuration | 3,600 seconds; provisional section targets 22/28, 23/28, 6/8; not verified official rules |
+| Answer status | 56 inferred_unverified, 12 needs_verification; all reviewRequired true |
+| Eligibility | Source-level HMV / Code 3 claim only; question applicability awaits review |
+| Explanation | No explanation invented; missing explanation clearly labelled unreviewed |
+| Original diagrams | 39 pinned PNGs, ordered per question; question 13 is **13-2 then 13-1**, exactly as source |
+| Related signs | 34 candidate paths across 28 questions; supplemental links, never replacements for examination diagrams |
+| Repeated sign artwork | All 34 PNGs in Demo-Mock/images match the archive's corresponding relative paths and SHA-256 bytes; originals preserved, no duplicate runtime catalogue or copied assets added |
+| Source catalogue | 963-record reference matches data/101; maintained data/roadSigns.json remains unchanged |
 
-- Stable question/dataset/exam-set/attempt IDs and source identity; dataset/set versions; mode and learner-category eligibility. Support multiple independent set definitions rather than hard-coding the first HMV source.
-- Category/topic/lesson links, options, verified answer/explanation and generic illustration identity distinct from related sign IDs.
-- Explicit publication eligibility, answer/review status, source references and reuse evidence. Keep legacy published content's true review state rather than labelling it externally certified.
-- Versioned composition, timing and scoring configuration with verification sources and dates.
-- Attempt snapshots retaining question/answer/media/configuration meaning after content changes; separate mock section results and mode identity.
+[ExamIllustrations](../components/assessment/ExamIllustrations.tsx) resolves original crops with enlargement and zoom controls. Small crops, quality, alt descriptions, transcription/page correspondence and candidate equivalence still need manual/instructor review. File presence, hashes and structural integrity do not establish correctness or reuse permission.
 
-Reuse selection/scoring utilities, persistence and UI components through mode policies. Extend static, literal asset resolution based on the existing generated mechanism; do not duplicate the road-sign catalogue or introduce runtime asset APIs. Review the full package and the source-to-app mapping before choosing final fields or registry files.
+## Publication, packaging and next work
 
-Affected areas would include `types/models.ts`, `utils/testEngine.ts`, `utils/persistedState.ts`, `store/useAppStore.ts`, QuestionCard/illustration rendering, practice setup, the runner, results, progress and learning-path selectors, with regression suites. This is a proposal, not an implementation authorisation.
+The source is enabled only through the development selector and prominently labelled **Provisional answers—not a verified pass result**. Review-before-deployment remains mandatory. The `__DEV__` selection gate **does not guarantee removal of statically imported source JSON/images from a production bundle**. Do not distribute or upload a release containing uncleared material. Packaging scope, existing public source notes/private-link review and ENG-002 exclusions need owner review under the separate M2 work; no original files, ignore protections or repository history were changed.
 
-## Proposed lifecycle and migration safeguards
+Before deployment: verify all answers, categories, class applicability, current authoritative examination timing/targets, diagram/alt quality, rights/attribution, source privacy and explicit publication evidence; audit bundle/upload contents; resolve engineering/security gates; exercise signed-device migration, background/resume and accessibility. No reliable official pass result, content completeness or production readiness is claimed.
 
-Model creation, active answering/review, restoration and final submission explicitly. Validate selection, mode policy and eligibility before creating an attempt. Snapshot its approved configuration and absolute deadline; navigating, backgrounding or restarting must not extend it. Expired attempts must reject edits and finalize only once, including a restoration that enters through a non-runner screen.
-
-Current normalization drops durations other than 30 minutes. A reviewed migration must retain old attempts as practice and validate new durations against their approved configurations without relaxing validation indiscriminately. Preserve historical result totals, wording, answers, illustrations and scoring; do not rescore them using a newer key. Demo history must not evict practice/examination records, and mock results must not silently feed practice mastery/recommendations.
-
-## Provisional HMV configuration
-
-The supplied discussion proposed the following; it is **not a verified official specification**:
-
-| Section | Reported questions | Proposed minimum correct |
-| --- | --- | --- |
-| Rules of the road | 28 | 22 |
-| Signs, signals and markings | 28 | 23 |
-| Vehicle controls | 8 | 6 |
-| Total | 64 | Each required section must satisfy its verified rule |
-
-Proposed duration: 60 minutes. Verify current authoritative requirements by learner category before publishing official claims or implementing this as an official examination configuration. If uncertainty remains, obtain approval for an explicitly labelled practice simulation. The older PRD's 30-minute/80% mock proposal is superseded; today's practice target is unchanged.
-
-## Required future acceptance checks
-
-- Demo finish/restart/exit does not change XP, mastery, examination history or saved practice.
-- Practice retains immediate explanations, locked answers, scores, deadlines and existing saved-result behavior.
-- Mock exposes neither correctness nor explanations before submission through visual, text or accessibility channels; answers remain editable while active.
-- Navigation and restart preserve selected answers, current position and the original absolute deadline; expiry rejects edits and submits exactly once.
-- Confirm incomplete submission; unanswered questions score consistently; stale/duplicate submissions cannot finish another attempt or award duplicate rewards.
-- Verified section rules govern mock outcomes; an overall percentage cannot override a failed required section.
-- Legacy storage/result fixtures migrate without data loss or historical reinterpretation; mock statistics remain distinguishable from practice.
-- Two distinct exam-set fixtures can be selected, attempted, restored and reviewed independently; overlapping source question IDs cannot cross-wire answers. Adding or revising a set preserves other sets' saved attempts/results and original configurations. Two fixtures establish multi-set behavior, not a production content quota or limit.
-- Unverified/ineligible questions cannot enter production pools. Stable IDs, category counts, answer indices, references and every required offline illustration validate.
-- Native/web layouts, keyboard/screen-reader semantics, safe-area navigation and signed-device lifecycle checks pass at the appropriate implementation stage.
+Next intake should supply independently identified original papers with source/review/rights metadata. Preserve their originals under the [manual workflow](PROJECT_CONTEXT.md#manual-resource-workflow). Do not duplicate Test 1 across codes or fill missing papers with practice questions. Actual checks and limitations belong in [HANDOVER](HANDOVER.md); release gates in [PRODUCTION_READINESS](PRODUCTION_READINESS.md).

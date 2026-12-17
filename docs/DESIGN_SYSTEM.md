@@ -1,6 +1,10 @@
 # Design system
 
-**Purpose:** authoritative visual/component reference. **Reviewed:** 15 December 2026. **Baseline:** `v1/dev` HEAD `2aa9f16` plus local UI/UX changes. **Status:** describes implemented styling and labelled future improvements, not complete design-system standardisation. Related: [PRD](prd.md), ADR-014 in [decisions](DECISIONS.md), [architecture](ARCHITECTURE.md).
+Paper preparation refinement, **17 December 2026**: each available paper offers a clearly optional demonstration alongside Start, with question count, duration and provisional notice. Demonstration completion returns to that paper's Start/Resume action; exit returns to preparation. Saved deadlines continue during demo and are labelled accordingly. Use the existing components, no game presentation or additional dependency.
+
+Examination presentation added **17 December 2026**: existing Screen/Card/Button/VehicleSelector/QuestionCard and shared AssessmentRunner; explicit code prompt, no game rewards, provisional banner, answered/unanswered grid, editable neutral choices and submit confirmation. Ordered original illustrations have enlargement/zoom; result review pages one question at a time. Correctness/explanations are omitted from the active UI model. Signed-device/keyboard/screen-reader and crop/alt-quality review remain pending.
+
+**Purpose:** authoritative visual/component reference. **Reviewed:** 16 December 2026. **Baseline:** `v1/dev` HEAD `8980ac8` plus pending refinements. **Status:** describes implemented styling and labelled future improvements, not complete design-system standardisation. Related: [PRD](prd.md), ADR-014/017 in [decisions](DECISIONS.md), [architecture](ARCHITECTURE.md).
 
 ## Principles
 
@@ -41,7 +45,7 @@ The typography export and theme context exist, but screens also use direct sizes
 | Vehicle selectors | [VehicleSelector](../components/VehicleSelector.tsx): labelled radio group, checked state, wrapping options with minimum 80 height; caller decides local or persisted selection |
 | Assessment setup / choices | [Practice](<../app/(tabs)/practice.tsx>) and [QuestionCard](../components/ui/QuestionCard.tsx): web pickers 48 high; labelled answer choices and locked feedback; no separate generic assessment-card schema |
 | Progress / statuses | [ProgressBar](../components/ui/ProgressBar.tsx): clamped 0–1 input and percentage semantics, default height 8; scores, counts and text states accompany colour |
-| Empty / unavailable states | Screen-local text and recovery actions; mock/Drivers full-feature buttons disabled with visible Coming soon context |
+| Empty / unavailable states | Screen-local text and recovery actions; missing examination papers disabled with Not yet added/Review pending context; full Drivers remains Coming soon |
 | Confirmations | Practice replacement, incomplete submission and progress reset use inline confirmation controls; there is no universal dialog component |
 | Results | [Results](../app/test/results.tsx): summary, practice goal, weak categories and saved answer review |
 | Navigation | [Tabs](<../app/(tabs)/_layout.tsx>): Learn / Practice / Home / Progress / Profile; existing route names retained, Home central |
@@ -79,8 +83,22 @@ Badge presentation states are visually and accessibly distinct: earned, locked, 
 
 ## Accessibility and responsive behaviour
 
+### Post-implementation refinements: 16 December 2026
+
+Home retains the five-tab structure, daily/continuation actions and pathways, with one recent-result card instead of three, clear progress/achievement links and a direct Drivers Preview action. The unavailable full Drivers product remains described as Coming soon without a duplicate disabled Home button. Learners keeps Learn and Quick Play alongside each other. XP level is explicitly labelled to distinguish it from guided practice stages.
+
+The Practice tab leads with five purpose-led levels: stage, objective, knowledge areas, question count, potential first-completion XP and textual locked status. Completed levels expose replay, personal best, recorded completion count and stars as explicit text (not color-only or functional emoji). New guided attempts show At your pace; historical/free timers remain visible. Home offers continuous learning to learners and drivers, with daily counts from real first completions and an honest catalogue-complete state. No generic count/category form or random daily set appears.
+
+BadgeGallery displays earned and available-to-earn groups first; ten upcoming concepts are collapsed behind a labelled show/hide action. Individual status labels remain visible/accessibly explicit when expanded; only stored earned IDs receive earned styling. No reward or eligibility comes from opening the gallery. Future award framework belongs in GAMIFICATION.
+
+Road-sign library keeps its virtualised grid, search, families/groups, readers and real illustrations. The title now includes signals/markings; family/group targets are at least 48 logical pixels, and previous/next reader navigation uses outline styling around the primary practice action. Remaining course-specific colours/radii are retained rather than declared fully standardised. A source scan found no functional emoji codepoints in app/component TSX; manual/native assistive review remains required.
+
 Target clear labels, headings, radio checked states, answer/status text, keyboard activation and readable scaling without disabling font scaling to fit a layout. Standard buttons and web pickers use 48-pixel minimum targets; selectors are larger. Audit remaining bespoke controls rather than claiming universal target coverage.
 
 Safe-area Screen layouts, wrapping cards/radios, scrollable content and the 860-pixel maximum support small screens, tablets and web. Keep fixed-height content rare and preserve native picker sizing. Colour cannot be the sole indicator of correctness, selection, badge eligibility or availability. Check contrast on actual surfaces, especially semantic colours and muted/disabled treatment.
 
 On 15 December, browser evidence confirmed 320/390-pixel Practice without page-level horizontal overflow, 48-pixel pickers, keyboard activation of Daily Quick Play and desktop Profile rendering. This is not a full keyboard traversal, contrast audit, native font-scaling or screen-reader certification. Dated checks and physical-device gaps remain in [readiness](PRODUCTION_READINESS.md); screenshots are linked from [UI/UX report](UI_UX_IMPLEMENTATION.md).
+
+## Correction and insight presentation
+
+Results provide an incorrect-only toggle, saved answers/explanations, related Learn actions, replay/continue and personal-best stars. Unanswered/partial attempts do not claim completion stars. Original mistakes and latest correctness are distinguished. Existing Button/Card/Screen/SectionHeading tokens and minimum 48-pixel buttons are reused. Reviewed insight cards render only after a full level; the empty catalogue produces no placeholder or fabricated daily fact. New browser/mobile evidence and accessibility limitations belong in HANDOVER; existing screenshots are historical.

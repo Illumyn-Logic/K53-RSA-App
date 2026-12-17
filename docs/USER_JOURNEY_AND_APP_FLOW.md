@@ -1,8 +1,12 @@
 # K53 App: Current User Journey and App Flow
 
-_Reviewed: 15 December 2026 against `v1/dev` HEAD `2aa9f16` plus local UI/UX changes. Purpose: actual user flows with separately labelled targets. Status: local unit/browser evidence; native review pending._
+Examination flow added **17 December 2026**: Practice → Open mock examinations → choose target code → available paper or four-question demonstration → editable/deferred runner → confirmation/expiry → separate section results and paged review. Save/exit preserves each mock and its absolute deadline; demonstration exit discards its volatile state. Planned unavailable papers are labelled, Test 1 is provisional development content, and Quick Play/preference/rewards are preserved.
 
-The route map below is implemented. Accepted future demo/mock direction is described in [EXAM_ENGINE](EXAM_ENGINE.md); [PRD](prd.md) owns current requirements and [ROADMAP](ROADMAP.md) owns approval status. [Legacy planning](prd.legacy-2026-07-29.md) is historical, not an alternative active journey specification.
+Paper preparation follow-up, **17 December**: Open Test → optional paper-associated demonstration or Start full paper. A new examination clock starts only with the full paper. Finishing the demonstration offers Start/Resume for that same paper; exiting restores its preparation and explicit code. Existing saved-paper answers/deadlines keep running through demonstration. The demonstration is optional on every new start/restart; missing papers remain disabled. See EXAM_ENGINE for validated return links and publication limits.
+
+_Reviewed: 16 December 2026 against `v1/dev` HEAD `8980ac8` plus local continuous-learning refinements. Current flows below; dated historical evidence remains in HANDOVER. Native/accessibility review pending._
+
+The route map below is implemented. Current demo/mock behavior and publication gates are described in [EXAM_ENGINE](EXAM_ENGINE.md); [PRD](prd.md) owns current requirements and [ROADMAP](ROADMAP.md) owns approval status. [Legacy planning](prd.legacy-2026-07-29.md) is historical, not an alternative active journey specification.
 
 ## 1) Route Map (Current)
 
@@ -24,6 +28,9 @@ The route map below is implemented. Accepted future demo/mock direction is descr
 |- study/road_signs/[signId].tsx
 |- test/[id].tsx
 |- test/results.tsx
+|- exams/index.tsx (code prompt and papers at /exams)
+|- exams/[id].tsx
+|- exams/results.tsx
 |- learners-guide.tsx
 |- resources.tsx
 |- motorcycle.tsx
@@ -60,9 +67,9 @@ The route map below is implemented. Accepted future demo/mock direction is descr
 Home shows:
 
 - Greeting, K53 RSA positioning and saved vehicle context.
-- Daily Quick Play with the required minimum, saved-set answer progress and setup entry. Opening Home or setup earns no XP.
+- Continuous Quick Play for learners/drivers, daily first-completion question count and saved continuation. Opening Home/setup earns no XP; the daily link opens the curated path.
 - Saved practice continuation, or a recommendation from the existing learning-path logic.
-- Learners opens Learn; Drivers is disabled Coming soon with a separate Driver Preview link.
+- Learners opens Learn with Quick Play immediately alongside it; Drivers Preview is a direct preview link, while full practical driver learning is labelled Coming soon.
 - Quick Play shortcut, then XP/level/streak and recent completed practice with answer review.
 
 Bottom navigation is **Learn | Practice | Home | Progress | Profile**. Learn retains the internal `study` route; returning users still open Home.
@@ -79,23 +86,24 @@ Bottom navigation is **Learn | Practice | Home | Progress | Profile**. Learn ret
 ### D) Quick Play and Test
 
 1. User opens `/(tabs)/practice`.
-2. Quick Play is the configurable immediate-feedback activity. Test / Mock Examination is clearly Coming soon. User chooses a mixed/topic set, count and temporary vehicle class (`code8`/`code10`/`code1`, labelled with learner categories); this does not overwrite Profile's primary objective.
-3. The Practice screen selects/shuffles questions and creates a saved attempt, then pushes `/test/[id]` with its local ID. Replacing unfinished practice requires confirmation.
+2. The primary Practice-tab experience is the five-level curated foundation. Each available level has a fixed published question set, learning objective and knowledge-area labels; a full submitted level unlocks the next regardless of score. The score guides revision. Mock Examination opens its separate code/paper selector without a progression lock.
+3. Starting a level creates a saved attempt and pushes `/test/[id]` with its local ID. Replacing unfinished practice requires confirmation. Completed levels can be replayed; completion XP is not repeated.
+4. Learn opens bounded free topic practice; Home's daily link opens the curated guided path with daily accumulation status. No custom configuration or random daily set is offered. Replacing an unfinished attempt requires explicit confirmation.
 
 Within the runner:
 
 - Restores the attempt's exact questions, answers and current position.
-- Derives remaining time from the absolute 30-minute deadline; saving/exiting does not extend it.
+- New guided attempts show At your pace with no countdown; historical/free attempts retain their absolute deadline without extension.
 - User answers question-by-question with immediate explanation visibility.
 - Answers lock after feedback; the store also enforces locking and rejects expired answers.
 - User navigates Previous/Next, submits with confirmation for unanswered questions, or saves/exits to Practice.
-- Auto-submit occurs at expiry while the runner is focused, including when reopened after expiry; no background submission worker exists.
+- Timed attempts auto-submit on focused/foreground expiry, including reopening; untimed guided attempts wait for explicit submission.
 
-Submission is duplicate-safe and replaces the route with `/test/results?id=<result id>`. Results show percentage, the 80% learning target, elapsed time, weak categories and saved question/answer/illustration review. Practice again opens setup; it does not rely on navigation history.
+Submission is duplicate-safe. Results show saved answers, incorrect-only review, related Learn links, replay/continue, completed-attempt stars and preserved personal best. Guided first/latest/best results remain reviewable from performance records after ordinary history eviction. Partial submissions show no completion stars.
 
-The bank is shared across vehicle routes. These are guided practice attempts, not an official examination configuration. Demo/mock assessment selection is not implemented; no provisional input is imported.
+The bank is shared across vehicle routes. These are guided practice attempts, not an official examination configuration. The separate examination flow uses a development-only provisional source adapter; these questions do not join Quick Play.
 
-**Daily qualification:** Home opens the configured five-question mixed set, while any qualifying Quick Play configuration can earn the daily bonus. Complete every selected question and submit; opening/abandoning/incomplete or short activity earns no daily bonus. Current defaults are provisional economy choices, not permanent values. [GAMIFICATION](GAMIFICATION.md) is authoritative for exact XP, calendar/expiry, repeat/restoration and historical-record rules. It distinguishes retained normal practice-submission XP from daily eligibility.
+**Daily qualification:** first-time full guided completions accumulate five questions for +25 XP once per local submission day. Replays on every day, free topic practice, partial/abandoned attempts and opening the app add no credit. Once all current levels are complete, new reviewed levels are needed for more daily credit; replay and Learn stay open. [GAMIFICATION](GAMIFICATION.md) owns exact rules.
 
 ### E) Progress Tracking Journey
 
@@ -137,7 +145,7 @@ Persistence uses AsyncStorage on native and localStorage on web.
 2. `answerQuestion` updates answer index in `currentTest.answers`.
 3. `submitTest` computes score and weak areas, prepends a snapshot result to bounded `testHistory`, awards XP once, and clears `currentTest`. Normalization preserves valid legacy results; malformed review snapshots can be omitted without inventing answers.
 
-See [ARCHITECTURE](ARCHITECTURE.md) for storage version 1, serialized writes, recovery, scoring and deadline validation.
+See [ARCHITECTURE](ARCHITECTURE.md) for additive storage version 2, serialized writes, recovery, scoring and deadline validation.
 
 ## 5) Navigation Flow Diagram
 
@@ -170,20 +178,20 @@ flowchart TD
   I --> F
 ```
 
-## 6) Target journeys: accepted direction, not implemented routes
+## 6) Examination flow and future practical journey
 
 ### Learner examination expansion
 
-Practice's Test entry will eventually select a reviewed independent set/configuration, preserve unfinished Quick Play, create or resume the correct mode-aware attempt, defer correctness during mock answering and produce reviewed section results/revision. Examination demonstration will explain the interface using approved examples with no learning/reward/history pollution. These are separate future behaviours under M3–M5; no new route names or schemas are approved by this diagram.
+Practice opens the implemented code/paper selector, preserving unfinished Quick Play. Demonstration is untimed and volatile. Mock answers stay editable with deferred correctness; submission/expiry produces separate section results and paged review. Only provisional HMV Test 1 is enabled in development; authoritative source/configuration/rights review is required before deployment.
 
 ```mermaid
 flowchart TD
-  A["Practice"] --> B["Future examination demonstration"]
-  A --> C["Future reviewed mock-set selection"]
+  A["Practice"] --> B["Untimed examination demonstration"]
+  A --> C["Code and available paper selection"]
   C --> D["Preserve unfinished Quick Play"]
   D --> E["Create or resume identified attempt"]
   E --> F["Editable answers with deferred feedback"]
-  F --> G["Reviewed section results and revision"]
+  F --> G["Section comparison and revision"]
 ```
 
 ### Future practical training
@@ -203,7 +211,7 @@ flowchart TD
 ## 7) Current limits
 
 - The 87 signs / 3 rules / 2 controls bank is materially unbalanced and shared across vehicle routes.
-- Demo/mock assessment modes, arbitrary examination diagrams, section pass rules and mode-specific statistics remain proposed. The Test entry is unavailable; Driver Preview is presentation only.
+- Demo/mock behavior and ordered diagrams are implemented locally; Test 1 suggestions/sections remain provisional and production selection is blocked. Driver Preview is presentation only.
 - Topic-level drills, persisted application checklists and readiness analytics remain proposals. Resource topic groups do not constitute per-question topic filtering.
 - Instructor/rights review, current coverage and signed-device checks remain release gates. Current CI and upload-exclusion issues are tracked in [ROADMAP](ROADMAP.md).
 
@@ -219,7 +227,11 @@ flowchart TD
 8. Save/relaunch/resume unfinished practice and verify answers, position and original deadline. Returning users bypass completed onboarding.
 9. Verify motorcycle module rewards are duplicate-safe and confirmed progress reset preserves setup/preferences; test failure behavior on signed devices before release.
 10. Verify five tabs with Home central; Profile changes the primary vehicle while temporary controls/practice choices leave it unchanged.
-11. Open daily Quick Play with unfinished practice and keep it; then explicitly replace it. Answer all five questions and submit; verify one daily bonus. Repeat a set and verify only normal practice XP. Partial/short/abandoned attempts must not earn the daily bonus.
-12. Browse all Driver Preview classes and the sample report; confirm no progress or preference changes. Check earned/locked/future badge labels and unavailable mock entry.
+11. Open daily Quick Play with unfinished practice and preserve it until explicit replacement. Complete levels 1+2+3 (six questions) for one daily bonus. Replays/free practice grant no daily credit; partial/abandoned levels neither advance nor count. Repeat after restoration to verify no duplicate reward.
+12. Browse all Driver Preview classes and the sample report; confirm no progress or preference changes. Check earned/locked/future badge labels. Open Mock Examination, choose a code, verify missing papers are labelled and the Test 1 development preview preserves practice/rewards; check provisional sections and saved answer review.
 
 This is a manual checklist, not a claim that it was rerun during documentation edits. Dated validation evidence is recorded in [PRODUCTION_READINESS](PRODUCTION_READINESS.md) and [HANDOVER](HANDOVER.md).
+
+## Continuous-learning regression focus: 16 December 2026
+
+Verify new guided no-countdown behavior and saved legacy timer behavior separately. Complete all answers with a low score: unlock advances and first XP follows 5+5. Replay correct then incorrect: best/stars remain, original mistake survives, no XP/daily credit. Restore after levels 1+2: daily count remains three; level 3 raises it to six and pays one bonus. Clear ordinary history: completion/best/mistake records remain; confirmed reset clears learning only. Home shows honest catalogue completion and unavailable further daily credit. Test 1/mode switching remains validation-pending under the separate examination assignment.

@@ -35,7 +35,7 @@ describe('question selection and content integrity', () => {
 describe('scoring and real-time deadlines', () => {
   const startedAt = new Date('2026-11-15T10:00:00Z').getTime();
   const questions = [questionBank[0], questionBank[3]];
-  const session: CurrentTest = {
+  const session: CurrentTest & { expiresAt: number } = {
     id: 'session', category: 'all', questions, answers: [questions[0].correctAnswer, null],
     vehicleType: 'code1', startedAt, expiresAt: startedAt + TEST_DURATION_MS, currentIndex: 0,
   };

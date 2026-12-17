@@ -4,7 +4,7 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/__tests__/setup.ts'],
   moduleNameMapper: { '^@/(.*)$': '<rootDir>/$1' },
   collectCoverageFrom: [
-    'utils/{dates,testEngine,persistedState,progress,storage,learningPath,dailyActivity}.ts',
+    'utils/{dates,testEngine,persistedState,progress,storage,learningPath,dailyActivity,practiceRewards,quickPlayPath,learningContent,practiceReview,quickPlayPerformance,assessmentCore,examEngine,examPersistence}.ts',
     'store/**/*.ts',
   ],
   coverageDirectory: 'coverage',

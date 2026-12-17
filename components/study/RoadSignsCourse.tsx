@@ -8,6 +8,7 @@ import { ExternalLink } from '@/components/ExternalLink';
 import { SignCard } from '@/components/study/SignCard';
 import { filterRoadSigns, getRoadSign, getSignFamily, getSignImage, getSignSections, roadSigns, signArtworkCredit, signFamilies, signsManualUrl, signsReviewedOn } from '@/data/roadSigns';
 import { getQuestionPool } from '@/utils/testEngine';
+import { theme } from '@/constants/theme';
 
 const signHref = (signId: string) => ({ pathname: '/study/road_signs/[signId]' as const, params: { signId } });
 const practiceHref = { pathname: '/(tabs)/practice' as const, params: { category: 'road_signs' } };
@@ -41,7 +42,7 @@ export function RoadSignsCourse() {
           <View style={styles.header}>
             <BackButton title="Back to Study" onPress={() => router.dismissTo('/(tabs)/study')} />
             <Text style={styles.eyebrow}>SEE IT. UNDERSTAND IT.</Text>
-            <Text accessibilityRole="header" style={styles.title}>Road Signs</Text>
+            <Text accessibilityRole="header" style={styles.title}>Road Signs, Signals &amp; Markings</Text>
             <Text style={styles.body}>Learn the meaning, then the action. Explore signs, road markings and signals at your own pace.</Text>
             <View style={styles.hero}>
               <Text style={styles.heroLabel}>{roadSigns.length} ILLUSTRATIONS · {signFamilies.length} FAMILIES</Text>
@@ -125,7 +126,7 @@ export function RoadSignReader({ signId }: { signId: string | undefined }) {
         <Text style={styles.small}>{signArtworkCredit}. Content reviewed {signsReviewedOn}. Check current official material alongside this guide.</Text>
       </View>
       <Button title="Practise road signs" onPress={() => router.dismissTo(practiceHref)} style={styles.roundButton} />
-      {next && <Button title={`Next in library: ${next.name}`} onPress={() => router.replace(signHref(next.id))} style={styles.roundButton} />}
+      {next && <Button title={`Next in library: ${next.name}`} variant="outline" onPress={() => router.replace(signHref(next.id))} style={styles.roundButton} />}
       {previous && <Button title={`Previous: ${previous.name}`} variant="outline" onPress={() => router.replace(signHref(previous.id))} style={styles.roundButton} />}
     </Screen>
   );
@@ -141,7 +142,7 @@ const styles = StyleSheet.create({
   heroBody: { color: '#dbeafe', fontSize: 14, lineHeight: 22 }, roundButton: { borderRadius: 13 }, emptyCell: { flex: 1 },
   searchBox: { backgroundColor: '#fff', flexDirection: 'row', alignItems: 'center', borderWidth: 1, borderColor: '#cbd5e1', borderRadius: 14, paddingLeft: 14, gap: 8, minHeight: 52 },
   search: { flex: 1, minWidth: 0, paddingVertical: 14, paddingRight: 8, color: '#172554', fontSize: 14 }, clearSearch: { minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' },
-  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, filter: { paddingHorizontal: 13, paddingVertical: 12, minHeight: 44, borderRadius: 12, borderWidth: 1, borderColor: '#cbd5e1', backgroundColor: '#fff', justifyContent: 'center' },
+  filters: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, filter: { paddingHorizontal: 13, paddingVertical: 12, minHeight: 48, borderRadius: theme.radius.md, borderWidth: 1, borderColor: theme.colors.border, backgroundColor: theme.colors.card, justifyContent: 'center' },
   groupPicker: { gap: 8 }, groupOptions: { gap: 8, paddingBottom: 4 },
   filterActive: { backgroundColor: '#1d4ed8', borderColor: '#1d4ed8' }, filterText: { color: '#475569', fontSize: 12, fontWeight: '600' }, filterTextActive: { color: '#fff' },
   sectionRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 6 }, sectionTitle: { fontSize: 18, lineHeight: 26, fontWeight: '700', color: '#172554' },

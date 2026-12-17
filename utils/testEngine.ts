@@ -3,6 +3,7 @@ import categoriesData from '@/data/categories.json';
 import signQuestions from '@/data/signQuestions.json';
 import { getRoadSign } from '@/data/roadSigns';
 import type { CurrentTest, Question, TestResult, VehicleType } from '@/types/models';
+import { answerSummary } from '@/utils/assessmentCore';
 
 export const PRACTICE_TARGET = 80;
 export const TEST_DURATION_MS = 30 * 60 * 1000;
@@ -45,14 +46,14 @@ export function categoryName(id: string): string {
   return id === 'all' ? 'Mixed practice' : categoriesData.categories.find((c) => c.id === id)?.name ?? id;
 }
 
-export function remainingSeconds(expiresAt: number, now = Date.now()): number {
+export function remainingSeconds(expiresAt: number | null, now = Date.now()): number {
+  if (expiresAt === null) return Infinity;
   return Math.max(0, Math.ceil((expiresAt - now) / 1000));
 }
 
 export function scoreTest(test: CurrentTest, now = Date.now()): TestResult {
   if (test.questions.length === 0) throw new Error('Cannot score an empty practice set');
-  const correctAnswers = test.questions.filter((q, i) => test.answers[i] === q.correctAnswer).length;
-  const weakAreas = [...new Set(test.questions.filter((q, i) => test.answers[i] !== q.correctAnswer).map((q) => q.category))];
+  const { correctAnswers, weakAreas } = answerSummary(test.questions, test.answers);
   return {
     id: test.id,
     date: new Date(now).toISOString(),
@@ -62,8 +63,11 @@ export function scoreTest(test: CurrentTest, now = Date.now()): TestResult {
     score: Math.round(correctAnswers / test.questions.length * 100),
     vehicleType: test.vehicleType,
     weakAreas,
-    durationSeconds: Math.max(0, Math.floor((Math.min(now, test.expiresAt) - test.startedAt) / 1000)),
+    durationSeconds: Math.max(0, Math.floor((Math.min(now, test.expiresAt ?? now) - test.startedAt) / 1000)),
     questions: test.questions,
     answers: test.answers,
+    ...(test.guidedLevelId ? { guidedLevelId: test.guidedLevelId } : {}),
+    ...(test.guidedLevelSnapshot ? { guidedLevelSnapshot: test.guidedLevelSnapshot } : {}),
+    ...(test.guidedRewardPolicy ? { guidedRewardPolicy: test.guidedRewardPolicy } : {}),
   };
 }

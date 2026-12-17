@@ -1,12 +1,14 @@
 # Production readiness
 
-Documentation reviewed: **15 December 2026** against `v1/dev` HEAD `2aa9f16` plus local UI/UX work. **Purpose:** authoritative release gates and dated evidence. **Status:** useful local implementation evidence exists; production release is not cleared. Earlier checks remain explicitly historical. Related: [PRD](prd.md), [roadmap](ROADMAP.md), [handover](HANDOVER.md).
+Examination update **17 December 2026** (ADR-021): local demo/mock behavior exists, not deployment approval. Verify Test 1 answers, class/category mapping, timing/section targets, original diagram/alt quality, rights and source privacy before deployment. The development selector does not establish that static imports are excluded from production bundles; inspect packaging locally under approved M2 tooling before any distribution/upload. Installed CLI corruption and missing route-generation tooling remain engineering blockers; no dependency repair or cloud operation was performed.
 
-This is an offline-first road-knowledge/learner education app with a future Drivers pathway, built with Expo SDK 58, React Native 0.88.1 and React 19.3. The 15 December local tests and web export pass, but full validation stops on two existing generated-hook lint warnings. Recorded remote CI still fails Expo compatibility before its later gates; no fresh remote/online result is claimed. EAS/intake exclusions, content rights/verification, identity/signing, devices/accessibility and current security evidence remain gates. M2 / Issue #2 and M3 / Issue #3 are not closed by UI or documentation work. No dependency/build repair, source publication or cloud operation is authorised by this documentation task.
+Documentation reviewed: **16 December 2026** against `v1/dev` HEAD `8980ac8` plus pending refinements. **Purpose:** authoritative release gates and dated evidence. **Status:** useful local implementation evidence exists; production release is not cleared. Earlier checks remain explicitly historical. Related: [PRD](prd.md), [roadmap](ROADMAP.md), [handover](HANDOVER.md).
+
+This is an offline-first road-knowledge/learner education app with a future Drivers pathway, built with Expo SDK 58, React Native 0.88.1 and React 19.3. The final 16 December tests passed, while its latest export was blocked by an unreadable installed CLI file and full validation stopped on two generated-hook warnings. Latest examination evidence belongs in HANDOVER. Read-only inspection of the shared checkpoint's CI still shows Expo compatibility failure before its later gates. EAS/intake exclusions, content rights/verification, identity/signing, devices/accessibility and current security evidence remain gates. M2 / Issue #2 and M3 / Issue #3 are not closed by the refinements or prepared architecture. No dependencies, build protections, source publication or cloud operations changed.
 
 ## Implemented
 
-- Explicit asynchronous hydration before navigation; legacy onboarding and progress migrate to storage version 1.
+- Explicit asynchronous hydration before navigation; legacy onboarding and progress migrate additively to storage version 2, preserving practice.
 - Three introduction screens before journey/vehicle selection, with skip, previous-step, Android back and announcements. Expandable FAQ and suggested path precede the final Continue action; only that action completes setup. Returning/migrated users bypass the introduction.
 - Five tabs with Home central and a local Profile. Learn keeps `study` routes and the shared signs/signals/markings → rules → controls foundation without locks. The light default is a compatibility fallback, not the former learning priority. Actual scores drive revision; controls/practice browsing can be temporary without overwriting primary preference. All preferences retain access to motorcycle reading. [Learning framework](LEARNING_FRAMEWORK.md) records scope and limits.
 - An 18-lesson road-rules guide across six searchable chapters, with deep links, number cards, selected-vehicle notes, common misunderstandings, revealable scenario explanations and official source references. Later infant-restraint, goods-vehicle speed and collision-reporting requirements correct older manual summaries. Self-checks do not award scores or XP. See [Road-rules content review](ROAD_RULES_CONTENT.md) for the exact material reviewed, source mapping and remaining coverage.
@@ -17,7 +19,7 @@ This is an offline-first road-knowledge/learner education app with a future Driv
 - Locked answers after feedback, deadline enforcement, confirmation for unanswered submission and duplicate-safe result/XP recording.
 - Results identified by local record ID, answer review, actual time spent and topic scores including mixed sets.
 - Submitted-activity daily rewards, duplicate-safe authored-module reading rewards, actual dashboard activity and confirmed learning reset preserving setup/preferences. [Gamification](GAMIFICATION.md) owns exact current rules, late-expiry treatment, historical awards and open economy decisions.
-- Supplied PNG icons, truthful earned/locked/future badges and a class-selected Driver Preview with illustrative modules/report. Full Drivers and Test / Mock Examination remain unavailable; no provisional exam questions were imported. [Design system](DESIGN_SYSTEM.md) and [driver modules](DRIVER_MODULES.md) define their boundaries.
+- Supplied PNG icons, truthful earned/locked/future badges and a class-selected Driver Preview with illustrative modules/report. Full Drivers remains unavailable. ADR-021 adds demonstration and a labelled development-only HMV Test 1 preview; all source answers/configuration/rights remain unverified and production selection is blocked. [Design system](DESIGN_SYSTEM.md) and [driver modules](DRIVER_MODULES.md) define their boundaries.
 - Native safe-area layouts and CSS safe-area insets on web, scrollable screens, accessible controls, higher-contrast buttons/labels and a consistent light interface.
 - No payment, maps, location, advertising or analytics integrations. Unused native dependencies have been removed.
 - Jest regression suites, strict TypeScript, Expo ESLint, CI checks and production JS exports for web, Android and iOS.
@@ -48,7 +50,7 @@ This is an offline-first road-knowledge/learner education app with a future Driv
 | Driver Preview isolation | Unit/browser class display and unchanged saved state | Review practical class applicability/instruction before real training publication |
 | Content eligibility | Maintained catalogue/ledger preserved; provisional inputs not selected | Rights, current authority/instructor review and explicit new-content publication contract |
 
-The untracked `data/Demo-Mock/` intake has no current protected-upload assurance; resolve it alongside the SNA exclusion gap before staging or cloud packaging. A successful JavaScript export does not resolve source-upload protections.
+Workflow clarification, 16 December 2026 (`8980ac8`): the owner deliberately transferred and committed `data/Demo-Mock/` as development/reference input. Its JSON and referenced media paths were structurally inspected; accuracy, reuse rights, learner-publication eligibility and build-upload scope remain open. Preserve originals/provenance in place and follow the [manual resource workflow](PROJECT_CONTEXT.md#manual-resource-workflow). Resolve appropriate upload exclusions alongside the SNA gap without automatic relocation/deletion. Repository tracking and file presence do not clear learner-content or release gates; a JavaScript export does not verify source-upload scope.
 
 ## Runtime compatibility
 
@@ -60,7 +62,39 @@ Restart Metro with `npm start -- --clear` after upgrading. Rebuild existing deve
 
 ## Validation
 
-### Latest implementation evidence: 15 December 2026
+### Examination demo evidence: 17 December 2026
+
+Current execution evidence and exact commands are in the latest [HANDOVER](HANDOVER.md). Structural source checks, mode-isolation/migration/media/UI tests and protected-source/document review are included; earlier failed/time-limited runs are recorded explicitly. Installed CLI corruption and missing route-generation tooling still block normal export/regeneration, with no current signed-device or browser claim. The development preview does not clear content, packaging, compatibility, security or deployment gates. The dated evidence below remains historical.
+
+### Continuous-learning evidence: 16 December 2026
+
+Current working-tree behavior is recorded in [HANDOVER](HANDOVER.md) and ADR-020. The earlier same-date checkpoints below describe earlier code/policies.
+
+| Check | Actual current result |
+| --- | --- |
+| `npm.cmd run validate` | Sign verification (956 reviewed / 963 source) and TypeScript passed; full lint failed on the two existing generated-hook unused-variable warnings; chained coverage skipped |
+| `npm.cmd run test:coverage` | Passed separately: 18 suites / 168 tests, 93.170 seconds; statements 93.49%, branches 91.45%, functions 91.13%, lines 97.39%; unchanged thresholds |
+| Scoped source lint | `npm.cmd exec --offline -- eslint app components store utils types data/quickPlayContent.ts scripts/review-exam-package.cjs __tests__ jest.config.cjs --max-warnings=0` passed |
+| Offline web export | Blocked before bundling: installed Expo CLI `getDebuggerType.js` is unreadable (`UNKNOWN`, errno -4094). Same error with broader file access; PowerShell reports the file/directory as corrupted and unreadable. No dependency repair/install or manifest change performed |
+| Current browser / responsive review | Not run because a current export could not be produced. Prior screenshots are historical. Unit navigation/runner/results regressions passed; this does not establish current browser or physical-device readiness |
+| Documentation/source scope | Relative-link, consistency, public-safe context and protected-source checks passed; no original dataset/asset, dependency, ignore or CI changes |
+
+The initial full coverage run had one five-second cold Study render timeout (166 passed / one failed). That complete seven-test suite then passed alone; the final full run above passed without changing timeouts or thresholds. Current Doctor, online compatibility/security audit, native exports/signed devices and Test 1/mode isolation were not run for this assignment. Existing M2 and content/release gates remain open. Restore the unreadable locked tooling only in a separately approved repair, then repeat export/browser review.
+
+### Earlier refinement evidence (before ADR-019/020): 16 December 2026
+
+| Check | Actual result |
+| --- | --- |
+| `npm.cmd run validate` | Signs 956/963 and TypeScript passed; full lint exited 1 on the same two generated-hook warnings; chained Jest skipped |
+| `npm.cmd run test:coverage` | Final standalone run passed **14 suites / 130 tests**, 72.301 seconds; statements 92.05%, branches 94.70%, functions 89.28%, lines 95.47%; reward/path/daily helpers 100% |
+| Source lint | `npm.cmd exec --offline -- eslint app components store utils types scripts/review-exam-package.cjs __tests__ jest.config.cjs --max-warnings=0` passed |
+| Local web export | `$env:EXPO_OFFLINE='1'; npm.cmd run export:web` passed, exit 0; 1,919 modules / 1,035 assets, 2.3 MB web entry; no cloud upload |
+| Package audit | `node scripts/review-exam-package.cjs` passed structural checks; no answer/rights/publication approval implied |
+| GitHub read-only review | [Checkpoint CI run](https://github.com/Illumyn-Logic/K53-RSA-App/actions/runs/49504591710) for `8980ac8`: install and application validation passed; Expo compatibility failed; Doctor, audit and exports skipped. This does not validate the new uncommitted changes |
+
+Initial runs exposed two assertions for changed labels/rewards and intermittent cold-render timeouts in sign/Study tests while other review processes ran. Assertions were updated to the new contract; final standalone coverage passed without timeout/threshold changes. Detailed browser, documentation and scope checks are in the latest handover. Physical-device/signed-build, native assistive technology and current online security checks remain pending.
+
+### Historical implementation evidence: 15 December 2026
 
 These commands were executed for the preceding UI/UX assignment, not rerun solely for this documentation-only alignment. Working source is unchanged by the documentation task.
 

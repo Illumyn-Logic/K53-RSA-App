@@ -4,6 +4,7 @@ import { normalizeSavedState } from '@/utils/persistedState';
 import { questionBank, TEST_DURATION_MS } from '@/utils/testEngine';
 import TestScreen from '@/app/test/[id]';
 import ResultsScreen from '@/app/test/results';
+import { questionsForLevel, quickPlayLevels } from '@/utils/quickPlayPath';
 
 const mockRouter = { replace: jest.fn(), push: jest.fn() };
 let mockParams = { id: '' };
@@ -55,7 +56,7 @@ test('a background time jump submits only once', async () => {
     jest.advanceTimersByTime(1000);
   });
   expect(useAppStore.getState().testHistory).toHaveLength(1);
-  expect(useAppStore.getState().gamification.xp).toBe(30);
+  expect(useAppStore.getState().gamification.xp).toBe(0);
   expect(mockRouter.replace).toHaveBeenCalledTimes(1);
 });
 test('untrusted session links cannot overwrite saved practice', async () => {
@@ -77,4 +78,55 @@ test('saved results provide the selected answer and explanation', async () => {
   await render(<ResultsScreen />);
   expect(screen.getByText('Review your answers')).toBeTruthy();
   expect(screen.getByText(questionBank[0].explanation)).toBeTruthy();
+});
+
+test('incorrect-answer review filters snapshots without changing saved answers or rewards', async () => {
+  const state = useAppStore.getState();
+  state.answerQuestion(0, questionBank[0].correctAnswer);
+  state.answerQuestion(1, (questionBank[1].correctAnswer + 1) % questionBank[1].options.length);
+  state.submitTest(mockParams.id);
+  const before = JSON.stringify(useAppStore.getState().testHistory);
+  const xp = useAppStore.getState().gamification.xp;
+  await render(<ResultsScreen />);
+  await fireEvent.press(screen.getByText('Review incorrect answers'));
+  expect(screen.queryByText(questionBank[0].explanation)).toBeNull();
+  expect(screen.getByText(questionBank[1].explanation)).toBeTruthy();
+  await fireEvent.press(screen.getByText('Show all answers'));
+  expect(screen.getByText(questionBank[0].explanation)).toBeTruthy();
+  expect(JSON.stringify(useAppStore.getState().testHistory)).toBe(before);
+  expect(useAppStore.getState().gamification.xp).toBe(xp);
+});
+
+test('new guided learning has no countdown, survives a long pause and shows stars after full submission', async () => {
+  const level = quickPlayLevels[0];
+  const questions = questionsForLevel(level);
+  mockParams = { id: useAppStore.getState().startTest(level.category, questions, 'code8', level.id) };
+  const runner = await render(<TestScreen />);
+  expect(screen.getByText('At your pace')).toBeTruthy();
+  await act(() => { jest.setSystemTime(Date.now() + TEST_DURATION_MS * 3); jest.advanceTimersByTime(1000); });
+  expect(useAppStore.getState().currentTest?.id).toBe(mockParams.id);
+  await fireEvent.press(screen.getByText('B. ' + questions[0].options[questions[0].correctAnswer]));
+  await fireEvent.press(screen.getByText('Submit practice'));
+  await runner.unmount();
+  await render(<ResultsScreen />);
+  expect(screen.getByText('This completion: 3 of 3 stars. Personal best: 100% · 3 of 3 stars.')).toBeTruthy();
+  expect(useAppStore.getState().gamification.xp).toBe(10);
+});
+
+test('original mistakes remain reviewable after a correct replay and clearing ordinary history', async () => {
+  const level = quickPlayLevels[0];
+  const questions = questionsForLevel(level);
+  for (const answer of [0, questions[0].correctAnswer]) {
+    const id = useAppStore.getState().startTest(level.category, questions, 'code8', level.id);
+    useAppStore.getState().answerQuestion(0, answer);
+    useAppStore.getState().submitTest(id);
+    mockParams = { id };
+  }
+  useAppStore.getState().clearHistory();
+  await render(<ResultsScreen />);
+  await fireEvent.press(screen.getByText('Review earlier mistakes in this level'));
+  expect(screen.getByText('Earlier answer: ' + questions[0].options[0])).toBeTruthy();
+  expect(screen.getByText('Answered correctly on your latest completion.')).toBeTruthy();
+  expect(useAppStore.getState().testHistory).toEqual([]);
+  expect(useAppStore.getState().gamification.xp).toBe(5);
 });

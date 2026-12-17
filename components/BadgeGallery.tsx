@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { AppIcon, type K53IconName } from '@/components/ui/AppIcon';
+import { Button } from '@/components/ui/Button';
 import { theme } from '@/constants/theme';
 
 type BadgeStatus = 'earned' | 'locked' | 'proposed' | 'unavailable';
@@ -20,8 +22,12 @@ const concepts: { icon: K53IconName; label: string; storedId?: string; status: B
 ];
 
 export function BadgeGallery({ earned }: { earned: string[] }) {
-  return <View style={styles.grid}>
-    {concepts.map((badge) => {
+  const [showUpcoming, setShowUpcoming] = useState(false);
+  const awarded = concepts.filter((badge) => badge.storedId && earned.includes(badge.storedId));
+  const available = concepts.filter((badge) => badge.storedId && !earned.includes(badge.storedId));
+  const upcoming = concepts.filter((badge) => !badge.storedId);
+  const renderBadges = (badges: typeof concepts) => <View style={styles.grid}>
+    {badges.map((badge) => {
       const awarded = !!badge.storedId && earned.includes(badge.storedId);
       const status = awarded ? 'Earned' : badge.status === 'locked' ? 'Locked' : badge.status === 'unavailable' ? 'Unavailable' : 'Proposed';
       const statusDetail = awarded ? `Earned · ${badge.storedId}` : badge.status === 'locked' ? `Locked · ${badge.detail}` : `${status} · ${badge.detail}`;
@@ -31,10 +37,26 @@ export function BadgeGallery({ earned }: { earned: string[] }) {
         <Text style={styles.detail}>{statusDetail}</Text>
       </View>;
     })}
-    {earned.filter((id) => !concepts.some((badge) => badge.storedId === id)).map((id) => <Text key={id} style={styles.label}>Earned · {id}</Text>)}
+  </View>;
+  const otherEarned = earned.filter((id) => !concepts.some((badge) => badge.storedId === id));
+  return <View style={styles.sections}>
+    <Text accessibilityRole="header" style={styles.heading}>Earned achievements</Text>
+    {awarded.length === 0 && otherEarned.length === 0 && <Text style={styles.detail}>Your earned achievements will appear here.</Text>}
+    {renderBadges(awarded)}
+    {otherEarned.map((id) => <Text key={id} style={styles.label}>Earned · {id}</Text>)}
+    <Text accessibilityRole="header" style={styles.heading}>Available to earn</Text>
+    {available.length ? renderBadges(available) : <Text style={styles.detail}>You have earned every currently available achievement.</Text>}
+    <Button title={`${showUpcoming ? 'Hide' : 'Show'} upcoming achievements (${upcoming.length})`} variant="outline" onPress={() => setShowUpcoming((value) => !value)} />
+    {showUpcoming && <>
+      <Text accessibilityRole="header" style={styles.heading}>Upcoming achievements</Text>
+      <Text style={styles.detail}>Preview concepts only. Mock achievements become available with reviewed mock examinations.</Text>
+      {renderBadges(upcoming)}
+    </>}
   </View>;
 }
 const styles = StyleSheet.create({
+  sections: { gap: theme.spacing.md },
+  heading: { fontSize: 18, fontWeight: '600', color: theme.colors.text },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   badge: { flexGrow: 1, flexBasis: 180, padding: 16, gap: 8, borderWidth: 1, borderColor: theme.colors.border, borderRadius: theme.radius.md, backgroundColor: theme.colors.card },
   label: { fontSize: 15, fontWeight: '600', color: theme.colors.text },

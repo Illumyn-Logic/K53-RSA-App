@@ -1,24 +1,29 @@
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import type { Question } from '@/store/useAppStore';
 import { QuestionIllustration } from '@/components/study/QuestionIllustration';
+import type { ReactNode } from 'react';
+
+export type ChoiceQuestion = Pick<Question, 'id' | 'question' | 'options' | 'signId'>;
 
 type QuestionCardProps = {
-  question: Question;
+  question: Question | ChoiceQuestion;
   selectedAnswer: number | null;
   onSelect: (index: number) => void;
   showExplanation: boolean;
+  illustrations?: ReactNode;
 };
 
-export function QuestionCard({ question, selectedAnswer, onSelect, showExplanation }: QuestionCardProps) {
+export function QuestionCard({ question, selectedAnswer, onSelect, showExplanation, illustrations }: QuestionCardProps) {
   const letters = 'ABCDEFGH';
+  const feedback = showExplanation && 'correctAnswer' in question ? question : null;
 
   return (
     <View style={styles.card}>
       <Text style={styles.questionText}>{question.question}</Text>
-      <QuestionIllustration signId={question.signId} questionId={question.id} />
+      {illustrations === undefined ? <QuestionIllustration signId={question.signId} questionId={question.id} /> : illustrations}
       {question.options.map((option, idx) => {
         const isSelected = selectedAnswer === idx;
-        const isCorrect = idx === question.correctAnswer;
+        const isCorrect = feedback !== null && idx === feedback.correctAnswer;
         let backgroundColor = '#f0f0f0';
 
         if (selectedAnswer !== null && showExplanation) {
@@ -47,10 +52,10 @@ export function QuestionCard({ question, selectedAnswer, onSelect, showExplanati
         );
       })}
 
-      {showExplanation && (
+      {feedback && (
         <View style={styles.explanationContainer} accessibilityLiveRegion="polite">
           <Text style={styles.explanationTitle}>Explanation</Text>
-          <Text style={styles.explanationText}>{question.explanation}</Text>
+          <Text style={styles.explanationText}>{feedback.explanation}</Text>
         </View>
       )}
     </View>
